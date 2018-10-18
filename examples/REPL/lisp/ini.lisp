@@ -40,6 +40,7 @@
     :done))
 
 (defun ini ()
+  (setf *standard-input* *query-io*) ; will use Input Dialog
   (si:install-bytecodes-compiler)
   (if (probe-file ".eclrc")
       (ignore-errors (load ".eclrc")) ; don't hang on startup
