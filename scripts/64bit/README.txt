@@ -1,0 +1,3 @@
+- run script nr. '2-' until it will fail
+- apply 'patch.diff'
+- continue with scipt nr. '.3-'

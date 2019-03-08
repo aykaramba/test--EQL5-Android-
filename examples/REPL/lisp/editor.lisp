@@ -182,8 +182,8 @@
       (dotimes (i (length text))
         (let ((ch (char text i)))
           (unless (char= #\\ ex)
-            (cond (;; multi line comment
-                   (or (and (char= #\# ex)
+                  ;; multi line comment
+            (cond ((or (and (char= #\# ex)
                             (char= #\| ch))
                        (and (zerop i)
                             in-comment))

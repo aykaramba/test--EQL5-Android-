@@ -12,6 +12,12 @@ downloaded from here:
 Acknowledgements
 ----------------
 
+Please note that the below description is for `arm 7/32bit` only. Since
+starting from **August 2019** all apps on the Play Store need to include an
+`arm 8/64bit` version, I will add a description using **Qt 5.12** (which
+includes the `64bit arm` build) and the `llvm` cross compile toolchain
+targetting the `64bit arm` platform.
+
 Important: prepare for several GB of downloads (1 GB Qt5, 1 GB Android NDK,
 and a few other downloads...).
 

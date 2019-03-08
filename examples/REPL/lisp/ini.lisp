@@ -5,9 +5,14 @@
 
 (in-package :eql)
 
+(qlog "ini 1a")
+(eval-when (:load-toplevel)
+  (apply 'qlog (|arguments.QCoreApplication|)))
+(qlog "ini 1b")
 (defvar *assets-lib* "assets:/lib/")
 
 (defun copy-asset-files (dir-name)
+  (qlog "copy-assets")
   "Copy all files from APK 'assets/lib/' to home path."
   (flet ((trim (name)
            (if (x:starts-with *assets-lib* name)
@@ -30,21 +35,28 @@
   (open name :direction :probe :if-does-not-exist :create))
 
 (defun delayed-eval (msec string)
-  (qsingle-shot msec (lambda () (funcall (sym 'eval* :editor) string))))
+  (qlog "delayed-eval" string 1)
+  (qsleep (/ msec 1000))
+  (qlog "delayed-eval" string 2)
+  ;;(funcall (sym 'eval* :editor) string)
+  )
+  ;;(qsingle-shot msec (lambda () (funcall (sym 'eval* :editor) string))))
 
 (defun post-install ()
   (when (copy-asset-files *assets-lib*)
-    (shell "chmod 666 settings/colors.lisp") ; write permissions
+    (shell "chmod a+w settings/*")
     (touch-file ".eql5-ini")
     (delayed-eval 1000 "(help t)")
     :done))
 
 (defun ini ()
+  (qlog "3")
   (setf *standard-input* *query-io*) ; will use Input Dialog
   (si:install-bytecodes-compiler)
   (if (probe-file ".eclrc")
       (ignore-errors (load ".eclrc")) ; don't hang on startup
       (touch-file ".eclrc"))
+  (qlog "4")
   (with-open-file (s ".eclrc" :direction :output :if-exists :append)
     (when (zerop (file-length s))
       (format s ";;; example settings~
@@ -58,6 +70,7 @@
                ~%;; hide paren buttons~
                ~%;;(qml:qml-set \"rect_paren_buttons\" \"visible\" nil)~
                ~%")))
+  (qlog "5")
   (delayed-eval 0 (if (probe-file ".eql5-ini")
                                   "(help t)"
                                   "(eql::post-install)")))
@@ -203,4 +216,6 @@
 
 (export 'help)
 
-(qlater 'ini)
+(qlog "ini 2")
+(eval-when (:load-toplevel)
+  (ini))

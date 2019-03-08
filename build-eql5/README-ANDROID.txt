@@ -57,23 +57,7 @@ the diff:
 >   extern void* __dso_handle;              // match it with previous decl.
 ---------------------------------------------------------------------------
 
-Retrying 'make' should continue until module 'quick', giving this error:
-
-  "error: undefined reference to 'QSGTexture::bind()'"
-
-Now you need to edit file './gen/quick/_q_classes.h' and search:
-
-  class LSGDynamicTexture
-
-Comment out the following functions:
-
-  // void bind() {...}
-  // bool hasAlphaChannel() const {...}
-  // bool hasMipmaps() const {...}
-  // int textureId() const {...}
-  // QSize textureSize() const {...}
-
-Now 'make' should finally be successful.
+Now 'make' should be successful.
 
 The last step is stripping (to be ready for deployment):
 

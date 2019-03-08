@@ -3,7 +3,7 @@
 ;;; This is a much simplified version for EQL5.
 ;;; If you are on 64 bit Linux, you should not need to modify/adapt anything.
 ;;;
-;;; (See example 'REPL' for integrating with  ASDF/Quicklisp)
+;;; (See example 'REPL' for integrating with ASDF/Quicklisp)
 
 (pushnew :android *features*)
 
@@ -47,3 +47,4 @@
   (with-android-env ()
     (apply 'c:build-static-library name arguments)))
 
+(format t "~%*** cross compiling for 'arm' ***~%")

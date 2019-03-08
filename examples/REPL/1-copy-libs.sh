@@ -1,5 +1,6 @@
 # ECL, EQL5 libs
 
+rm -fr   android-sources/libs/arm64-v8a
 mkdir -p android-sources/libs/armeabi-v7a
 
 cp ../../lib/libeql5.so            android-sources/libs/armeabi-v7a/

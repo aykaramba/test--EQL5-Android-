@@ -82,6 +82,9 @@ means, do it your way!
 
 ### Make (cross-compile)
 
+N.B: Always run script `clean-all-compiled-lisp-files.sh` after changing your
+ECL version!
+
 Being the whole file list already generated in `files.txt`, cross-compiling is
 now a trivial task.
 

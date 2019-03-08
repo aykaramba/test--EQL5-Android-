@@ -9,7 +9,11 @@
 ;;;
 
 (load "../../utils/EQL5-symbols")
-(load "../../utils/cross-compile")
+
+(load (x:cc "../../utils/cross-compile"
+            (if (mapc (lambda (s) (search "64" s)) (ext:command-args))
+                "-64"
+                "")))
 
 (require :cmp)
 
