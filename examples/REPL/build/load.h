@@ -1,16 +1,15 @@
 #ifndef LOAD_H
 #define LOAD_H
 
-#include <QApplication>
 #include <QtAndroid> 
 #include <QDateTime>
 
 QT_BEGIN_NAMESPACE
 
-class Qt_EQL_Application : public QApplication {
+class JNI : public QObject {
     Q_OBJECT
 public:
-    Qt_EQL_Application(int argc, char** argv) : QApplication(argc, argv) {}
+    JNI(QObject*, const QString&);
 
     Q_INVOKABLE bool checkPermission(const QString& name) {
         // e.g. "android.permission.WRITE_EXTERNAL_STORAGE"
@@ -19,7 +18,7 @@ public:
 #if QT_VERSION > 0x050A00 // 5.10
         QtAndroid::PermissionResult res = QtAndroid::checkPermission(name);
         if(res == QtAndroid::PermissionResult::Denied) {
-            QtAndroid::requestPermissionsSync(QStringList() << name);
+            QtAndroid::requestPermissionsSync(QStringList() << name, 0); // would hang without timeout
             res = QtAndroid::checkPermission(name);
             if(res == QtAndroid::PermissionResult::Denied) {
                 return false; }}

@@ -3,9 +3,13 @@
 #include <QFile>
 #include <QLabel>
 #include <QLibrary>
+#include <QApplication>
 #include <QMessageBox>
 
 QT_BEGIN_NAMESPACE
+
+JNI::JNI(QObject* parent, const QString& name) : QObject(parent) {
+    setObjectName(name); }
 
 static bool load(const QString& name) {
     QLibrary lib(name);
@@ -14,9 +18,10 @@ static bool load(const QString& name) {
 int main(int argc, char** argv) {
 
     QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
-    qputenv("QT_QPA_NO_TEXT_HANDLES", "1");  // no text selection handles/menu (we use our own)
+    qputenv("QT_QPA_NO_TEXT_HANDLES", "1"); // no text selection handles/menu (we use our own)
 
-    Qt_EQL_Application qapp(argc, argv);
+    QApplication qapp(argc, argv);
+    new JNI(&qapp, "JNI");
 
     // splash pixmap (see "../../../img/logo.png")
     QLabel* splash = new QLabel;

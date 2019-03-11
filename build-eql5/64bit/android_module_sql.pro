@@ -1,7 +1,7 @@
 QT           += sql printsupport uitools
 TEMPLATE     = lib
-CONFIG       += dll no_keywords release
-ECL_ANDROID  = $$(ECL_ANDROID)
+CONFIG       += plugin no_keywords release
+ECL_ANDROID  = $$(ECL_ANDROID_64)
 INCLUDEPATH  += $$ECL_ANDROID/include
 LIBS         += -L$$ECL_ANDROID/lib -lecl -Landroid-libs -leql5
 TARGET       = eql5_sql

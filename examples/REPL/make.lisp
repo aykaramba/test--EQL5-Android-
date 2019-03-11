@@ -10,6 +10,8 @@
 
 (load "../../utils/EQL5-symbols")
 
+;; pass command line argument '64' for aarch64
+
 (load (x:cc "../../utils/cross-compile"
             (if (mapc (lambda (s) (search "64" s)) (ext:command-args))
                 "-64"

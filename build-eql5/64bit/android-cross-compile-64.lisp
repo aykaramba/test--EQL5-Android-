@@ -3,7 +3,7 @@
 ;;; This is a much simplified version for EQL5.
 ;;; If you are on 64 bit Linux, you should not need to modify/adapt anything.
 ;;;
-;;; N.B. requires NDK >= 19b (llvm, standalone toolchain)
+;;; requires NDK 18b standalone toolchain
 
 (pushnew :android *features*)
 
@@ -20,14 +20,12 @@
 (in-package :cross)
 
 (defmacro with-android-env (() &body body)
-  `(let* ((ndk (ext:getenv "ANDROID_NDK_ROOT")) ; NDK >= 19b
-          (host-tag "linux-x86_64")
-          (toolchain (x:cc ndk "/toolchains/llvm/prebuilt/" host-tag))
+  `(let* ((toolchain (ext:getenv "ANDROID_NDK_TOOLCHAIN_64"))
           (ecl-android (ext:getenv "ECL_ANDROID_64"))
           (compiler::*ecl-include-directory* (x:cc ecl-android "/include/"))
           (compiler::*ecl-library-directory* (x:cc ecl-android "/lib/"))
           ;; aarch64 (arm 64bit)
-          (compiler::*cc* (x:cc toolchain "/bin/aarch64-linux-android21-clang"))
+          (compiler::*cc* (x:cc toolchain "/bin/aarch64-linux-android-clang"))
           (compiler::*ld* (x:cc toolchain "/bin/aarch64-linux-android-ld"))
           (compiler::*ar* (x:cc toolchain "/bin/aarch64-linux-android-ar"))
           (compiler::*ranlib* (x:cc toolchain "/bin/aarch64-linux-android-ranlib"))

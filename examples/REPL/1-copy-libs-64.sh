@@ -19,7 +19,7 @@ cp $ECL_ANDROID_64/lib/ecl-16.1.3/encodings/* android-sources/assets/lib/encodin
 
 # strip
 
-$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android-strip android-sources/assets/lib/*.fas
+$ANDROID_NDK_TOOLCHAIN_64/bin/aarch64-linux-android-strip android-sources/assets/lib/*.fas
 
 # a Swank version (with a small patch) that is guaranteed to work on android
 
