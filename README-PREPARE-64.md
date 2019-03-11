@@ -85,5 +85,5 @@ conflict with your standard ECL compiled files, e.g. ASDF).
 --
 
 Now you should be able to build `examples/REPL/`, which is the only one
-prepared to build for `aach64`.
+prepared to build for `aarch64`.
 

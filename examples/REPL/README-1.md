@@ -126,8 +126,14 @@ The following script will build a full version, including all of Qt5 (both
 widgets and QML), because the **ministro** service for the Qt libs seems not
 to work on some devices:
 
+**32 bit**
 ```
   ./2-build-apk.sh
+```
+
+**64 bit**
+```
+  ./2-build-apk-64.sh
 ```
 
 This will build the APK, which needs to be copied and installed manually
@@ -308,6 +314,28 @@ The first argument is the `this` context of JS; `nil` means the root item.
 
 To load them, just use `asdf:load-system`, which is much faster than
 `ql:quickload` (on android).
+
+
+
+### Logging
+
+If you want to use logging on the device through `adb logcat`, you can use:
+
+```
+  ;; Lisp
+  (eql:qlog "message")
+  (eql:qlog 1 "plus" 2 "gives" 6/2)
+  (eql:qlog "x: ~A y: ~A" x y)
+
+  // QML
+  console.log("message")
+```
+
+The logged lines will contain `[EQL5]`, so you can use:
+
+```
+  adb logcat -s "[EQL5]"
+```
 
 
 
