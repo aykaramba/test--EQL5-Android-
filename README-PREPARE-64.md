@@ -36,13 +36,7 @@ Step 2. Build cross-compiled ECL for Android
 
 * extract the above mentioned ECL sources in e.g. `~/ecl/android-64`
 * copy all files from `scripts/64bit/*` to the above ECL source directory
-* now run script `1-` followed by `2-`
-
-Currently a patch is needed:
-
-* run script `2-` until it will fail
-* apply `patch.diff` to `build/ecl/config-internal.h`
-* continue with script `.3-`
+* run script `1-` followed by `2-`
 
 Now you should have your cross-compiled ECL under
 `~/ecl/android-64/ecl-android/`, and your host ECL (for cross-compiling) under
