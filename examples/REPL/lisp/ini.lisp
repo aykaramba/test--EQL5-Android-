@@ -118,14 +118,13 @@
 (export 'start-swank)
 (export 'stop-swank)
 
-(defun jni ()
-  (qfind-child (qapp) "JNI"))
+(defvar *jni* (qfind-child (qapp) "JNI"))
 
 ;; permissions (android api >= 23)
 
 (defun ensure-android-permission (&optional (name "android.permission.WRITE_EXTERNAL_STORAGE"))
   "Check/request Android permission (for API level >= 23); the name defaults to \"android.permission.WRITE_EXTERNAL_STORAGE\". Returns T on granted permission."
-  (! "checkPermission" (:qt (jni)) name)) ; see '../build/load.h'
+  (! "checkPermission" (:qt *jni*) name)) ; see '../build/load.h'
 
 (export 'ensure-android-permission)
 
@@ -154,7 +153,7 @@
             (when (= |QMessageBox.Apply|
                      (|question.QMessageBox| nil "Update" "Update installed successfully.<br><br>Apply update, <b>restarting</b> the app now?"
                                              (logior |QMessageBox.Apply| |QMessageBox.Cancel|)))
-              (! "restartApp" (:qt (jni))) ; see ../build/load.h'
+              (! "restartApp" (:qt *jni*)) ; see ../build/load.h'
               (qquit))
             (qmsg "<b>Error</b> copying the update."))))
     (qml:qml-set *qml-folder-model* "nameFilters" name-filters))) ; reset (must stay here)

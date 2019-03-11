@@ -1,5 +1,4 @@
 QT          = widgets printsupport uitools quick quickwidgets qml network androidextras
-CONFIG      += no_keywords
 TEMPLATE    = app
 TARGET      = repl
 DESTDIR     = ./android-build/libs/arm64-v8a
