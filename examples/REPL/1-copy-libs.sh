@@ -12,6 +12,8 @@ cp $ECL_ANDROID/lib/libecl.so      android-sources/libs/armeabi-v7a/
 
 mkdir -p android-sources/assets/lib/encodings
 
+rm android-sources/assets/lib/*.fas
+
 cp $ECL_ANDROID/lib/ecl-16.1.3/*.asd       android-sources/assets/lib/
 cp $ECL_ANDROID/lib/ecl-16.1.3/*.fas       android-sources/assets/lib/
 cp $ECL_ANDROID/lib/ecl-16.1.3/*.doc       android-sources/assets/lib/
