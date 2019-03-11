@@ -12,9 +12,6 @@ You'll need:
 
 - now run script '1-' followed by '2-'
 
-The above ECL snapshot will fail to finish 'make install', but it will copy
-the exe and lib, which is all we need!
-
 Currently a patch is needed:
 - run script '2-' until it will fail
 - apply 'patch.diff' to 'build/ecl/config-internal.h'

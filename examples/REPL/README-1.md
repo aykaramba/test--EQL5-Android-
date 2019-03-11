@@ -88,6 +88,8 @@ ECL version!
 Being the whole file list already generated in `files.txt`, cross-compiling is
 now a trivial task.
 
+**32 bit**
+
 ```
   ./1-copy-libs.sh             # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
 
@@ -96,8 +98,25 @@ now a trivial task.
   make
 ```
 
+**64 bit**
+
+```
+  ./1-copy-libs-64.sh                # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
+
+  ecl-android-64 -shell make.lisp 64 # note last '64'
+  qmake-android-64 repl64.pro        # note 'repl64.pro'
+  make
+```
+
 To force recompilation of all files (e.g. after upgrading ECL), pass `-f`
 as last argument to the `ecl-android` command.
+
+If you get strange compile errors from Qt5, just run this before `qmake...`:
+
+```
+  rm -fr tmp
+  rm Makefile*.*
+```
 
 
 

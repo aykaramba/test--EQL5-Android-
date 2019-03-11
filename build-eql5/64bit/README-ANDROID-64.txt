@@ -41,7 +41,7 @@ file (first line); then do:
 The last step is stripping (to be ready for deployment):
 
   $ cd android-libs
-  $ $ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android-strip lib*
+  $ $ANDROID_NDK_TOOLCHAIN_64/bin/aarch64-linux-android-strip lib*
 
 Finally copy the libs over to 'eql5-android' (note 'lib64'):
 
