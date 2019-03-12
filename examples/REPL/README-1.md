@@ -290,10 +290,16 @@ image where your REPL lives in, so you can clear it directly like this:
   (qml-call "output" "clear")
 ```
 
-For trivial debugging, you can use a simple (blocking) message box from QML
-like this (remember that `qmsg` accepts any Lisp value, converting it to a
-string if necessary; here: a list):
+For trivial debugging, you can use a simple (blocking) message box from both
+Lisp and QML (remember that `qmsg` accepts any Lisp value, converting it to a
+string if necessary; here: an int and a list):
 
+**Lisp**
+```
+  (eql:qmsg 42) ; returns its argument, just like PRINT
+```
+
+**QML**
 ```
   import EQL5 1.0
 
