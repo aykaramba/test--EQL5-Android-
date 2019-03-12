@@ -69,11 +69,9 @@
 
 (defun quicklisp ()
   (unless (find-package :quicklisp)
-    (when (qrun* ; run in main thread (safer on some devices)
-           (require :ecl-quicklisp)
-           (require :deflate)
-           (require :ql-minitar)
-           t)
+    (when (and (require :ecl-quicklisp)
+               (require :deflate)
+               (require :ql-minitar))
       ;; replace interpreted function with precompiled one from DEFLATE
       (setf (symbol-function (sym 'gunzip :ql-gunzipper))
             (symbol-function (sym 'gunzip :deflate)))))
@@ -92,23 +90,22 @@
 (defun start-swank (&key (loopback "0.0.0.0") log-events
                       (load-contribs t) (setup t) (delete t) (quiet t)
                       (port 4005) (dont-close t) style)
-  (qrun* ; run in main thread (safer on some devices)
-   (unless (find-package :swank)
-     (require :asdf)
-     (funcall (sym 'load-system :asdf) :swank))
-   (funcall (sym 'init :swank-loader)
-            :load-contribs load-contribs
-            :setup setup
-            :delete delete
-            :quiet quiet)
-   (setf (symbol-value (sym '*loopback-interface* :swank)) loopback)
-   (setf (symbol-value (sym '*log-events* :swank)) log-events)
-   (eval (read-from-string "(swank/backend:defimplementation swank/backend:lisp-implementation-program () \"org.lisp.ecl\")"))
-   (if (eql :spawn style)
-       (swank/create-server port dont-close style)
-       (mp:process-run-function
-        "SLIME-listener"
-        (lambda () (swank/create-server port dont-close style))))))
+  (unless (find-package :swank)
+    (require :asdf)
+    (funcall (sym 'load-system :asdf) :swank))
+  (funcall (sym 'init :swank-loader)
+           :load-contribs load-contribs
+           :setup setup
+           :delete delete
+           :quiet quiet)
+  (setf (symbol-value (sym '*loopback-interface* :swank)) loopback)
+  (setf (symbol-value (sym '*log-events* :swank)) log-events)
+  (eval (read-from-string "(swank/backend:defimplementation swank/backend:lisp-implementation-program () \"org.lisp.ecl\")"))
+  (if (eql :spawn style)
+      (swank/create-server port dont-close style)
+      (mp:process-run-function
+       "SLIME-listener"
+       (lambda () (swank/create-server port dont-close style)))))
 
 (defun stop-swank ()
   (when (find-package :swank)
