@@ -102,16 +102,11 @@
       (setf *debug-invoked* nil
             *query-invoked* nil)
       (write-output :expression *standard-output-buffer*)
-      (qsingle-shot 100 (lambda ()
-                          (setf *eval-thread*
-                                (mp:process-run-function "REPL eval" 'start-top-level)))))))
+      (setf *eval-thread* (mp:process-run-function "REPL eval" 'start-top-level)))))
 
 (defun start-top-level ()
   (si::%top-level)
   (setf *eval-thread* nil)
-  (qsingle-shot 100 'top-level-exited))
-
-(defun top-level-exited ()
   (write-output :trace  *trace-output-buffer*)
   (write-output :output *standard-output-buffer*)
   (write-output :error  *error-output-buffer*)
