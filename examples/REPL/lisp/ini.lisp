@@ -34,7 +34,8 @@
 
 (defun post-install ()
   (when (copy-asset-files *assets-lib*)
-    (shell "chmod a+w settings/*")
+    (shell "chmod -R a+w quicklisp/local-projects")
+    (shell "chmod -R a+w settings")
     (touch-file ".eql5-ini")
     (delayed-eval 1000 "(help t)")
     :done))
