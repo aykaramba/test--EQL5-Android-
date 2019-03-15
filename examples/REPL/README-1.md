@@ -351,14 +351,12 @@ The logged lines will contain `[EQL5]`, so you can use:
 
 ### OpenSSL support
 
-In the 64bit version of this app both `libcrypto.so` and `libssl.so` are
-included. But for some reason they won't be loaded automatically when
-requested (on android), so you need to put this in your `.eclrc` in order to
-load them automatically at startup (or you make a clean install, then `.eclrc`
-will be copied automatically):
+Both `libcrypto.so` and `libssl.so` are included, but for some reason they
+won't be loaded automatically when requested (on android), so you need to put
+this in your `.eclrc` in order to load them automatically at startup (or you
+make a clean install, then `.eclrc` will be copied automatically):
 
 ```
-#+aarch64
 (progn
   (ffi:load-foreign-library "libcrypto.so")
   (ffi:load-foreign-library "libssl.so"))

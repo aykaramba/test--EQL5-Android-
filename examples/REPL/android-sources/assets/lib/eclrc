@@ -9,7 +9,7 @@
 ;; hide paren buttons
 ;;(qml:qml-set "rect_paren_buttons" "visible" nil)
 
-#+aarch64
-(progn
-  (ffi:load-foreign-library "libcrypto.so")
-  (ffi:load-foreign-library "libssl.so"))
+;; OpenSSL libs for Quicklisp :cl+ssl, :drakma etc.
+;; (they need to be loaded manually on android)
+(ffi:load-foreign-library "libcrypto.so")
+(ffi:load-foreign-library "libssl.so")
