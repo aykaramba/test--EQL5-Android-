@@ -1,0 +1,15 @@
+;;; example settings
+
+(x:when-it (probe-file "settings/colors.lisp")
+  (load x:it))
+
+;; bigger font size
+;;(editor:change-font :bigger 2)
+
+;; hide paren buttons
+;;(qml:qml-set "rect_paren_buttons" "visible" nil)
+
+#+aarch64
+(progn
+  (ffi:load-foreign-library "libcrypto.so")
+  (ffi:load-foreign-library "libssl.so"))

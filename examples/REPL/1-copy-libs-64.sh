@@ -6,6 +6,8 @@ mkdir -p android-sources/libs/arm64-v8a
 cp ../../lib64/libeql5.so         android-sources/libs/arm64-v8a/
 cp ../../lib64/libeql5_quick.so   android-sources/libs/arm64-v8a/
 cp ../../lib64/libeql5_network.so android-sources/libs/arm64-v8a/
+cp ../../lib64/libcrypto.so       android-sources/libs/arm64-v8a/
+cp ../../lib64/libssl.so          android-sources/libs/arm64-v8a/
 cp $ECL_ANDROID_64/lib/libecl.so  android-sources/libs/arm64-v8a/
 
 # all prebuilt ECL libs (ASDF etc.)

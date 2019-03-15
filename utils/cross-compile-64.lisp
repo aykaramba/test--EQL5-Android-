@@ -8,6 +8,7 @@
 ;;; (See example 'REPL' for integrating with ASDF/Quicklisp)
 
 (pushnew :android *features*)
+(pushnew :aarch64 *features*)
 
 (require :cmp)
 

@@ -21,7 +21,7 @@
             (let* ((from (|filePath| info))
                    (to (trim from)))
               (unless (or (probe-file to)
-                          (|copy.QFile| from to))
+                          (|copy.QFile| from (if (string= "eclrc" to) ".eclrc" to)))
                 (qmsg (format nil "Error copying asset file: ~S" from))
                 (return-from copy-asset-files)))))))
   t)
@@ -32,36 +32,38 @@
 (defun delayed-eval (msec string)
   (qsingle-shot msec (lambda () (funcall (sym 'eval* :editor) string))))
 
+(defconstant +app-version+ 1) ; will be updated on every ECL/EQL5 upgrade
+
+(let ((file ".app-version"))
+  (defun app-version ()
+    (if (probe-file file)
+        (with-open-file (s file)
+          (let ((str (make-string (file-length s))))
+            (read-sequence str s)
+            (parse-integer str)))
+        0))
+  (defun save-app-version ()
+    (with-open-file (s file :direction :output :if-exists :supersede)
+        (format s "~D" +app-version+))))
+
 (defun post-install ()
+  (x:when-it (probe-file "profile.fas")
+    (delete-file x:it)) ; might not be available (in update)
   (when (copy-asset-files *assets-lib*)
-    (shell "chmod -R a+w quicklisp/local-projects")
-    (shell "chmod -R a+w settings")
-    (touch-file ".eql5-ini")
+    (shell "chmod a+w .eclrc")     ; for early android versions
+    (shell "chmod a+w settings/*") ; (see above)
     (delayed-eval 1000 "(help t)")
+    (load ".eclrc")
     :done))
 
 (defun ini ()
   (setf *standard-input* *query-io*) ; will use Input Dialog
   (si:install-bytecodes-compiler)
-  (if (probe-file ".eclrc")
-      (ignore-errors (load ".eclrc")) ; don't hang on startup
-      (touch-file ".eclrc"))
-  (with-open-file (s ".eclrc" :direction :output :if-exists :append)
-    (when (zerop (file-length s))
-      (format s ";;; example settings~
-               ~%~
-               ~%(x:when-it (probe-file \"settings/colors.lisp\")~
-               ~%  (load x:it))~
-               ~%~
-               ~%;; bigger font size~
-               ~%;;(editor:change-font :bigger 2)~
-               ~%~
-               ~%;; hide paren buttons~
-               ~%;;(qml:qml-set \"rect_paren_buttons\" \"visible\" nil)~
-               ~%")))
-  (delayed-eval 0 (if (probe-file ".eql5-ini")
-                                  "(help t)"
-                                  "(eql::post-install)")))
+  (when (probe-file ".eclrc")
+    (ignore-errors (load ".eclrc"))) ; don't hang on startup
+  (delayed-eval 0 (if (> +app-version+ (app-version))
+                      "(and (eql::post-install) (eql::save-app-version))"
+                      "(help t)")))
 
 ;; Quicklisp setup (stolen from 'ecl-android')
 
@@ -188,7 +190,7 @@
       (format t "  :h  (help)")
       (format t "  :a  (require :asdf)         ; see asdf:load-system~
                ~%  :q  (quicklisp)             ; will install/load it~
-               ~%  :s  (start-swank)           ; adb forward tcp:4005 tcp:4005~
+               ~%  :s  (start-swank)           ; PC: adb forward tcp:4005 tcp:4005~
                ~%  :f  (dialogs:get-file-name) ; see dialogs:*file-name*~
                ~%  :c                          ; clear output window~
                ~%  :k                          ; kill eval thread~

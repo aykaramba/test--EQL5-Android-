@@ -94,9 +94,19 @@ This will print your android version.
 To get the text (or better: html) of the output window, do:
 
 ```
-  (use-package :qml)
+  (in-package :editor)
 
-  (qml-get "output" "text")
+  (qml-get *qml-output* "text")
+```
+
+And just for fun you may try:
+
+```
+  (in-package :editor)
+
+  (qml-set *qml-command* "text" "(+ 1 2)")
+
+  (qml-call *qml-command* "append" (string (#\Newline)))
 ```
 
 
