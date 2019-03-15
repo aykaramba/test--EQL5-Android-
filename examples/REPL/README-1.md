@@ -170,6 +170,7 @@ To get **Quicklisp**, simply eval:
 ```
   (quicklisp)
 ```
+(or just `:q` on the command line)
 
 
 
@@ -287,12 +288,15 @@ accidentally), and is becoming slow, remember that you're using the same Lisp
 image where your REPL lives in, so you can clear it directly like this:
 
 ```
-  (qml-call "output" "clear")
+  (in-package :editor)
+
+  (qml-call *qml-output* "clear")
 ```
+(or just `:c` on the command line)
 
 For trivial debugging, you can use a simple (blocking) message box from both
 Lisp and QML (remember that `qmsg` accepts any Lisp value, converting it to a
-string if necessary; here: an int and a list):
+string if necessary; here: an int and a JS list):
 
 **Lisp**
 ```
@@ -342,6 +346,24 @@ The logged lines will contain `[EQL5]`, so you can use:
 ```
   adb logcat -s "[EQL5]"
 ```
+
+
+
+### OpenSSL support
+
+In the 64bit version of this app both `libcrypto.so` and `libssl.so` are
+included. But for some reason they won't be loaded automatically when
+requested (on android), so you need to put this in your `.eclrc` in order to
+load them automatically at startup (or you make a clean install, then `.eclrc`
+will be copied automatically):
+
+```
+#+aarch64
+(progn
+  (ffi:load-foreign-library "libcrypto.so")
+  (ffi:load-foreign-library "libssl.so"))
+```
+Now Quicklisp libraries like **drakma** (which depend on ssl) should work.
 
 
 
