@@ -13,7 +13,8 @@ in [README-PREPARE](../../README-PREPARE.md).
 This example assumes you already tried `../tic-tac-toe` (more detailed
 description).
 
-This app has a fixed orientation. You can set this property in
+This app has a variable screen orientation. To make it fixed, you can change
+this property in
 [android-sources/AndroidManifest.xml](android-sources/AndroidManifest.xml):
 
 ```
@@ -82,8 +83,7 @@ means, do it your way!
 
 ### Make (cross-compile)
 
-N.B: Always run script `clean-all-compiled-lisp-files.sh` after changing your
-ECL version!
+N.B: Always run script `clean-lisp-files.sh` after changing your ECL version!
 
 Being the whole file list already generated in `files.txt`, cross-compiling is
 now a trivial task.
@@ -320,11 +320,6 @@ The first argument is the `this` context of JS; `nil` means the root item.
 
 --
 
-**Quicklisp** tip: you only should eval `(quicklisp)` to install new libraries.
-
-To load them, just use `asdf:load-system`, which is much faster than
-`ql:quickload` (on android).
-
 
 
 ### Logging
@@ -357,9 +352,8 @@ this in your `.eclrc` in order to load them automatically at startup (or you
 make a clean install, then `.eclrc` will be copied automatically):
 
 ```
-(progn
   (ffi:load-foreign-library "libcrypto.so")
-  (ffi:load-foreign-library "libssl.so"))
+  (ffi:load-foreign-library "libssl.so")
 ```
 Now Quicklisp libraries like **drakma** (which depend on ssl) should work.
 

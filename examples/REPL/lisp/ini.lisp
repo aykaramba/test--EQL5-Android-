@@ -23,7 +23,7 @@
               (cond ((probe-file to)
                        (delete-file to))
                     ((string= "eclrc" to)
-                       (setf to ".eclrc")))
+                       (setf to (x:cc "." to))))
               (unless (or (probe-file to) ; e.g. ".eclrc"
                           (|copy.QFile| from to))
                 (qmsg (format nil "Error copying asset file: ~S" from))
