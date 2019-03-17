@@ -510,7 +510,7 @@
                   (> (first (qml-call edit "positionToRectangle" from))
                      4)) ; pixel indent of QML "command"
             (unless *closing-all-parens*
-              (qprocess-events)
+              (|processEvents.QCoreApplication| |QEventLoop.ExcludeUserInputEvents|)
               (sleep 0.15))
             (qml-set edit "cursorPosition" pos)
             (qml-set edit "selectionColor" color)
