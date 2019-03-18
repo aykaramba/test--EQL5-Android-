@@ -872,9 +872,10 @@
 
 (defun orientation-changed (orientation) ; called from QML
   ;; avoid possible resize problems (virtual keyboard and landscape orientation)
-  (when (and (|isVisible| (|inputMethod.QGuiApplication|))
-             (/= |Qt.PortraitOrientation| orientation))
-    (qsingle-shot 250 (lambda () (qml-call *qml-edit* "forceActiveFocus")))))
+  (when (/= |Qt.PortraitOrientation| orientation)
+    (qml-set *qml-buttons-right* "x" (- (qml-get *qml-buttons-right* "width"))) ; hide
+    (when (|isVisible| (|inputMethod.QGuiApplication|))
+      (qsingle-shot 250 (lambda () (qml-call *qml-edit* "forceActiveFocus"))))))
 
 (defun connect-buttons ()
   (flet ((clicked (name function &optional (timer t))
@@ -900,6 +901,7 @@
 (defvar *qml-hide-buttons-top*   "hide_buttons_top")
 (defvar *qml-hide-buttons-right* "hide_buttons_right")
 (defvar *qml-buttons-top*        "buttons_top")
+(defvar *qml-buttons-right*      "buttons_right")
 
 (defun start-menu-timer ()
   (unless *menu-timer*
