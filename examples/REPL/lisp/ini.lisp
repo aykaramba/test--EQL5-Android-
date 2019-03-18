@@ -48,16 +48,16 @@
         0))
   (defun save-app-version ()
     (with-open-file (s file :direction :output :if-exists :supersede)
-        (format s "~D" +app-version+))))
+      (format s "~D" +app-version+))))
 
 (defun post-install ()
   (x:when-it (probe-file "profile.fas")
     (delete-file x:it)) ; might not be available (in update)
   (when (copy-asset-files *assets-lib*)
-    (shell "chmod a+w .eclrc")     ; for early android versions
-    (shell "chmod a+w settings/*") ; (see above)
+    (shell "chmod a+w .eclrc")      ; for early android versions
+    (shell "chmod a+w settings/*")  ; (see above)
+    (ignore-errors (load ".eclrc")) ; don't hang on startup
     (delayed-eval 1000 "(help t)")
-    (load ".eclrc")
     :done))
 
 (defun ini ()

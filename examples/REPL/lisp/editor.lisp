@@ -863,18 +863,18 @@
 
 (defun delayed-ini () ; called from QML
   (qlater 'apply-colors)
-  ;; needed because resizing sometimes gets messed up on startup
-  ;; (caused by virtual keyboard)
-  (qsingle-shot 1000 (lambda ()
-                       (qml-call *qml-command* "forceActiveFocus")
-                       (when (= (+ (qml-get *qml-edit* "height")
-                                   (qml-get *qml-output* "height"))
-                                (fourth (|availableGeometry| (|desktop.QApplication|))))
-                         (|hide| (|inputMethod.QGuiApplication|))
-                         (qprocess-events)
-                         (qml-call *qml-edit* "forceActiveFocus")
-                         (qprocess-events)
-                         (qml-call *qml-command* "forceActiveFocus")))))
+  (let ((timeout 1000))
+    (unless (= |Qt.PortraitOrientation|
+               (|orientation| (|primaryScreen.QGuiApplication|)))
+      (qsingle-shot timeout (lambda () (qml-call *qml-edit* "forceActiveFocus")))
+      (incf timeout 500))
+    (qsingle-shot timeout (lambda () (qml-call *qml-command* "forceActiveFocus")))))
+
+(defun orientation-changed (orientation) ; called from QML
+  ;; avoid possible resize problems (virtual keyboard and landscape orientation)
+  (when (and (|isVisible| (|inputMethod.QGuiApplication|))
+             (/= |Qt.PortraitOrientation| orientation))
+    (qsingle-shot 250 (lambda () (qml-call *qml-edit* "forceActiveFocus")))))
 
 (defun connect-buttons ()
   (flet ((clicked (name function &optional (timer t))

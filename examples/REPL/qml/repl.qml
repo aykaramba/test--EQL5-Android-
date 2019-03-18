@@ -8,6 +8,7 @@ StackView {
     id: main
     objectName: "main"
     initialItem: mainRect
+    Screen.orientationUpdateMask: Qt.LandscapeOrientation | Qt.PortraitOrientation | Qt.InvertedLandscapeOrientation
 
     property bool isPhone: (Math.max(width, height) < 1000) // trivial but seems reliable
     property bool skipEnsureVisible: false
@@ -27,6 +28,10 @@ StackView {
     function pushDebugDialog() { main.push(debugDialogInstance) }
     function pushQueryDialog() { main.push(queryDialogInstance) }
     function popDialog()       { main.pop() }
+
+    Screen.onOrientationChanged: {
+        Lisp.call("editor:orientation-changed", Screen.orientation)
+    }
 
     Keys.onPressed: {
         if(event.key == Qt.Key_Back) {

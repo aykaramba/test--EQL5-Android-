@@ -1,5 +1,5 @@
 This file describes only the bits that are different for **aarch64**. Please
-read `README-PREPARE` first.
+read [README-PREPARE](README-PREPARE.md) first.
 
 The **64bit** version requires *exactly* the following development environment:
 (in order to match the pre-built EQL5 64bit libraries for android)
