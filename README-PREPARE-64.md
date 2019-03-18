@@ -4,9 +4,15 @@ read [README-PREPARE](README-PREPARE.md) first.
 The **64bit** version requires *exactly* the following development environment:
 (in order to match the pre-built EQL5 64bit libraries for android)
 
-* ECL git commit `41eb59ab467dca456473f08b0533cd5385ea7b4f` (that is, get current ECL from git, then do `git reset -q 41eb59ab467dca456473f08b0533cd5385ea7b4f`)
+* ECL git commit `41eb59ab467dca456473f08b0533cd5385ea7b4f`
 * Qt 5.12.1 [qt-opensource-linux-x64-5.12.1.run](https://download.qt.io/archive/qt/5.12/5.12.1/)
 * Android [NDK version 18b](https://developer.android.com/ndk/downloads/older_releases.html)
+
+To get the exact ECL git snapshot from above, you may do:
+
+* clone current ECL in a temp dir (e.g. `~/tmp/`)
+* in above dir do `git reset -q 41eb59ab467dca456473f08b0533cd5385ea7b4f`
+* in the ECL destination dir, clone again from the above temp dir (e.g. `git clone ~/tmp/.../.git`
 
 
 
