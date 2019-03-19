@@ -228,6 +228,19 @@ Please note that auto completion only works for a fixed set of CL symbols (and
 
 
 
+### Find
+
+Use `:?` on the command line to find text in the editor:
+
+```
+  :? plusp
+
+  :? "hello"
+```
+(Just use button `<<` to find next ocurrence.)
+
+
+
 ### Desktop notes
 
 To run this example on the desktop, do:

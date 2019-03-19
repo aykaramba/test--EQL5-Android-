@@ -532,6 +532,23 @@
   (defun insert-closing-paren ()
     (qsingle-shot 50 (lambda () (insert ")")))))
 
+;;; find text
+
+(defun find-text (text)
+  "Selects TEXT if found, starting from current cursor position; restarts from top after last match."
+  (let ((pos (|position| (|find| *qml-document-edit*
+                                 text
+                                 (qml-get *qml-edit* "cursorPosition")))))
+    (if (minusp pos)
+        (unless (zerop (qml-get *qml-edit* "cursorPosition"))
+          (qml-call *qml-edit* "deselect")
+          (qml-set *qml-edit* "cursorPosition" 0)
+          (princ "from top")
+          (find-text text))
+        (let ((start (- pos (length text))))
+          (qml-call *qml-edit* "select" start pos)
+          (values text start)))))
+
 ;;; eval
 
 (defun eval* (text)
@@ -566,7 +583,9 @@
                                ((cmd ":u")
                                 "(eql:install-update)")
                                ((cmd "*")
-                                (format nil "(progn~%  (editor::set-clipboard-text (prin1-to-string *))~%  *)")))))
+                                (format nil "(progn~%  (editor::set-clipboard-text (prin1-to-string *))~%  *)"))
+                               ((x:starts-with ":? " text*)
+                                (format nil "(editor:find-text ~S)" (subseq text* 3))))))
                 (eval:feed-top-level (or cmd text))))))))
 
 (defun print-eval-output (type text)

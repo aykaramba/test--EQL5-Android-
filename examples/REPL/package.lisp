@@ -8,6 +8,7 @@
    #:close-all-parens
    #:eval*
    #:ensure-focus
+   #:find-text
    #:reload-qml
    #:save-changes
    #:start))

@@ -48,23 +48,25 @@
         0))
   (defun save-app-version ()
     (with-open-file (s file :direction :output :if-exists :supersede)
-      (format s "~D" +app-version+))))
+      (format s "~D" +app-version+))
+    (values)))
 
 (defun post-install ()
   (x:when-it (probe-file "profile.fas")
     (delete-file x:it)) ; might not be available (in update)
   (when (copy-asset-files *assets-lib*)
-    (shell "chmod a+w .eclrc")      ; for early android versions
-    (shell "chmod a+w settings/*")  ; (see above)
-    (ignore-errors (load ".eclrc")) ; don't hang on startup
+    (shell "chmod a+w .eclrc")         ; for early android versions
+    (shell "chmod a+w settings/*")     ; (see above)
+    (let ((*standard-output* nil))
+      (ignore-errors (load ".eclrc"))) ; don't hang on startup
     (delayed-eval 1000 "(help t)")
     :done))
 
 (defun ini ()
   (setf *standard-input* *query-io*) ; will use Input Dialog
   (si:install-bytecodes-compiler)
-  (when (probe-file ".eclrc")
-    (ignore-errors (load ".eclrc"))) ; don't hang on startup
+  (x:when-it (probe-file ".eclrc")
+    (ignore-errors (load x:it))) ; don't hang on startup
   (delayed-eval 0 (if (> +app-version+ (app-version))
                       "(and (eql::post-install) (eql::save-app-version))"
                       "(help t)")))
@@ -196,6 +198,7 @@
                ~%  :q  (quicklisp)             ; will install/load it~
                ~%  :s  (start-swank)           ; PC: adb forward tcp:4005 tcp:4005~
                ~%  :f  (dialogs:get-file-name) ; see dialogs:*file-name*~
+               ~%  :?  (editor:find-text)      ; :? zerop~
                ~%  :c                          ; clear output window~
                ~%  :k                          ; kill eval thread~
                ~%  (shell \"ls -la\")            ; see *output*~
