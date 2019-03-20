@@ -111,6 +111,15 @@ And just for fun you may try:
 
 
 
+### Installing Quicklisp libraries
+
+Since you can't really follow the progress while installing Quickisp libraries
+directly on the mobile device, it may be more conveniet to install them
+via the Slime REPL. In order to load/install Quicklisp from there, you need to
+eval: `(eql:quicklisp)`
+
+
+
 ### Developing a GUI interactively, using QML
 
 You can either use the EQL5 desktop version to build your app on the desktop
