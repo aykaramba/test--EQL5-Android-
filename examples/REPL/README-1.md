@@ -372,6 +372,20 @@ Now Quicklisp libraries like **drakma** (which depend on ssl) should work.
 
 
 
+### QWidget support
+
+Since this is just a port of EQL5/Desktop, you can obviously use `QWidget` and
+friends (although they are not really designed for mobile).
+
+As a test, just copy `examples/2-clock.lisp` from EQL5 to your mobile device
+and run it (it will look exaclty the same as on the desktop). To close a shown
+widget, just use the android back button.
+
+Please note that the above example is not made for reloading, for this you
+would need to change `(defvar *clock*` in `(defparameter *clock*`.
+
+
+
 ### Slime
 
 Please see [README-SLIME](README-2-SLIME.md)
