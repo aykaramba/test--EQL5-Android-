@@ -36,7 +36,9 @@
 (defun delayed-eval (msec string)
   (qsingle-shot msec (lambda () (funcall (sym 'eval* :editor) string))))
 
-(defconstant +app-version+ 1) ; will be updated on every ECL/EQL5 upgrade
+;; will be updated on every ECL/EQL5 upgrade
+;; N.B. always increment by 2, so 32bit will be odd and 64bit even
+(defconstant +app-version+ (+ 1 #+aarch64 1))
 
 (let ((file ".app-version"))
   (defun app-version ()
@@ -44,7 +46,7 @@
         (with-open-file (s file)
           (let ((str (make-string (file-length s))))
             (read-sequence str s)
-            (parse-integer str)))
+            (values (parse-integer str))))
         0))
   (defun save-app-version ()
     (with-open-file (s file :direction :output :if-exists :supersede)
@@ -63,11 +65,11 @@
     :done))
 
 (defun ini ()
-  (setf *standard-input* *query-io*) ; will use Input Dialog
+  (setf *standard-input* *query-io*)                   ; will use Input Dialog
   (si:install-bytecodes-compiler)
   (x:when-it (probe-file ".eclrc")
-    (ignore-errors (load x:it))) ; don't hang on startup
-  (delayed-eval 0 (if (> +app-version+ (app-version))
+    (ignore-errors (load x:it)))                       ; don't hang on startup
+  (delayed-eval 0 (if (/= +app-version+ (app-version)) ; both upgrade and downgrade
                       "(and (eql::post-install) (eql::save-app-version))"
                       "(help t)")))
 
