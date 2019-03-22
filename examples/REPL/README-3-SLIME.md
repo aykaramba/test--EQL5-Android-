@@ -106,7 +106,7 @@ And just for fun you may try:
 
   (qml-set *qml-command* "text" "(+ 1 2)")
 
-  (qml-call *qml-command* "append" (string (#\Newline)))
+  (qml-call *qml-command* "append" (string #\Newline))
 ```
 
 

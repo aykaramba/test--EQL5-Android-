@@ -535,7 +535,7 @@
 ;;; find text
 
 (defvar *plain-text-search* nil
-  "If set to T, FIND-TEXT will search for plain text search instead of a regular expression.")
+  "If set to T, FIND-TEXT will search for plain text instead of a regular expression.")
 
 (defun find-text (text)
   "Selects a regular expression (or plain text) if found, returning both the matched text and the position; restarts from top after last match."
