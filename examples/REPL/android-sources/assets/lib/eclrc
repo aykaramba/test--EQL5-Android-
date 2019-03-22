@@ -9,6 +9,9 @@
 ;; hide paren buttons
 ;;(qml:qml-set "rect_paren_buttons" "visible" nil)
 
+;; use plain text search (instead of regular expression)
+;;(setf editor:*plain-text-search* t)
+
 ;; OpenSSL libs for Quicklisp :cl+ssl, :drakma etc.
 ;; (they need to be loaded manually on android)
 (ffi:load-foreign-library "libcrypto.so")

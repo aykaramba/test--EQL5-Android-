@@ -4,6 +4,7 @@
   (:use :cl :eql :qml)
   (:export
    #:*file*
+   #:*plain-text-search*
    #:change-font
    #:close-all-parens
    #:eval*

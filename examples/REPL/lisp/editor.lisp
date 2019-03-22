@@ -534,22 +534,33 @@
 
 ;;; find text
 
+(defvar *plain-text-search* nil
+  "If set to T, FIND-TEXT will search for plain text search instead of a regular expression.")
+
 (defun find-text (text)
-  "Selects TEXT if found, starting from current cursor position; restarts from top after last match."
-  (let ((pos (|position| (|find| *qml-document-edit*
-                                 text
-                                 (qml-get *qml-edit* "cursorPosition")))))
-    (if (minusp pos)
-        (unless (zerop (qml-get *qml-edit* "cursorPosition"))
-          (qml-call *qml-edit* "deselect")
-          (qml-set *qml-edit* "cursorPosition" 0)
-          (princ "from top")
-          (find-text text))
-        (let ((start (- pos (length text))))
-          (qml-call *qml-edit* "select" start pos)
-          (values text start)))))
+  "Selects a regular expression (or plain text) if found, returning both the matched text and the position; restarts from top after last match."
+  (qlet (qreg-exp)
+    (unless *plain-text-search*
+      (setf qreg-exp (qnew "QRegExp(QString)" text)))
+    (let* ((cursor (|find| *qml-document-edit*
+                           (or qreg-exp text)
+                           (qml-get *qml-edit* "cursorPosition")))
+           (start (|selectionStart| cursor))
+           (end (|selectionEnd| cursor)))
+      (if (minusp start)
+          (unless (zerop (qml-get *qml-edit* "cursorPosition"))
+            (qml-call *qml-edit* "deselect")
+            (qml-set *qml-edit* "cursorPosition" 0)
+            (princ "from top")
+            (find-text text))
+          (progn
+            (qml-call *qml-edit* "select" start end)
+            (values (|selectedText| cursor)
+                    start))))))
 
 ;;; eval
+
+(defvar *ex-cmd* nil)
 
 (defun eval* (text)
   (if (find #\Newline text)
@@ -557,36 +568,42 @@
       (let ((text* (string-trim " " text)))
         (flet ((cmd (str)
                  (string-equal str text*)))
-          (if (cmd ":k")
-              (if eval:*eval-thread*
-                  (progn
-                    (mp:process-kill eval:*eval-thread*)
-                    (setf eval:*eval-thread* nil)
-                    (eval::set-eval-state nil)
-                    (eval::clear-buffers)
-                    (print-eval-output :error ":KILLED"))
-                  (print-eval-output :values "kill: eval thread not running"))
-              (let ((cmd (cond ((cmd ":h")
-                                "(eql:help)")
-                               ((cmd ":s")
-                                "(eql:start-swank)")
-                               ((cmd ":q")
-                                "(eql:quicklisp)")
-                               ((cmd ":a")
-                                "(require :asdf)")
-                               ((cmd ":f")
-                                "(dialogs:get-file-name)")
-                               ((cmd ":c")
-                                "(progn (qml:qml-call editor::*qml-output* \"clear\") (values))")
-                               ((cmd ":r")
-                                "(editor:reload-qml)") ; see README in example 'my'
-                               ((cmd ":u")
-                                "(eql:install-update)")
-                               ((cmd "*")
-                                (format nil "(progn~%  (editor::set-clipboard-text (prin1-to-string *))~%  *)"))
-                               ((x:starts-with ":? " text*)
-                                (format nil "(editor:find-text ~S)" (subseq text* 3))))))
-                (eval:feed-top-level (or cmd text))))))))
+          (cond ((x:empty-string text*)
+                 (when (and *ex-cmd*
+                            (x:starts-with "(editor:find-text " *ex-cmd*))
+                   (eval:feed-top-level *ex-cmd*)))
+                ((cmd ":k")
+                 (if eval:*eval-thread*
+                     (progn
+                       (mp:process-kill eval:*eval-thread*)
+                       (setf eval:*eval-thread* nil)
+                       (eval::set-eval-state nil)
+                       (eval::clear-buffers)
+                       (print-eval-output :error ":KILLED"))
+                     (print-eval-output :values "kill: eval thread not running")))
+                (t
+                 (let ((cmd (cond ((cmd ":h")
+                                   "(eql:help)")
+                                  ((cmd ":s")
+                                   "(eql:start-swank)")
+                                  ((cmd ":q")
+                                   "(eql:quicklisp)")
+                                  ((cmd ":a")
+                                   "(require :asdf)")
+                                  ((cmd ":f")
+                                   "(dialogs:get-file-name)")
+                                  ((cmd ":c")
+                                   "(progn (qml:qml-call editor::*qml-output* \"clear\") (values))")
+                                  ((cmd ":r")
+                                   "(editor:reload-qml)") ; see README in example 'my'
+                                  ((cmd ":u")
+                                   "(eql:install-update)")
+                                  ((cmd "*")
+                                   (format nil "(progn~%  (editor::set-clipboard-text (prin1-to-string *))~%  *)"))
+                                  ((x:starts-with ":? " text*)
+                                   (format nil "(editor:find-text ~S)" (subseq text* 3))))))
+                   (setf *ex-cmd* cmd)
+                   (eval:feed-top-level (or cmd text)))))))))
 
 (defun print-eval-output (type text)
   (let ((text* (qescape text))
@@ -650,15 +667,16 @@
     (setf out (open *history-file* :direction :output
                     :if-exists :append :if-does-not-exist :create)))
   (defun history-add (line)
-    (unless out
-      (history-ini))
-    (let ((len (length *history*)))
-      (when (or (zerop len)
-                (string/= line (aref *history* (1- len))))
-        (vector-push-extend line *history*)
-        (write-line line out)
-        (force-output out)))
-    (setf *history-index* (length *history*))) ; 1 after last
+    (unless (x:empty-string line)
+      (unless out
+        (history-ini))
+      (let ((len (length *history*)))
+        (when (or (zerop len)
+                  (string/= line (aref *history* (1- len))))
+          (vector-push-extend line *history*)
+          (write-line line out)
+          (force-output out)))
+      (setf *history-index* (length *history*)))) ; 1 after last
   (defun history-move (dir)
     (unless out
       (history-ini))
@@ -670,7 +688,8 @@
       (let ((text (aref *history* *history-index*)))
         (qml-set *qml-command* "text" text)
         (qml-set *qml-command* "cursorPosition"
-                 (- (length text) (if (x:ends-with ")" text) 1 0)))))))
+                 (- (length text) (if (x:ends-with ")" text) 1 0)))
+        text))))
 
 ;;; etc.
 
