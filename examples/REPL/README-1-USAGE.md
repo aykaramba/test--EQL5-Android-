@@ -14,9 +14,16 @@ Now you can `require` them as usual, e.g:
 To get **Quicklisp**, simply eval:
 
 ```
-  (quicklisp)
+  (eql:quicklisp)
 ```
 (or just `:q` on the command line)
+
+
+
+### Included ASDF libraries
+
+The following ASDF libraries are already included, ready to use:
+`:cl-ppcre`, `:iterate`, `:split-sequence`.
 
 
 

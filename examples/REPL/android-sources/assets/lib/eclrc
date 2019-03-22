@@ -3,7 +3,7 @@
 (x:when-it (probe-file "settings/colors.lisp")
   (load x:it))
 
-;; bigger font size
+;; bigger font size (one of :bigger, :smaller)
 ;;(editor:change-font :bigger 2)
 
 ;; hide paren buttons
