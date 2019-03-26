@@ -135,4 +135,4 @@ want to change interactively.
 
 --
 
-Please see also [README](README-1.md), **"Reload QML files from android"**
+Please see also [README-2](README-2-BUILD-APK.md), **"Reload QML files from android"**

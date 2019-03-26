@@ -3,7 +3,7 @@ Prepare
 -------
 
 You need to prepare your android development environment first, as described
-in `../../README-PREPARE.md`.
+in [README-PREPARE](../../README-PREPARE.md).
 
 (see also [known issues](http://wiki.qt.io/Qt_for_Android_known_issues))
 
@@ -78,7 +78,7 @@ process. It's located under your Qt installation directory, e.g.
   ~/Qt5.7.1/5.7/android_armv7/bin/androiddeployqt
 ```
 
-Run the tool using the third script:
+Run the tool using the second script:
 
 ```
   ./2-build-apk.sh
