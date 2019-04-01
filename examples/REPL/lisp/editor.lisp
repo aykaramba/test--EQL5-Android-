@@ -11,6 +11,8 @@
 
 (defvar *text-color*              "black")
 (defvar *background-color*        "white")
+(defvar *selected-text-color*     "white")
+(defvar *selection-color*         "firebrick")
 (defvar *parenthesis-color*       "lightslategray")
 (defvar *string-color*            "saddlebrown")
 (defvar *comment-color*           "lightslategray")
@@ -46,6 +48,9 @@
                             (cons *qml-rect-output*  *output-background-color*)))
     (qml-set (car item/color) "color"
              (cdr item/color)))
+  (dolist (item (list *qml-edit* *qml-command*))
+    (qml-set item "selectedTextColor" *selected-text-color*)
+    (qml-set item "selectionColor" *selection-color*))
   (unless (zerop (qml-get *qml-edit* "length"))
     (dolist (fun '("selectAll" "cut" "paste")) ; apply to editor
       (qml-call *qml-edit* fun))))
@@ -601,7 +606,7 @@
                                   ((cmd "*")
                                    (format nil "(progn~%  (editor::set-clipboard-text (prin1-to-string *))~%  *)"))
                                   ((x:starts-with ":? " text*)
-                                   (format nil "(editor:find-text ~S)" (subseq text* 3))))))
+                                   (format nil "(editor:find-text ~S)" (subseq text* #.(length ":? ")))))))
                    (setf *ex-cmd* cmd)
                    (eval:feed-top-level (or cmd text)))))))))
 

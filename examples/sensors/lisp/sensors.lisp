@@ -59,6 +59,7 @@
         (let* ((bubble (find-quick-item *qml-bubble*))
                (new-x (+ (|x| bubble) (/ (roll) 10)))
                (new-y (- (|y| bubble) (/ (pitch) 10))))
+          ;; direct/fast function calls (will not trigger eventual animations)
           (|setX| bubble (max 0 (min new-x *max-x*)))
           (|setY| bubble (max 0 (min new-y *max-y*))))))))
 

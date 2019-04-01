@@ -3,7 +3,7 @@
 #### Android
 
 Since a working (and patched) Swank version is already included, just eval
-`(start-swank)`, or simply `:s`, to start the server.
+`(eql:start-swank)`, or simply `:s`, to start the server.
 
 #### PC
 

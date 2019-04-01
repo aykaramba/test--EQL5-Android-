@@ -2,6 +2,8 @@
 
 (setf *text-color*              "black")
 (setf *background-color*        "white")
+(setf *selected-text-color*     "white")
+(setf *selection-color*         "firebrick")
 (setf *parenthesis-color*       "lightslategray")
 (setf *string-color*            "saddlebrown")
 (setf *comment-color*           "lightslategray")

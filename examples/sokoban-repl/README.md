@@ -30,4 +30,4 @@ The selected file is stored in `dialogs:*file-name*`.
 
 --
 
-See also **Reload QML files** in [../REPL/README-1](../REPL/README-1.md).
+See also **Reload QML files** in [../REPL/README-2](../REPL/README-2-BUILD-APK.md).

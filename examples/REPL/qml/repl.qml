@@ -290,6 +290,20 @@ StackView {
                     Component.onCompleted: Lisp.call("editor:delayed-ini")
 
                     onCursorRectangleChanged: flickOutput.ensureVisible(cursorRectangle)
+
+                    MouseArea {
+                        width: output.paintedWidth
+                        height: output.paintedHeight
+
+                        onPressed: {
+                            // custom link handling, since 'onLinkActivated' does not work within a Flickable
+                            var link = output.linkAt(mouse.x, mouse.y)
+                            if(link.length) {
+                                Qt.openUrlExternally(link)
+                            }
+                        }
+                    }
+
                 }
             }
         }

@@ -193,23 +193,39 @@
 
 (export 'shell)
 
+(defun file-text (file)
+  "To use together with '#.' reader macro, for embedding text in compiled files."
+  (with-open-file (s file)
+    (let ((text (make-string (file-length s))))
+      (read-sequence text s)
+      text)))
+
 (defun help (&optional startup)
-  (if (and startup (qml:qml-get nil "isPhone"))
-      (format t "  :h  (help)")
-      (format t "  :a  (require :asdf)          ; see asdf:load-system~
-               ~%  :q  (quicklisp)              ; will install/load it~
-               ~%  :s  (start-swank)            ; PC: adb forward tcp:4005 tcp:4005~
-               ~%  :f  (dialogs:get-file-name)  ; see dialogs:*file-name*~
-               ~%  :?  (editor:find-text regex) ; :? prin[1c] ; [Return] for next match~
-               ~%  :c                           ; clear output window~
-               ~%  :k                           ; kill eval thread~
-               ~%  (shell \"ls -la\")             ; see *output*~
-               ~%~
-               ~%  tap and hold to select/copy/paste/eval s-exp (e.g. on 'defun')~
-               ~%~
-               ~%  tap on [Back] to hide keyboard / show cursor move buttons; hold them to move to beginning/end of line/file~
-               ~%~
-               ~%  double [Space] for auto-completion (e.g. m-v-b)"))
+  (flet ((output (text &optional pre)
+           (qml:qml-call "output" "insert"
+                         (qml:qml-get "output" "cursorPosition")
+                         (if pre
+                             (format nil "<pre><font face='Hack'>~A</font></pre>" text)
+                             text))))
+    (let* ((mini (and startup (qml:qml-get nil "isPhone")))
+           (text (if mini
+                     (format nil "~% <b>:h</b> for help")
+                     (format nil "~% :a  (require :asdf)          ; see asdf:load-system~
+                                  ~% :q  (quicklisp)              ; will install/load it~
+                                  ~% :s  (start-swank)            ; PC: adb forward tcp:4005 tcp:4005~
+                                  ~% :f  (dialogs:get-file-name)  ; see dialogs:*file-name*~
+                                  ~% :?  (editor:find-text regex) ; :? prin[1c] ; [Return] for next match~
+                                  ~% :c                           ; clear output window~
+                                  ~% :k                           ; kill eval thread~
+                                  ~% (shell \"ls -la\")             ; see *output*~
+                                  ~%~
+                                  ~% * tap and hold to select/copy/paste/eval s-exp (e.g. on 'defun')~
+                                  ~% * tap on [Back] to hide keyboard / show cursor move buttons; hold them to move to beginning/end of line/file~
+                                  ~% * double [Space] for auto-completion (e.g. m-v-b)~
+                                  ~%~%"))))
+      (output text t)
+      (unless mini
+        (output #.(file-text "lisp/htm/docu-links.htm")))))
   (values))
 
 (export 'help)

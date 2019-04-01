@@ -21,7 +21,7 @@ int main(int argc, char** argv) {
     qputenv("QT_QPA_NO_TEXT_HANDLES", "1"); // no text selection handles/menu (we use our own)
 
     QApplication qapp(argc, argv);
-    new JNI(&qapp, "JNI");
+    JNI javaInterface(&qapp, "JNI");
 
     // splash pixmap (see "../../../img/logo.png")
     QLabel* splash = new QLabel;

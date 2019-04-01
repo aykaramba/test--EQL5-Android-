@@ -141,7 +141,9 @@ string if necessary; here: an int and a JS list):
 To evaluate JS code (available in QML), use function `qml:js`:
 
 ```
-  (qml:js nil "Qt.inputMethod.keyboardRectangle")
+  (qml:js nil "keyboardHeight()")                 ; JS function defined in 'repl.qml'
+
+  (qml:js nil "Qt.inputMethod.keyboardRectangle") ; global Qt property
 ```
 
 The first argument is the `this` context of JS; `nil` means the root item.
