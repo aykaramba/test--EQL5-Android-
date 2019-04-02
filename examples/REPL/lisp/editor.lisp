@@ -567,16 +567,23 @@
 
 (defvar *ex-cmd* nil)
 
+(defun feed-top-level (text)
+  (when (and eval:*eval-thread*
+             (confirm-dialog "Kill?" "Eval thread still running.<br><br>Kill it now?"))
+    (eval* ":k"))
+  (unless eval:*eval-thread*
+    (eval:feed-top-level text)))
+
 (defun eval* (text)
   (if (find #\Newline text)
-      (eval:feed-top-level text)
+      (feed-top-level text)
       (let ((text* (string-trim " " text)))
         (flet ((cmd (str)
                  (string-equal str text*)))
           (cond ((x:empty-string text*)
                  (when (and *ex-cmd*
                             (x:starts-with "(editor:find-text " *ex-cmd*))
-                   (eval:feed-top-level *ex-cmd*)))
+                   (feed-top-level *ex-cmd*)))
                 ((cmd ":k")
                  (if eval:*eval-thread*
                      (progn
@@ -608,7 +615,7 @@
                                   ((x:starts-with ":? " text*)
                                    (format nil "(editor:find-text ~S)" (subseq text* #.(length ":? ")))))))
                    (setf *ex-cmd* cmd)
-                   (eval:feed-top-level (or cmd text)))))))))
+                   (feed-top-level (or cmd text)))))))))
 
 (defun print-eval-output (type text)
   (let ((text* (qescape text))
@@ -747,16 +754,17 @@
     (write-sequence (qml-get *qml-edit* "text") s)
     (|clearUndoRedoStacks| *qml-document-edit*)))
 
-(defun confirm-save-dialog (title text)
-  (= |QMessageBox.Save|
+(defun confirm-dialog (title text &optional (ok-button |QMessageBox.Yes|))
+  (= ok-button
      (|question.QMessageBox| nil title text
-                             (logior |QMessageBox.Save| |QMessageBox.Cancel|))))
+                             (logior ok-button |QMessageBox.Cancel|))))
 
 (defun save-file ()
   (let ((dialog t))
     (when (and *file*
-               (confirm-save-dialog "Save?"
-                                    (format nil "Save to opened file, overwriting it?<br><br>~S<br>" *file*)))
+               (confirm-dialog "Save?"
+                               (format nil "Save to opened file, overwriting it?<br><br>~S<br>" *file*)
+                               |QMessageBox.Save|))
       (save-to-file *file*)
       (setf dialog nil))
     (when dialog
@@ -772,8 +780,9 @@
                                   :test 'string-equal))))
           (setf dialogs:*file-name* (x:cc dialogs:*file-name* ".lisp"))))
       (when (probe-file dialogs:*file-name*)
-        (unless (confirm-save-dialog "Overwrite?"
-                                     (format nil "File already exists; overwrite?<br><br>~S<br>" dialogs:*file-name*))
+        (unless (confirm-dialog "Overwrite?"
+                                (format nil "File already exists; overwrite?<br><br>~S<br>" dialogs:*file-name*)
+                                |QMessageBox.Save|)
           (setf ok nil)))
       (when ok
         (setf *file* dialogs:*file-name*)
@@ -783,8 +792,9 @@
   (when (and *file*
              (qml-get *qml-edit* "canUndo")
              (if confirm
-                 (confirm-save-dialog "Save changes?"
-                                      (format nil "Save changes to current file?<br><br>~S<br>" *file*))
+                 (confirm-dialog "Save changes?"
+                                 (format nil "Save changes to current file?<br><br>~S<br>" *file*)
+                                 |QMessageBox.Save|)
                  t))
     (save-to-file *file*)))
 
