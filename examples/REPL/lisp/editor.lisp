@@ -415,11 +415,14 @@
       (+ *current-depth* *current-keyword-indent*)))
 
 (defun return-pressed (line-number)
-  (let ((spaces (indentation (|text| (|findBlockByLineNumber| *qml-document-edit* line-number)))))
-    (unless (zerop spaces)
-      (qml-call *qml-edit* "insert"
-                (qml-get *qml-edit* "cursorPosition")
-                (make-string spaces)))))
+  (let* ((text-block (|findBlockByLineNumber| *qml-document-edit* line-number))
+         (line (|text| text-block)))
+    (right-paren text-block line) ; update current indentation without entering ')'
+    (let ((spaces (indentation line)))
+      (unless (zerop spaces)
+        (qml-call *qml-edit* "insert"
+                  (qml-get *qml-edit* "cursorPosition")
+                  (make-string spaces))))))
 
 ;;; paren highlighting
 
@@ -458,30 +461,30 @@
     (when (zerop n)
       (return-from paren-match-index i))))
 
-(defun code-region (text-cursor curr-line &optional right)
+(defun code-region (text-block curr-line &optional right)
   (let ((max (|lineCount| (if (qml-get *qml-edit* "activeFocus")
                               *qml-document-edit*
                               *qml-document-command*))))
     (with-output-to-string (s)
       (write-line (if right (nreverse curr-line) curr-line) s)
-      (do* ((n (|blockNumber| text-cursor) (+ n (if right -1 1)))
-            (text-block (funcall (if right '|previous| '|next|) (|block| text-cursor))
-                        (funcall (if right '|previous| '|next|) text-block ))
-            (text (|text| text-block) (|text| text-block)))
+      (do* ((n (|blockNumber| text-block) (+ n (if right -1 1)))
+            (curr-block (funcall (if right '|previous| '|next|) text-block)
+                        (funcall (if right '|previous| '|next|) curr-block))
+            (text (|text| curr-block) (|text| curr-block)))
            ((or (if right (zerop n) (= n max))
                 (x:empty-string (string-trim " " text))))
         (write-line (if right (nreverse text) text) s)))))
 
-(defun left-right-paren (right text-cursor curr-line &optional pos)
-  (let ((code (code-parens-only (code-region text-cursor curr-line right) right)))
+(defun left-right-paren (right text-block curr-line &optional pos)
+  (let ((code (code-parens-only (code-region text-block curr-line right) right)))
     (x:when-it (paren-match-index code)
       (when right
         (update-indentations code x:it (- (position #\Newline code :start x:it) x:it 1)))
       x:it)))
 
-(defun right-paren (text-cursor curr-line)
+(defun right-paren (text-block curr-line)
   (unless (x:ends-with "\\)" curr-line)
-    (left-right-paren :right text-cursor curr-line)))
+    (left-right-paren :right text-block curr-line)))
 
 (defun active-edit ()
   (if (qml-get *qml-edit* "activeFocus")
@@ -495,14 +498,16 @@
     (setf *cursor-indent* pos)
     (when (and (plusp pos)
                (char= #\) (char line (1- pos))))
-      (show-matching-paren text-cursor (subseq line 0 pos) :right))))
+      (show-matching-paren text-block
+                           (subseq line 0 pos)
+                           (|position| text-cursor)
+                           :right))))
 
 (let ((ex-from -1))
-  (defun show-matching-paren (text-cursor line type)
-    (x:when-it (right-paren text-cursor line)
+  (defun show-matching-paren (text-block line pos type)
+    (x:when-it (right-paren text-block line)
       (let* ((edit (active-edit))
              (set-y (string= edit *qml-edit*))
-             (pos (|position| text-cursor))
              (from (- pos x:it 1))
              (color (qml-get edit "selectionColor")))
         (when (/= from ex-from)
