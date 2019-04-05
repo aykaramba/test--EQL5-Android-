@@ -403,8 +403,10 @@
            (auto-indent    (auto-indent-spaces (read* (reverse (subseq code 0 pos-keyword)))))
            (in-local       (find (read* (reverse (subseq code 0 pos-local)))
                                  '(flet labels macrolet)))
-           (local-indent   (x:when-it (and in-local (pos-newline pos-local)) (- x:it pos-local 1))))
-      (setf *current-depth*          (or local-indent (if auto-indent (or keyword-indent pos) pos))
+           (local-indent   (x:when-it (and in-local (pos-newline pos-local)) (- x:it pos-local 1)))
+           (1st-non-space  (or (position #\Space (reverse code)) (length code)))) ; see RETURN-PRESSED
+      (setf *current-depth*          (min (or local-indent (if auto-indent (or keyword-indent pos) pos))
+                                          1st-non-space)
             *current-keyword-indent* (if local-indent
                                          (+ 5 (length (symbol-name in-local)))
                                          (or auto-indent 0))))))
