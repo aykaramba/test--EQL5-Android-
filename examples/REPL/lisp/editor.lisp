@@ -393,8 +393,10 @@
         (or (position #\Space (if space line* line) :test 'char/= :start (or space 0))
             0))))
 
-(defun update-indentations (code indent pos)
-  (flet ((pos-newline (start)
+(defvar *indentation-already-calculated* nil)
+
+(defun update-indentations (code indent pos return-pressed)
+  (flet ((pos-newline (&optional (start 0))
            (when start
              (or (position #\Newline code :start start) (length code)))))
     (let* ((pos-keyword    (paren-match-index code -1))
@@ -403,13 +405,20 @@
            (auto-indent    (auto-indent-spaces (read* (reverse (subseq code 0 pos-keyword)))))
            (in-local       (find (read* (reverse (subseq code 0 pos-local)))
                                  '(flet labels macrolet)))
-           (local-indent   (x:when-it (and in-local (pos-newline pos-local)) (- x:it pos-local 1)))
-           (1st-non-space  (or (position #\Space (reverse code)) (length code)))) ; see RETURN-PRESSED
-      (setf *current-depth*          (min (or local-indent (if auto-indent (or keyword-indent pos) pos))
-                                          1st-non-space)
+           (local-indent   (x:when-it (and in-local (pos-newline pos-local)) (- x:it pos-local 1))))
+      (setf *current-depth*          (or local-indent
+                                         (if auto-indent (or keyword-indent pos) pos))
             *current-keyword-indent* (if local-indent
                                          (+ 5 (length (symbol-name in-local)))
-                                         (or auto-indent 0))))))
+                                         (or auto-indent 0))))
+    (if return-pressed
+        (unless *indentation-already-calculated*
+          (let ((line (subseq code 0 (pos-newline))))
+            (unless (find #\( line)
+              (let* ((pos (position #\Space line))
+                     (depth (if pos (- (length line) pos) 0)))
+                (setf *current-depth* (- depth (if (plusp depth) *current-keyword-indent* 0)))))))
+        (setf *indentation-already-calculated* t))))
 
 (defun indentation (line)
   (if (x:empty-string (string-trim " " line))
@@ -419,7 +428,8 @@
 (defun return-pressed (line-number)
   (let* ((text-block (|findBlockByLineNumber| *qml-document-edit* line-number))
          (line (|text| text-block)))
-    (right-paren text-block line) ; update current indentation without entering ')'
+    (right-paren text-block line :return-pressed) ; update current indentation when no ')' has been inserted
+    (setf *indentation-already-calculated* nil)
     (let ((spaces (indentation line)))
       (unless (zerop spaces)
         (qml-call *qml-edit* "insert"
@@ -477,16 +487,16 @@
                 (x:empty-string (string-trim " " text))))
         (write-line (if right (nreverse text) text) s)))))
 
-(defun left-right-paren (right text-block curr-line &optional pos)
+(defun left-right-paren (right text-block curr-line &optional pos return-pressed)
   (let ((code (code-parens-only (code-region text-block curr-line right) right)))
     (x:when-it (paren-match-index code)
       (when right
-        (update-indentations code x:it (- (position #\Newline code :start x:it) x:it 1)))
+        (update-indentations code x:it (- (position #\Newline code :start x:it) x:it 1) return-pressed))
       x:it)))
 
-(defun right-paren (text-block curr-line)
+(defun right-paren (text-block curr-line &optional return-pressed)
   (unless (x:ends-with "\\)" curr-line)
-    (left-right-paren :right text-block curr-line)))
+    (left-right-paren :right text-block curr-line nil return-pressed)))
 
 (defun active-edit ()
   (if (qml-get *qml-edit* "activeFocus")
