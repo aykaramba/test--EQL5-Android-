@@ -12,7 +12,7 @@ To get the exact ECL git snapshot from above, you may do:
 
 * clone current ECL in a temp dir (e.g. `~/tmp/`)
 * in above dir do `git reset -q 41eb59ab467dca456473f08b0533cd5385ea7b4f`
-* in the ECL destination dir, clone again from the above temp dir (e.g. `git clone ~/tmp/.../.git`
+* in the ECL destination dir, clone again from the above temp dir (e.g. `git clone ~/tmp/.../.git`)
 
 
 
