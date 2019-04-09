@@ -585,9 +585,11 @@
 (defvar *ex-cmd* nil)
 
 (defun feed-top-level (text)
-  (when (and eval:*eval-thread*
-             (confirm-dialog "Kill?" "Eval thread still running.<br><br>Kill it now?"))
-    (eval* ":k"))
+  (when eval:*eval-thread*
+    (if (mp:process-active-p eval:*eval-thread*)
+        (when (confirm-dialog "Kill?" "Eval thread still running.<br><br>Kill it now?")
+          (eval* ":k"))
+        (setf eval:*eval-thread* nil)))
   (unless eval:*eval-thread*
     (eval:feed-top-level text)))
 
@@ -604,7 +606,8 @@
                 ((cmd ":k")
                  (if eval:*eval-thread*
                      (progn
-                       (mp:process-kill eval:*eval-thread*)
+                       (when (mp:process-active-p eval:*eval-thread*)
+                         (mp:process-kill eval:*eval-thread*))
                        (setf eval:*eval-thread* nil)
                        (eval::set-eval-state nil)
                        (eval::clear-buffers)
