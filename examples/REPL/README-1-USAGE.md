@@ -122,9 +122,9 @@ image where your REPL lives in, so you can clear it directly like this:
 ```
 (or just `:c` on the command line)
 
-For trivial debugging, you can use a simple (blocking) message box from both
-Lisp and QML (remember that `qmsg` accepts any Lisp value, converting it to a
-string if necessary; here: an int and a JS list):
+For trivial debugging (or as an output window) you can use a simple (blocking)
+**message box** from both Lisp and QML (remember that `qmsg` accepts any Lisp
+value, converting it to a string if necessary; here: an int and a JS list):
 
 **Lisp**
 ```
@@ -136,6 +136,14 @@ string if necessary; here: an int and a JS list):
   import EQL5 1.0
 
   Lisp.call("qmsg", ["var x", x, "var y", y])
+```
+
+The message box will add a vertical scrollbar if necessary. To control the Lisp
+object output width, simply use `*print-right-margin*` (number of characters).
+Note also that you may use simple `html` tags in the message box, like:
+
+```
+  (qmsg "<font color='red'><b>BINGO!</b></font>")
 ```
 
 To evaluate JS code (available in QML), use function `qml:js`:
