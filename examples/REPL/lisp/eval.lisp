@@ -107,7 +107,7 @@
 (defun start-top-level ()
   (si::%top-level)
   (setf *eval-thread* nil)
-  (qsingle-shot 100 'top-level-exited))
+  (qlater 'top-level-exited))
 
 (defun top-level-exited ()
   (write-output :trace  *trace-output-buffer*)

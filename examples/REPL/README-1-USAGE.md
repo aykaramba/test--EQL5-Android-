@@ -42,7 +42,7 @@ Holding the `)` button will close all currently open parens.
 Tap and hold on the beginning (or inside) of an expression (e.g. on `defun`) to
 select the whole expression, and to show the popup menu for copy and paste. If
 you paste the expression to a different indentation level, the indentation will
-be automatically adapted.
+be adapted automatically.
 
 To eval the selected expression only, just click on the lambda button of the
 popup menu.
@@ -124,7 +124,7 @@ image where your REPL lives in, so you can clear it directly like this:
 
 For trivial debugging (or as an output window) you can use a simple (blocking)
 **message box** from both Lisp and QML (remember that `qmsg` accepts any Lisp
-value, converting it to a string if necessary; here: an int and a JS list):
+value, converting it to a string if necessary; here: an `int` and a JS `list`):
 
 **Lisp**
 ```
