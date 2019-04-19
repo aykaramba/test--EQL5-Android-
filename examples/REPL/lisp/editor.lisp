@@ -340,7 +340,7 @@
   (defun edit-line-count-changed (new)
     (when (> new old)
       (x:when-it (current-line)
-        (return-pressed x:it)))
+        (qlater (lambda () (return-pressed x:it))))) ; QLATER: avoid race condition
     (setf old new))
   (defun reset-line-count ()
     (setf old 1)))
@@ -413,11 +413,14 @@
                                          (or auto-indent 0))))
     (if return-pressed
         (unless *indentation-already-calculated*
-          (let ((line (subseq code 0 (pos-newline))))
-            (unless (find #\( line)
-              (let* ((pos (position #\Space line))
-                     (depth (if pos (- (length line) pos) 0)))
-                (setf *current-depth* (- depth (if (plusp depth) *current-keyword-indent* 0)))))))
+          (let* ((line  (reverse (subseq code 0 (pos-newline))))
+                 (par   (position #\( line :from-end t))
+                 (spc   (position #\Space line :start (or par 0)))
+                 (depth (position-if-not (lambda (ch) (char= #\Space ch)) line
+                                         :start (or spc 0))))
+            (when depth
+              (setf *current-depth*          (if (char= #\; (char line 0)) 0 depth)
+                    *current-keyword-indent* 0))))
         (setf *indentation-already-calculated* t))))
 
 (defun indentation (line)
@@ -434,7 +437,9 @@
       (unless (zerop spaces)
         (qml-call *qml-edit* "insert"
                   (qml-get *qml-edit* "cursorPosition")
-                  (make-string spaces))))))
+                  (make-string spaces)))))
+  (setf *current-depth*          0
+        *current-keyword-indent* 0))
 
 ;;; paren highlighting
 
