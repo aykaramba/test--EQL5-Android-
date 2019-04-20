@@ -131,6 +131,7 @@
 (defun end-position (string)
   (multiple-value-bind (x end)
       (read* string)
+    (declare (ignore x))
     (when (numberp end)
       end)))
 
@@ -395,7 +396,7 @@
 
 (defvar *indentation-already-calculated* nil)
 
-(defun update-indentations (code indent pos return-pressed)
+(defun update-indentations (code pos return-pressed)
   (flet ((pos-newline (&optional (start 0))
            (when start
              (or (position #\Newline code :start start) (length code)))))
@@ -414,13 +415,22 @@
     (if return-pressed
         (unless *indentation-already-calculated*
           (let* ((line  (reverse (subseq code 0 (pos-newline))))
-                 (par   (position #\( line :from-end t))
+                 (par1  (position #\( line :from-end t))
+                 (par2  (position #\) line :from-end t))
+                 (par   (and par1 (or (not par2) (> par1 par2)) par1))
                  (spc   (position #\Space line :start (or par 0)))
                  (depth (position-if-not (lambda (ch) (char= #\Space ch)) line
                                          :start (or spc 0))))
+            (when (and depth par (< depth par))
+              (setf depth par))
+            (when (and par
+                       (not spc)
+                       (zerop *current-keyword-indent*))
+              (setf depth (1+ par)))
             (when depth
-              (setf *current-depth*          (if (char= #\; (char line 0)) 0 depth)
-                    *current-keyword-indent* 0))))
+              (setf *current-depth* (if (char= #\; (char line 0)) 0 depth))
+              (when spc
+                (setf *current-keyword-indent* 0)))))
         (setf *indentation-already-calculated* t))))
 
 (defun indentation (line)
@@ -492,16 +502,16 @@
                 (x:empty-string (string-trim " " text))))
         (write-line (if right (nreverse text) text) s)))))
 
-(defun left-right-paren (right text-block curr-line &optional pos return-pressed)
+(defun left-right-paren (right text-block curr-line &optional return-pressed)
   (let ((code (code-parens-only (code-region text-block curr-line right) right)))
     (x:when-it (paren-match-index code)
       (when right
-        (update-indentations code x:it (- (position #\Newline code :start x:it) x:it 1) return-pressed))
+        (update-indentations code (- (position #\Newline code :start x:it) x:it 1) return-pressed))
       x:it)))
 
 (defun right-paren (text-block curr-line &optional return-pressed)
   (unless (x:ends-with "\\)" curr-line)
-    (left-right-paren :right text-block curr-line nil return-pressed)))
+    (left-right-paren :right text-block curr-line return-pressed)))
 
 (defun active-edit ()
   (if (qml-get *qml-edit* "activeFocus")
@@ -517,11 +527,10 @@
                (char= #\) (char line (1- pos))))
       (show-matching-paren text-block
                            (subseq line 0 pos)
-                           (|position| text-cursor)
-                           :right))))
+                           (|position| text-cursor)))))
 
 (let ((ex-from -1))
-  (defun show-matching-paren (text-block line pos type)
+  (defun show-matching-paren (text-block line pos)
     (x:when-it (right-paren text-block line)
       (let* ((edit (active-edit))
              (set-y (string= edit *qml-edit*))
