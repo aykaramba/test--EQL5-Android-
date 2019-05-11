@@ -1,3 +1,5 @@
+(setf eql:*break-on-errors* nil)
+
 (load "dependencies")
 (load "lisp/qml-lisp")
 (load "package")
@@ -11,6 +13,7 @@
 (load "lisp/dialogs")
 (load "lisp/thread-safe")
 (load "lisp/editor")
+(qlater (lambda () (load "lisp/settings")))
 
 (progn
   (editor:start)

@@ -91,6 +91,7 @@
           (format t "~A~%~%~A" #.(make-string 50 :initial-element #\_) str))
       (multiple-value-bind (x end)
           (ignore-errors (read-from-string str))
+        (declare (ignore x))
         ;; use LOAD if there is more than 1 form
         (setf si::*read-string*
               (if (eql (length str) end)

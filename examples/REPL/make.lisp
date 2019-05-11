@@ -1,5 +1,5 @@
 ;;;
-;;; This assumes that you already ran 'make-0-ASDF.lisp', in order to build
+;;; This assumes that you already ran 'make-ASDF.lisp', in order to build
 ;;; the whole list of all files of your 'repl.asd' system.
 ;;; 
 ;;; (You only need to repeat the above on Quicklisp/ASDF dependency changes.)
