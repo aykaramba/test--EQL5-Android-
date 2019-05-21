@@ -339,10 +339,11 @@
 
 (let ((old 1))
   (defun edit-line-count-changed (new)
-    (when (> new old)
-      (x:when-it (current-line)
-        (qlater (lambda () (return-pressed x:it))))) ; QLATER: avoid race condition
-    (setf old new))
+    (unless *pasting*
+      (when (> new old)
+        (x:when-it (current-line)
+          (qlater (lambda () (return-pressed x:it))))) ; QLATER: avoid race condition
+      (setf old new)))
   (defun reset-line-count ()
     (setf old 1)))
 
@@ -519,15 +520,16 @@
       *qml-command*))
 
 (defun cursor-position-changed (text-cursor)
-  (let* ((text-block (|block| text-cursor))
-         (line (|text| text-block))
-         (pos (|positionInBlock| text-cursor)))
-    (setf *cursor-indent* pos)
-    (when (and (plusp pos)
-               (char= #\) (char line (1- pos))))
-      (show-matching-paren text-block
-                           (subseq line 0 pos)
-                           (|position| text-cursor)))))
+  (unless *pasting*
+    (let* ((text-block (|block| text-cursor))
+           (line (|text| text-block))
+           (pos (|positionInBlock| text-cursor)))
+      (setf *cursor-indent* pos)
+      (when (and (plusp pos)
+                 (char= #\) (char line (1- pos))))
+        (show-matching-paren text-block
+                             (subseq line 0 pos)
+                             (|position| text-cursor))))))
 
 (let ((ex-from -1))
   (defun show-matching-paren (text-block line pos)
@@ -890,9 +892,12 @@
           (setf *selection-start*    0
                 *cursor-indent-copy* 0)))))
 
+(defvar *pasting* nil)
+
 (defun paste ()
   "Paste text adapting the indentation."
-  (let ((edit (active-edit))
+  (let ((*pasting* t)
+        (edit (active-edit))
         (clip-text (clipboard-text)))
     (when (and (string= *qml-command* edit)
                (find #\Newline clip-text))
