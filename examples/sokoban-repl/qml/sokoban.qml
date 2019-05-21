@@ -11,7 +11,7 @@ StackView {
 
     property bool isPhone: (Math.max(width, height) < 1000) // trivial but seems reliable
 
-    function isLandscape() { return (Screen.primaryOrientation == Qt.LandscapeOrientation) }
+    function isLandscape() { return (Screen.primaryOrientation === Qt.LandscapeOrientation) }
 
     // show/hide dialogs (using StackView)
     // (we can't call 'push()'/'pop()' from Lisp: no C++ interface, so we call JS from Lisp instead)
@@ -22,7 +22,7 @@ StackView {
     Ext.FileBrowser { id: fileDialogInstance }
 
     Keys.onPressed: {
-        if(event.key == Qt.Key_Back) {
+        if(event.key === Qt.Key_Back) {
             event.accepted = true
             Lisp.call("eql:back-pressed")
         }

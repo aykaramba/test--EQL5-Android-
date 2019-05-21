@@ -20,7 +20,7 @@ StackView {
     Ext.FileBrowser { id: fileDialogInstance }
 
     Keys.onPressed: {
-        if(event.key == Qt.Key_Back) {
+        if(event.key === Qt.Key_Back) {
             console.log("back pressed")
             event.accepted = true
             Lisp.call("eql:back-pressed")
