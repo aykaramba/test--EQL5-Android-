@@ -342,8 +342,8 @@
     (unless *pasting*
       (when (> new old)
         (x:when-it (current-line)
-          (qlater (lambda () (return-pressed x:it))))) ; QLATER: avoid race condition
-      (setf old new)))
+          (qlater (lambda () (return-pressed x:it)))))) ; QLATER: avoid race condition
+    (setf old new))
   (defun reset-line-count ()
     (setf old 1)))
 
