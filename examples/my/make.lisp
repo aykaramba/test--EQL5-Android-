@@ -1,5 +1,11 @@
 (load "../../utils/EQL5-symbols")
-(load "../../utils/cross-compile")
+
+;; pass command line argument '64' for aarch64
+
+(load (x:cc "../../utils/cross-compile"
+            (if (find "64" (ext:command-args) :test 'search)
+                "-64"
+                "")))
 
 (require :cmp)
 
@@ -25,7 +31,7 @@
 
 (trace c::builder) ; print out all the object files involved
 
-(push :release *features*)
+(pushnew :release *features*)
 
 (defparameter *force-compile* (find "-f" (ext:command-args) :test 'string=))
 

@@ -1,30 +1,33 @@
 #ifndef LOAD_H
 #define LOAD_H
 
-#include <QApplication>
 #include <QtAndroid> 
 #include <QDateTime>
+#include <QEventLoop>
 
 QT_BEGIN_NAMESPACE
 
-class Qt_EQL_Application : public QApplication {
+class JNI : public QObject {
     Q_OBJECT
 public:
-    Qt_EQL_Application(int argc, char** argv) : QApplication(argc, argv) {}
+    JNI(QObject*, const QString&);
 
     Q_INVOKABLE bool checkPermission(const QString& name) {
         // e.g. "android.permission.WRITE_EXTERNAL_STORAGE"
         // this handles the new Android permission model, starting with API version 23 (Android 6),
         // that is: we need to ask for the permission at runtime (every time we need a permission)
+        bool granted = true;
 #if QT_VERSION > 0x050A00 // 5.10
         QtAndroid::PermissionResult res = QtAndroid::checkPermission(name);
         if(res == QtAndroid::PermissionResult::Denied) {
-            QtAndroid::requestPermissionsSync(QStringList() << name);
-            res = QtAndroid::checkPermission(name);
-            if(res == QtAndroid::PermissionResult::Denied) {
-                return false; }}
+            // we use our own sync call because requestPermissionsSync() may hang
+            QEventLoop loop;
+            QtAndroid::requestPermissions(QStringList() << name, [&](const QtAndroid::PermissionResultMap& res) {
+                granted = (res[name] == QtAndroid::PermissionResult::Granted);
+                loop.exit(); } );
+            loop.exec(QEventLoop::ExcludeUserInputEvents); }
 #endif
-        return true; }
+        return granted; }
 
     Q_INVOKABLE void restartApp() {
         // stolen from: https://www.kdab.com/qt-on-android-how-to-restart-your-application/
