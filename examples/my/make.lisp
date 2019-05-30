@@ -1,6 +1,7 @@
 (load "../../utils/EQL5-symbols")
 
 ;; pass command line argument '64' for aarch64
+;; (not needed if you use 'ecl-android-64' alias)
 
 (load (x:cc "../../utils/cross-compile"
             (if (find "64" (ext:command-args) :test 'search)
