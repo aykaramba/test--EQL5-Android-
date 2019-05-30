@@ -34,7 +34,7 @@ through '../README-PREPARE.md').
 Edit file 'android-make.lisp' and adapt the path to your 'EQL5-symbols.lisp'
 file (first line); then do:
 
-  $ ecl-android -shell android-make.lisp
+  $ ecl-android --shell android-make.lisp
   $ qmake-android android_eql5.pro
   $ make
 

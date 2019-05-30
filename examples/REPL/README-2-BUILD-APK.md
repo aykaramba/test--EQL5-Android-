@@ -56,7 +56,7 @@ Now run:
 
 ```
   $ cd ~/eql5-android/examples/REPL
-  $ ecl -shell make-ASDF.lisp
+  $ ecl --shell make-ASDF.lisp
 ```
 
 This will collect the complete (recursive on dependencies) list of all the
@@ -91,20 +91,20 @@ now a trivial task.
 **32 bit**
 
 ```
-  ./1-copy-libs.sh             # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
+  ./1-copy-libs.sh              # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
 
-  ecl-android -shell make.lisp # note 'ecl-android'
-  qmake-android repl.pro       # note 'qmake-android'
+  ecl-android --shell make.lisp # note 'ecl-android'
+  qmake-android repl.pro        # note 'qmake-android'
   make
 ```
 
 **64 bit**
 
 ```
-  ./1-copy-libs-64.sh                # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
+  ./1-copy-libs-64.sh              # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
 
-  ecl-android-64 -shell make.lisp 64 # note last '64'
-  qmake-android-64 repl64.pro        # note 'repl64.pro'
+  ecl-android-64 --shell make.lisp
+  qmake-android-64 repl64.pro      # note 'repl64.pro'
   make
 ```
 
