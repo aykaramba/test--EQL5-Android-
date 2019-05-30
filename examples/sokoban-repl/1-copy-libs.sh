@@ -23,4 +23,5 @@ $ANDROID_NDK_ROOT/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin
 
 mkdir -p android-sources/assets/lib/quicklisp/local-projects
 
+rm -fr            android-sources/assets/lib/quicklisp/local-projects/slime
 cp -r ../../slime android-sources/assets/lib/quicklisp/local-projects/

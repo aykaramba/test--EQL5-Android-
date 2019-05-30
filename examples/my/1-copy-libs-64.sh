@@ -32,4 +32,5 @@ $ANDROID_NDK_TOOLCHAIN_64/bin/aarch64-linux-android-strip android-sources/assets
 
 mkdir -p android-sources/assets/lib/quicklisp/local-projects
 
+rm -fr            android-sources/assets/lib/quicklisp/local-projects/slime
 cp -r ../../slime android-sources/assets/lib/quicklisp/local-projects/
