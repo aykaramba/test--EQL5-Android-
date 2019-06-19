@@ -126,13 +126,18 @@ The following script will build a full version, including all of Qt5 (both
 widgets and QML), because the **ministro** service for the Qt libs seems not
 to work on some devices:
 
+(Please note that cpying the 32/64 Manifest file is only necessary if you
+switch from 32 to 64 bit or vice versa.)
+
 **32 bit**
 ```
+  cp android-sources/.AndroidManifest-32.xml android-sources/AndroidManifest.xml
   ./2-build-apk.sh
 ```
 
 **64 bit**
 ```
+  cp android-sources/.AndroidManifest-64.xml android-sources/AndroidManifest.xml
   ./2-build-apk-64.sh
 ```
 
