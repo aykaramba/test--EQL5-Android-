@@ -211,8 +211,8 @@
            (text (if mini
                      (format nil "~% <b>:h</b> for help")
                      (format nil "~% :a  (require :asdf)          ; see asdf:load-system~
-                                  ~% :q  (quicklisp)              ; will install/load it~
-                                  ~% :s  (start-swank)            ; PC: adb forward tcp:4005 tcp:4005~
+                                  ~% :q  (eql:quicklisp)          ; will install/load it~
+                                  ~% :s  (eql:start-swank)        ; PC: adb forward tcp:4005 tcp:4005~
                                   ~% :f  (dialogs:get-file-name)  ; see dialogs:*file-name*~
                                   ~% :?  (editor:find-text regex) ; :? prin[1c] ; [Return] for next match~
                                   ~% :c                           ; clear output window~
