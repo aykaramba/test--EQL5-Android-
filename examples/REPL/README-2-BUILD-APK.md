@@ -126,8 +126,8 @@ The following script will build a full version, including all of Qt5 (both
 widgets and QML), because the **ministro** service for the Qt libs seems not
 to work on some devices:
 
-(Please note that cpying the 32/64 Manifest file is only necessary if you
-switch from 32 to 64 bit or vice versa.)
+(Please note that copying the 32/64 Manifest file is only necessary if you
+switch from the 32bit build to the 64bit one, or vice versa.)
 
 **32 bit**
 ```
