@@ -8,11 +8,10 @@ The **64bit** version requires *exactly* the following development environment:
 * Qt 5.12.1 [qt-opensource-linux-x64-5.12.1.run](https://download.qt.io/archive/qt/5.12/5.12.1/)
 * Android [NDK version 18b](https://developer.android.com/ndk/downloads/older_releases.html)
 
-To get the exact ECL git snapshot from above, you may do:
+To get the exact ECL git snapshot from above, do:
 
-* clone current ECL in a temp dir (e.g. `~/tmp/`)
-* in above dir do `git reset -q 41eb59ab467dca456473f08b0533cd5385ea7b4f`
-* in the ECL destination dir, clone again from the above temp dir (e.g. `git clone ~/tmp/.../.git`)
+* clone current ECL
+* run `git reset --hard -q 41eb59ab467dca456473f08b0533cd5385ea7b4f`
 
 
 
