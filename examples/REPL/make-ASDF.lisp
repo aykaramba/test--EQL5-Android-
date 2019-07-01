@@ -16,8 +16,6 @@
 
 (ext:package-lock :common-lisp t)
 
-(push "./" asdf:*central-registry*)
-
 ;;; load here (not earlier)
 
 (load "../../utils/EQL5-symbols")
@@ -25,7 +23,9 @@
 
 ;; dummy load to collect all file names
 
-(asdf:load-system :repl)
+(progn
+  (push "./" asdf:*central-registry*)
+  (asdf:load-system :repl))
 
 ;; extract file names from their compile cache name and safe file list
 
@@ -36,6 +36,4 @@
            (start (search (subseq file 0 cache) file :from-end t)))
       (write-line (subseq file start) s))))
 
-(progn
-  (format t "~%~D files~%~%" (length *files*))
-  (ext:quit))
+(format t "~%~D files~%~%" (length *files*))
