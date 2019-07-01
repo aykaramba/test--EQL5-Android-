@@ -193,13 +193,6 @@
 
 (export 'shell)
 
-(defun file-text (file)
-  "To use together with '#.' reader macro, for embedding text in compiled files."
-  (with-open-file (s file)
-    (let ((text (make-string (file-length s))))
-      (read-sequence text s)
-      text)))
-
 (defun help (&optional startup)
   (flet ((output (text &optional pre)
            (qml:qml-call "output" "insert"
@@ -225,7 +218,10 @@
                                   ~%~%"))))
       (output text t)
       (unless mini
-        (output #.(file-text "lisp/htm/docu-links.htm")))))
+        (output #.(with-open-file (s "lisp/htm/docu-links.htm"))
+                    (let ((text (make-string (file-length s))))
+                      (read-sequence text s)
+                      text)))))
   (values))
 
 (export 'help)

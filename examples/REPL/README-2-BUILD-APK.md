@@ -29,38 +29,15 @@ this property in
 instead, this is only here to show how to integrate eventually needed ASDF
 libraries.*
 
-N.B: This needs to be done only once.
-
-This is only a **dummy build** in order to collect all file names in the
-right order, and save the file list for cross-compiling.
-
-Before running it, you need to delete 2 directories.
-
-Change to (the equivalent in your home dir):
+Run:
 
 ```
-  $ cd ~/.cache/common-lisp/ecl-16.1.3-unknown-linux-x64/home/username
-```
-
-Now delete these 2 dirs:
-
-```
-  $ rm -fr eql5-android/examples/REPL
-  $ rm -fr quicklisp/dists/quicklisp/software
-```
-
-That means *deleting all compiled Quicklisp files* (because of eventual
-recursive dependencies).
-
-Now run:
-
-```
-  $ cd ~/eql5-android/examples/REPL
   $ ecl --shell make-ASDF.lisp
 ```
 
-This will collect the complete (recursive on dependencies) list of all the
-single files which we will need to cross-compile, and save them in `files.txt`.
+This is only a **dummy build** in order to collect all file names: it will
+collect the complete (recursive on dependencies) list of all the single files
+which we will need to cross-compile, and save them in `files.txt`.
 
 --
 
@@ -70,9 +47,6 @@ all the other variants of cross-compiling Quicklisp/ASDF systems to android.
 
 Remember that you only need to do this once (needs to be repeated only
 on changes of your Quicklisp/ASDF dependencies).
-
-Keep in mind that you can add eventual new source files manually to
-`files.txt`, in order to avoid running the above again.
 
 --
 
