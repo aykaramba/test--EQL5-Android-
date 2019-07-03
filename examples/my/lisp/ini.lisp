@@ -175,8 +175,8 @@
 
 (defun help ()
   (format t "~%~
-             ~%  :s  (start-swank)           ; adb forward tcp:4005 tcp:4005~
-             ~%  :q  (quicklisp)             ; will install/load it~
+             ~%  :s  (eql:start-swank)       ; adb forward tcp:4005 tcp:4005~
+             ~%  :q  (eql:quicklisp)         ; will install/load it~
              ~%  :l  (dialogs:load-file)     ; load~
              ~%  :f  (dialogs:get-file-name) ; see dialogs:*file-name*~
              ~%  :r  (my:reload-qml)         ; see docu~

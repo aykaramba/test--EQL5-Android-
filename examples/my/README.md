@@ -40,7 +40,7 @@ Now use `lisp/my.lisp` and `qml/my.qml` for development.
 
 The above QML window uses
 [qml-mode](https://www.emacswiki.org/emacs/qml-mode.el). In `my.qml` you can
-of course link to any other file or picture present on the PC.
+of course link to any file or image present on the PC.
 
 In order to evaluate the whole `my.lisp` after restarting the android app, use:
 
@@ -52,17 +52,10 @@ to connect; just try to connect a second time; if this doesn't work, you
 generally need to restart the android app, or sometimes even Emacs.
 
 
-### Note
-
-Since the command `adb reverse` doesn't work on android versions prior to **5**,
-you are left with the WiFi variant (would work for Slime too, see docu in
-example `REPL`); but this has not been tested yet.
-
-
 
 ## BUILD APK
 
-(this obviously needs a full installation of all tools)
+This obviously needs a full installation of all tools.
 
 ### Generate ASDF file dependencies
 
