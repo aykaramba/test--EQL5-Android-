@@ -27,7 +27,7 @@
   (push "./" asdf:*central-registry*)
   (asdf:load-system :repl))
 
-;; extract file names from their compile cache name and safe file list
+;; extract file name from compile cache name and safe file list
 
 (with-open-file (s "files.txt" :direction :output :if-exists :supersede)
   (setf *files* (nreverse *files*))

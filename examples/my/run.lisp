@@ -1,3 +1,5 @@
+(load "dependencies")
+
 (load "lisp/qml-lisp")
 (load "lisp/eval")
 (load "lisp/thread-safe")
