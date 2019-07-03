@@ -1,6 +1,6 @@
-(qrequire :quick)
-
 (in-package :my)
+
+(qrequire :quick)
 
 (defun start ()
   (eval:ini)

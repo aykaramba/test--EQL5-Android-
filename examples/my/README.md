@@ -59,17 +59,98 @@ you are left with the WiFi variant (would work for Slime too, see docu in
 example `REPL`); but this has not been tested yet.
 
 
-### Build APK
+
+## BUILD APK
 
 (this obviously needs a full installation of all tools)
 
-```
-  $ ecl-android -shell make.lisp
-  $ qmake-android my.pro
-  $ make
+### Generate ASDF file dependencies
 
-  $ ./1-copy-libs.sh
-  $ ./2-build-apk.sh
+*This is only here to show how to integrate eventually needed ASDF libraries.*
+
+Run:
+
+```
+  $ ecl --shell make-ASDF.lisp
 ```
 
-(a more detailed description can be found in example `../tic-tac-toe`)
+This is only a **dummy build** in order to collect all file names: it will
+collect the complete (recursive on dependencies) list of all the single files
+which we will need to cross-compile, and save them in `files.txt`.
+
+--
+
+<span style='color: red'><b>This is a hack</b></span> (of course), but it
+seems to be the <span style='color: red'><b>least cumbersome</b></span> of
+all the other variants of cross-compiling Quicklisp/ASDF systems to android.
+
+Remember that you only need to do this once (needs to be repeated only
+on changes of your Quicklisp/ASDF dependencies).
+
+
+### Make (cross-compile)
+
+N.B: Always run script `clean-lisp-files.sh` after changing your ECL version!
+
+Being the whole file list already generated in `files.txt`, cross-compiling is
+now a trivial task.
+
+**32 bit**
+
+```
+  ./1-copy-libs.sh              # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
+
+  ecl-android --shell make.lisp # note 'ecl-android'
+  qmake-android my.pro          # note 'qmake-android'
+  make
+```
+
+**64 bit**
+
+```
+  ./1-copy-libs-64.sh              # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
+
+  ecl-android-64 --shell make.lisp
+  qmake-android-64 my64.pro        # note 'my64.pro'
+  make
+```
+
+To force recompilation of all files (e.g. after upgrading ECL), pass `-f`
+as last argument to the `ecl-android` command.
+
+If you get strange compile errors from Qt5, just run this before `qmake...`:
+
+```
+  rm -fr tmp
+  rm Makefile*.*
+```
+
+
+
+### Build APK file
+
+(Please note that copying the 32/64 Manifest file is only necessary if you
+switch from the 32bit build to the 64bit one, or vice versa.)
+
+**32 bit**
+```
+  cp android-sources/.AndroidManifest-32.xml android-sources/AndroidManifest.xml
+  ./2-build-apk.sh
+```
+
+**64 bit**
+```
+  cp android-sources/.AndroidManifest-64.xml android-sources/AndroidManifest.xml
+  ./2-build-apk-64.sh
+```
+
+This will build the APK, which needs to be copied and installed manually
+(the reason is that the `--install` option would uninstall all app files,
+including eventual previously installed Quicklisp libs etc.).
+
+In order to set the app icons (3 different resolutions) and the app name
+you need to run:
+
+```
+  $ qtcreator android-sources/AndroidManifest.xml
+```

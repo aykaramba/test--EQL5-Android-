@@ -1,3 +1,13 @@
+;;;
+;;; This assumes that you already ran 'make-ASDF.lisp', in order to build
+;;; the whole list of all files of your 'repl.asd' system.
+;;; 
+;;; (You only need to repeat the above on Quicklisp/ASDF dependency changes.)
+;;;
+;;; Being the whole file list already generated in 'files.txt', cross-compiling
+;;; is now a trivial task!
+;;;
+
 (load "../../utils/EQL5-symbols")
 
 ;; pass command line argument '64' for aarch64
@@ -12,17 +22,6 @@
 
 (setf *break-on-signals* 'error)
 
-(in-package :eql-user)
-
-(defparameter *files* '("lisp/qml-lisp"
-                        "lisp/eval"
-                        "lisp/thread-safe"
-                        "package"
-                        "lisp/ini"
-                        "lisp/dialogs"
-                        "lisp/my-ini"
-                        "lisp/my"))
-
 (setf *load-verbose* nil)
 (setf *compile-verbose* t)
 (setf c::*suppress-compiler-warnings* nil)
@@ -33,6 +32,10 @@
 (trace c::builder) ; print out all the object files involved
 
 (pushnew :release *features*)
+
+(defparameter *files* (with-open-file (s "files.txt" :direction :input)
+                        (loop :for line = (read-line s nil nil)
+                              :while line :collect line)))
 
 (defparameter *force-compile* (find "-f" (ext:command-args) :test 'string=))
 
