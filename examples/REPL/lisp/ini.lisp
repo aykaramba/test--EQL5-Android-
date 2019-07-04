@@ -218,10 +218,10 @@
                                   ~%~%"))))
       (output text t)
       (unless mini
-        (output #.(with-open-file (s "lisp/htm/docu-links.htm"))
+        (output #.(with-open-file (s "lisp/htm/docu-links.htm")
                     (let ((text (make-string (file-length s))))
                       (read-sequence text s)
-                      text)))))
+                      text))))))
   (values))
 
 (export 'help)
