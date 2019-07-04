@@ -89,6 +89,6 @@ conflict with your standard ECL compiled files, e.g. ASDF).
 
 --
 
-Now you should be able to build `examples/REPL/`, which is the only one
-prepared to build for `aarch64`.
+Now you should be able to build both `examples/REPL/` and `examples/my/`, which
+are the only ones prepared to build for `aarch64`.
 

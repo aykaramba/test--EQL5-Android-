@@ -147,3 +147,11 @@ you need to run:
 ```
   $ qtcreator android-sources/AndroidManifest.xml
 ```
+
+
+
+### APK size
+
+If you wonder why the APK of this example is bigger than the other ones: that's
+because it contains all available **Qt5 modules** from EQL5-Android, and also
+many of the **QML modules** available (for playing around).
