@@ -1,3 +1,5 @@
+;;; see also 'dependencies.lisp'
+
 (defsystem :my
   :serial t
   ;; just here as an example for integrating Quicklisp libraries

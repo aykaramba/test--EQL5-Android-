@@ -1,3 +1,5 @@
+;;; see also 'dependencies.lisp'
+
 (defsystem :repl
   :serial t
   ;; these dependencies are not required for the REPL, they are
