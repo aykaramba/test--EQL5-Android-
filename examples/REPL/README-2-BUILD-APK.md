@@ -23,44 +23,14 @@ this property in
 
 
 
-### Generate ASDF file dependencies
-
-*Please note that the included ASDF libs are not needed/used by the REPL;
-instead, this is only here to show how to integrate eventually needed ASDF
-libraries.*
-
-Run:
-
-```
-  $ ecl --shell make-ASDF.lisp
-```
-
-This is only a **dummy build** in order to collect all file names: it will
-collect the complete (recursive on dependencies) list of all the single files
-which we will need to cross-compile, and save them in `files.txt`.
-
---
-
-<span style='color: red'><b>This is a hack</b></span> (of course), but it
-seems to be the <span style='color: red'><b>least cumbersome</b></span> of
-all the other variants of cross-compiling Quicklisp/ASDF systems to android.
-
-Remember that you only need to do this once (needs to be repeated only
-on changes of your Quicklisp/ASDF dependencies).
-
---
-
-Having said that: if you find a better/simpler way to do the above, by all
-means, do it your way!
-
-
-
 ### Make (cross-compile)
 
 N.B: Always run script `clean-lisp-files.sh` after changing your ECL version!
 
-Being the whole file list already generated in `files.txt`, cross-compiling is
-now a trivial task.
+The following will first collect (recursively) all file names and save them in
+`files.txt`. For details of this **hack** see `make-ASDF.lisp`.
+
+Being the whole file list already generated, cross-compiling is now trivial.
 
 **32 bit**
 

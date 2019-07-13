@@ -38,7 +38,7 @@ Now use `lisp/my.lisp` and `qml/my.qml` for development.
 
 ![screenshot Emacs/Slime](../../screenshots/sketching.png)
 
-Of course the best QML editor available is **Qt Creator**, allthough the above
+Of course the best QML editor available is **Qt Creator**, although the above
 QML window uses Emacs and [qml-mode](https://www.emacswiki.org/emacs/qml-mode.el).
 In `my.qml` you can of course link to any file or image present on the PC.
 
@@ -57,36 +57,14 @@ generally need to restart the android app, or sometimes even Emacs.
 
 This obviously needs a full installation of all tools.
 
-### Generate ASDF file dependencies
-
-*This is only here to show how to integrate eventually needed ASDF libraries.*
-
-Run:
-
-```
-  $ ecl --shell make-ASDF.lisp
-```
-
-This is only a **dummy build** in order to collect all file names: it will
-collect the complete (recursive on dependencies) list of all the single files
-which we will need to cross-compile, and save them in `files.txt`.
-
---
-
-<span style='color: red'><b>This is a hack</b></span> (of course), but it
-seems to be the <span style='color: red'><b>least cumbersome</b></span> of
-all the other variants of cross-compiling Quicklisp/ASDF systems to android.
-
-Remember that you only need to do this once (needs to be repeated only
-on changes of your Quicklisp/ASDF dependencies).
-
-
 ### Make (cross-compile)
 
 N.B: Always run script `clean-lisp-files.sh` after changing your ECL version!
 
-Being the whole file list already generated in `files.txt`, cross-compiling is
-now a trivial task.
+The following will first collect (recursively) all file names and save them in
+`files.txt`. For details of this **hack** see `make-ASDF.lisp`.
+
+Being the whole file list already generated, cross-compiling is now trivial.
 
 **32 bit**
 

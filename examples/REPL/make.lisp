@@ -1,11 +1,11 @@
 ;;;
-;;; This assumes that you already ran 'make-ASDF.lisp', in order to build
-;;; the whole list of all files of your 'repl.asd' system.
-;;; 
-;;; (You only need to repeat the above on Quicklisp/ASDF dependency changes.)
+;;; (1) generate (recursive) file list for ASDF system
 ;;;
-;;; Being the whole file list already generated in 'files.txt', cross-compiling
-;;; is now a trivial task!
+
+(ext:run-program "ecl" '("--shell" "make-ASDF") :output t :error t)
+
+;;;
+;;; (2) cross-compile (see 'files.txt')
 ;;;
 
 (load "../../utils/EQL5-symbols")
