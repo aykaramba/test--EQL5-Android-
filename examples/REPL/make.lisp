@@ -19,6 +19,7 @@
                 "")))
 
 (require :cmp)
+(require :asdf)
 
 (setf *break-on-signals* 'error)
 

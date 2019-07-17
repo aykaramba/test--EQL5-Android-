@@ -16,7 +16,7 @@
 
 (ext:package-lock :common-lisp t)
 
-;;; load here (not earlier)
+;; load here (not earlier)
 
 (load "../../utils/EQL5-symbols")
 (load "dependencies")
@@ -27,7 +27,7 @@
   (push "./" asdf:*central-registry*)
   (asdf:load-system :repl))
 
-;; extract file name from compile cache name and safe file list
+;; extract file name from compile cache name and save file list
 
 (with-open-file (s "files.txt" :direction :output :if-exists :supersede)
   (setf *files* (nreverse *files*))
