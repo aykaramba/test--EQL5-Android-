@@ -9,6 +9,9 @@
 ;; hide paren buttons
 ;;(qml:qml-set "rect_paren_buttons" "visible" nil)
 
+;; hide arrow buttons
+;;(qml:qml-set "rect_arrows" "visible" nil)
+
 ;; use plain text search (instead of regular expression)
 ;;(setf editor:*plain-text-search* t)
 

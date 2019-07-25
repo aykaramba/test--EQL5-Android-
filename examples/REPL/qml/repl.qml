@@ -453,7 +453,8 @@ StackView {
         // arrow buttons (cursor movement)
 
         Rectangle {
-            id: arrowRect
+            id: rectArrows
+            objectName: "rect_arrows"
             width: arrows.width + 50
             height: width + 20
             anchors.right: parent.right
@@ -512,7 +513,7 @@ StackView {
             text: "\uf11c"
             opacity: 0.35
             focusPolicy: Qt.NoFocus
-            visible: arrowRect.visible
+            visible: rectArrows.visible
         }
     }
 

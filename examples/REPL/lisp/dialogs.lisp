@@ -111,9 +111,24 @@
           (when *callback*
             (funcall *callback*))))))
 
+(defun sd-card-app-data-path ()
+  "Tries to find app data path on external SD card (if available)"
+  ;; this will create app data path (if not present) on external SD card (if available)
+  (|standardLocations.QStandardPaths| |QStandardPaths.AppDataLocation|)
+  ;; find SD card name
+  (dolist (path (directory "/storage/*-*/"))
+    (let ((name (first (last (pathname-directory path)))))
+      (when (and (= #.(length "xxxx-xxxx") (length name))
+                 (= 1 (count #\- name))
+                 (= 4 (position #\- name)))
+        (return-from sd-card-app-data-path
+          (x:cc "/storage/" name "/Android/data/org.eql5.android.repl/files")))))
+  "/storage") ; fallback
+
 (defun location (name)
   (cond ((string= ":storage" name)
-         #+android "/storage" #-android "/")
+         #+android (sd-card-app-data-path)
+         #-android "/")
         ((string= ":data" name)
          (first (|standardLocations.QStandardPaths| |QStandardPaths.GenericDataLocation|)))
         ((string= ":home" name)

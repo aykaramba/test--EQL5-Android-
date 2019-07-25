@@ -175,9 +175,8 @@
 (export '*output*)
 
 (defun shell (command)
-  "Run shell commands; examples:
-  (shell \"ls -la\")
-  (shell \"ifconfig\")"
+  "Run shell commands; example:
+  (shell \"df -h\")"
   (let ((tmp "tmp.txt"))
     (with-open-file (s tmp :direction :output :if-exists :supersede)
       (ext:run-program "sh" (list "-c" command)
@@ -210,7 +209,7 @@
                                   ~% :?  (editor:find-text regex) ; :? prin[1c] ; [Return] for next match~
                                   ~% :c                           ; clear output window~
                                   ~% :k                           ; kill eval thread~
-                                  ~% (shell \"ls -la\")             ; see *output*~
+                                  ~% (shell \"df -h\")              ; see *output*~
                                   ~%~
                                   ~% * tap and hold to select/copy/paste/eval s-exp (e.g. on 'defun')~
                                   ~% * tap on [Back] to hide keyboard / show cursor move buttons; hold them to move to beginning/end of line/file~
