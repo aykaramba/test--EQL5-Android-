@@ -170,7 +170,7 @@
 (define-symbol-macro :s (start-swank))
 (define-symbol-macro :q (quicklisp))
 (define-symbol-macro :l (funcall (sym 'load-file :dialogs)))
-define-symbol-macro :f (funcall (sym 'get-file-name :dialogs)))
+(define-symbol-macro :f (funcall (sym 'get-file-name :dialogs)))
 (define-symbol-macro :r (qsoko:reload-qml))
 
 (define-symbol-macro :u (install-update)) ; unofficial

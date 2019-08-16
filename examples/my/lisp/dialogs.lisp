@@ -94,8 +94,10 @@
          (namestring *default-pathname-defaults*))))
 
 (defun set-file-browser-path (path) ; called from QML
-  (qlet ((url "QUrl(QString)"
-              (x:cc "file://" (if (x:starts-with ":" path)
-                                  (location path)
-                                  path))))
-    (qml-set *qml-folder-model* "folder" url)))
+  (let ((path* (x:cc "file://" (if (x:starts-with ":" path)
+                                   (location path)
+                                   path))))
+    (qlet ((url "QUrl(QString)" (if (x:ends-with "/" path*)
+                                    path*
+                                    (x:cc path* "/"))))
+      (qml-set *qml-folder-model* "folder" url))))
