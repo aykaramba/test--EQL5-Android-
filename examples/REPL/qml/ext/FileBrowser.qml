@@ -84,7 +84,8 @@ Rectangle {
 
                     Component.onCompleted: fileBrowser.path = path // header, footer need this
 
-                    onAccepted: Lisp.call("dialogs:set-file-name", text)
+                    onFocusChanged: if(focus) { cursorPosition = length }
+                    onAccepted:     Lisp.call("dialogs:set-file-name", text)
                 }
             }
 
