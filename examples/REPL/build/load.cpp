@@ -35,10 +35,15 @@ int main(int argc, char** argv) {
 
     // pre-load all libs manually, providing the absolute pathname
     QString path(QCoreApplication::applicationDirPath() + "/lib%1.so");
+    // try all modules, although they may not be present/needed,
+    // just for the sake of not missing a required one
     load(path.arg("ecl"));
     load(path.arg("eql5"));
     load(path.arg("eql5_quick"));
+    load(path.arg("eql5_multimedia"));
     load(path.arg("eql5_network"));
+    load(path.arg("eql5_sql"));
+    load(path.arg("eql5_svg"));
 
     // we are prepared for eventual updates
     // (the app itself is fully contained in 'libqtapp.so')
