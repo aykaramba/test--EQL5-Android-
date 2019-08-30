@@ -16,6 +16,16 @@
 
 (ext:package-lock :common-lisp t)
 
+
+;; find out where asdf caches files, so we can strip it off the front later
+(defvar *cache-location-index*)
+(let* ((current-file (namestring *load-truename*))
+       (cache-file-location (namestring (asdf:apply-output-translations current-file)))
+       (index (search current-file cache-file-location :from-end t))
+       (cache-location (subseq cache-file-location 0 index)))
+  (setf *cache-location-index* (length cache-location)))
+
+
 ;; load here (not earlier)
 
 (load "../../utils/EQL5-symbols")
@@ -32,8 +42,6 @@
 (with-open-file (s "files.txt" :direction :output :if-exists :supersede)
   (setf *files* (nreverse *files*))
   (dolist (file *files*)
-    (let* ((cache (search ".cache/" file))
-           (start (search (subseq file 0 cache) file :from-end t)))
-      (write-line (subseq file start) s))))
+    (write-line (subseq file *cache-location-index*) s)))
 
 (format t "~%~D files~%~%" (length *files*))
