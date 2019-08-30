@@ -16,15 +16,14 @@
 
 (ext:package-lock :common-lisp t)
 
-
 ;; find out where asdf caches files, so we can strip it off the front later
+
 (defvar *cache-location-index*)
 (let* ((current-file (namestring *load-truename*))
        (cache-file-location (namestring (asdf:apply-output-translations current-file)))
        (index (search current-file cache-file-location :from-end t))
        (cache-location (subseq cache-file-location 0 index)))
   (setf *cache-location-index* (length cache-location)))
-
 
 ;; load here (not earlier)
 
