@@ -2,9 +2,9 @@ You'll need:
 - a recent ECL (tested with git snapshot from 2019-03-06)
 - NDK 18b standalone toolchain; build it using this command:
 
-  $ ~/android/android-ndk-r18b/build/tools/make_standalone_toolchain.py \
-  $ --arch arm64 --api 21 \
-  $ --install-dir /home/username/android/my-ndk18b-toolchain-64
+  $ android-ndk-r18b/build/tools/make_standalone_toolchain.py \
+    --arch arm64 --api 21 \
+    --install-dir my-ndk18b-toolchain-64
 
   Then export the path in your '~/.bashrc':
 

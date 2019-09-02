@@ -1,7 +1,9 @@
 # use the previously built host ECL to build the android version
 #
 # requires the ndk-18b standalone toolchain, see:
+#
 #   $ <ndk>/build/tools/make_standalone_toolchain.py -h
+#
 # you need to export ANDROID_NDK_TOOLCHAIN_64 pointing to it
 
 export TOOLCHAIN=$ANDROID_NDK_TOOLCHAIN_64

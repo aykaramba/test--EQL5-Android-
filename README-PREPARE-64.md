@@ -19,16 +19,10 @@ Step 1. Build NDK standalone toolchain
 --------------------------------------
 
 The scripts and build tools depend on a standalone toolchain, which simplifies
-NDK usage. To build it, unzip your downloaded NDK, then run:
+NDK usage. To build it, just copy the following script in your NDK directory
+and run it: `scripts/64bit/build-standalone-toolchain-64.sh`. 
 
-```
-  $ ~/android/android-ndk-r18b/build/tools/make_standalone_toolchain.py \
-  $ --arch arm64 --api 21 \
-  $ --install-dir /home/username/android/my-ndk18b-toolchain-64
-
-```
-
-Export the path in your `~/.bashrc`:
+Export the path in your `~/.bashrc`, something like:
 
 ```
   export ANDROID_NDK_TOOLCHAIN_64='/home/username/android/my-ndk18b-toolchain-64'
@@ -42,6 +36,9 @@ Step 2. Build cross-compiled ECL for Android
 * extract the above mentioned ECL sources in e.g. `~/ecl/android-64`
 * copy all files from `scripts/64bit/*` to the above ECL source directory
 * run script `1-` followed by `2-`
+
+(Optionally you may replace the ECL source file `src/lsp/mislib.lisp` with the
+latest file from git for a bugfix in the some time functions.)
 
 Now you should have your cross-compiled ECL under
 `~/ecl/android-64/ecl-android/`, and your host ECL (for cross-compiling) under
@@ -92,3 +89,12 @@ conflict with your standard ECL compiled files, e.g. ASDF).
 Now you should be able to build both `examples/REPL/` and `examples/my/`, which
 are the only ones prepared to build for `aarch64`.
 
+
+
+Note
+----
+
+You probably wonder about the completely different ECL/NDK/Qt5 versions for
+**32bit** and **64bit** EQL5-Android. This is because it's very difficult to
+find combinations that work; I went done several paths to simplify things, but
+only the combinations described here worked for me.

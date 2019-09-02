@@ -4,4 +4,4 @@ mkdir -p update
 cp android-build/libs/armeabi-v7a/libqtapp.so update/update-sensors.so
 
 # strip
-$ANDROID_NDK_ROOT/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-strip update/*.so
+$ANDROID_TOOLCHAIN_32/bin/arm-linux-androideabi-strip update/*.so

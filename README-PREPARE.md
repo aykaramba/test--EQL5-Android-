@@ -21,7 +21,7 @@ This project requires *exactly* the following development environment:
 (in order to match the pre-built EQL5 libraries for android)
 
 * ECL 16.1.3 [official release](https://common-lisp.net/project/ecl/static/files/release/ecl-16.1.3.tgz) (not a git snapshot)
-* Qt 5.7.1 [linux-x64-android](https://download.qt.io/archive/qt/5.7/5.7.1/)
+* Qt 5.10.1 [linux-x64-android](https://download.qt.io/archive/qt/5.10/5.10.1/)
 * Android NDK version 10e
 
 (The desktop EQL5, from which this port originates, is not strictly needed, at
@@ -39,7 +39,7 @@ Please note: EQL5 for android is basically the same as EQL5 for the desktop.
 
 --
 
-The minimum android **API** level (for Qt5.7) is **16**, which means that the
+The minimum android **API** level (for Qt5) is **16**, which means that the
 android device must run at least **version 4.1** (which dates back to 2012).
 
 
@@ -57,29 +57,30 @@ Note that you can skip the 'ant' installation (obsolete, we will use 'gradle'
 instead, which will be installed automatically later on).
 
 Also, we don't need Android Studio, so search for **command line tools** on the
-SDK download page; for Qt < 5.9, see note below.
+SDK download page.
 
 The SDK tools are expected to be found here: `/opt/android/sdk/`: you probably
 want to install them in your home dir (for updates), and add a link from the
 above location.
 
---
-
-N.B: If you use Qt versions prior to 5.9, you need to install an older version
-of the SDK tools (the latest one will not work with Qt < 5.9).
-
-Here are the links to the **SDK** tools for Qt prior to 5.9:
-
-[Linux](https://dl.google.com/android/repository/tools_r25.2.5-linux.zip)  
-[macOS](https://dl.google.com/android/repository/tools_r25.2.5-macosx.zip)  
-[Windows](https://dl.google.com/android/repository/tools_r25.2.5-windows.zip)
-
-As mentioned above, link `/opt/android/sdk/` to the place where you installed
-them.
 
 
+Step 2. Build NDK standalone toolchain
+--------------------------------------
 
-Step 2. Build cross-compiled ECL for Android
+The scripts and build tools depend on a standalone toolchain, which simplifies
+NDK usage. To build it, just copy the following script in your NDK directory
+and run it: `scripts/build-standalone-toolchain-32.sh`. 
+
+Export the path in your `~/.bashrc`, something like:
+
+```
+  export ANDROID_NDK_TOOLCHAIN_32='/home/username/android/my-ndk10e-toolchain-32'
+```
+
+
+
+Step 3. Build cross-compiled ECL for Android
 --------------------------------------------
 
 Please see also the following project (you will not need it, but you may find
@@ -98,6 +99,9 @@ mentioned above, with a small modification.
 * copy the 2 scripts from `scripts/` to `~/ecl/android/`
 * do (adapt the path to match your NDK directory):
 
+(Optionally you may replace the ECL source file `src/lsp/mislib.lisp` with the
+latest file from git for a bugfix in the some time functions.)
+
 ```
     $ export ANDROID_NDK_ROOT='/home/username/android/android-ndk-r10e'
 ```
@@ -114,22 +118,23 @@ and your host ECL (for cross-compiling) under `~/ecl/android/ecl-android-host/`.
 
 
 
-Step 3. Settings in your `~/.bashrc`:
+Step 4. Settings in your `~/.bashrc`:
 -------------------------------------
 
 * environment variables
 
 ```
-    JAVA_HOME        : path of your Java jdk
-    ANDROID_NDK_ROOT : path of NDK version (needs to be 10e)
-    ECL_ANDROID      : path of your cross-compiled ECL
+    JAVA_HOME                : path of your Java jdk
+    ANDROID_NDK_ROOT         : path of NDK version (needs to be 10e)
+    ANDROID_NDK_TOOLCHAIN_32 : path of NDK standalone toolchain (see above)
+    ECL_ANDROID              : path of your cross-compiled ECL
 ```
 
 * aliases
 
 ```
-    ecl-android      : exe of host ECL (32 bit) for cross-compiling
-    qmake-android    : exe of qmake for android arm (included in Qt5)
+    ecl-android   : exe of host ECL (32 bit) for cross-compiling
+    qmake-android : exe of qmake for android arm (included in Qt5)
 ```
 
 --
@@ -141,10 +146,11 @@ Example:
 
   export JAVA_HOME='/home/username/android/jdk1.8.0_131'
   export ANDROID_NDK_ROOT='/home/username/android/android-ndk-r10e'
+  export ANDROID_NDK_TOOLCHAIN_32='/home/username/android/my-ndk10e-toolchain-32'
   export ECL_ANDROID='/home/username/ecl/android/ecl-android'
 
   alias ecl-android='/home/username/ecl/android/ecl-android-host/bin/ecl -norc'
-  alias qmake-android='/home/username/Qt5.7.1/5.7/android_armv7/bin/qmake'
+  alias qmake-android='/home/username/Qt5.10.1/5.10.1/android_armv7/bin/qmake'
 
   # </snip ~/.bashrc>
 ```
