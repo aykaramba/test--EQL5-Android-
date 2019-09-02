@@ -120,7 +120,7 @@ StackView {
                     font.family: "Hack"
                     font.pixelSize: 18
                     selectionColor: "firebrick"
-                    inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+                    inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhNoTextHandles | Qt.ImhNoEditMenu
                     cursorDelegate: cursor
 
                     onCursorRectangleChanged: flickEdit.ensureVisible(cursorRectangle)
@@ -225,7 +225,7 @@ StackView {
                     font.family: "Hack"
                     font.pixelSize: 18
                     selectionColor: "firebrick"
-                    inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+                    inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhNoTextHandles | Qt.ImhNoEditMenu
                     cursorDelegate: cursor
                     focus: true
 

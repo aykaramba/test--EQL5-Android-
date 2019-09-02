@@ -1,4 +1,4 @@
-(load "~/eql5-android/utils/EQL5-symbols")
+(load "~/EQL5-Android/utils/EQL5-symbols")
 (load "android-cross-compile-64")
 
 (require :cmp)

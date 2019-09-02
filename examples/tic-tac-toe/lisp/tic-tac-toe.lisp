@@ -5,9 +5,12 @@
 ;;; The JS game logic has been ported to Lisp.
 ;;;
 
+(in-package :eql-user)
+
 (qrequire :quick)
 
-(qml:ini-quick-view "qml/tic-tac-toe.qml")
+(defun ini ()
+  (qml:ini-quick-view "qml/tic-tac-toe.qml"))
 
 ;; quit app
 

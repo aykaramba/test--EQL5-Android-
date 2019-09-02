@@ -77,7 +77,7 @@
                  (not (x:empty-string str)))
         (funcall *gui-output* type str)))))
 
-(let ((n 0))
+(let ((n -1)) ; let '(help)' be [0]
   (defun feed-top-level (str)
     (unless (x:empty-string str)
       (if *prompt*
@@ -108,7 +108,7 @@
 (defun start-top-level ()
   (si::%top-level)
   (setf *eval-thread* nil)
-  (qlater 'top-level-exited))
+  (qsingle-shot 10 'top-level-exited))
 
 (defun top-level-exited ()
   (write-output :trace  *trace-output-buffer*)

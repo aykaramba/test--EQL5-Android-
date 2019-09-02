@@ -23,4 +23,5 @@ $ANDROID_NDK_TOOLCHAIN_32/bin/arm-linux-androideabi-strip android-sources/assets
 
 mkdir -p android-sources/assets/lib/quicklisp/local-projects
 
+rm -fr            android-sources/assets/lib/quicklisp/local-projects/slime
 cp -r ../../slime android-sources/assets/lib/quicklisp/local-projects/

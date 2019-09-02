@@ -3,7 +3,7 @@ INFO
 ----
 
 If you don't want to use the included EQL5 libs from '../lib/' (or you want to
-use a Qt version different from 5.7.1), just follow the below steps.
+use a Qt version different from 5.10.1), just follow the below steps.
 
 
 

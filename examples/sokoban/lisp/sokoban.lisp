@@ -10,7 +10,7 @@
   (:use :cl :eql :qml)
   (:export
    #:change-level
-   #:start))
+   #:run))
 
 (in-package :qsoko)
 
@@ -317,5 +317,3 @@
 
 (defun eql::back-pressed () ; called from QML
   (qquit)) ; quit app
-
-(run)

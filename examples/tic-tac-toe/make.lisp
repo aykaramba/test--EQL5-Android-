@@ -22,14 +22,24 @@
 
 (push :release *features*)
 
+(defparameter *force-compile* (find "-f" (ext:command-args) :test 'string=))
+
 (dolist (file *files*)
-  (cross:compile-file* file))
+  (let ((src (x:cc file ".lisp"))
+        (obj (x:cc file ".o")))
+    (print src)
+    ;; exclude files using inline C code
+    (unless (find (pathname-name src) '(#| nothing yet |#) :test 'string=)
+      (load src))
+    (when (or *force-compile*
+              (> (file-write-date src)
+                 (if (probe-file obj)
+                     (file-write-date obj)
+                     0)))
+      (cross:compile-file* file))))
 
 (cross:build-static-library* "build/app"
                              :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
                                                  *files*)
-                             :init-name "ini_app")
-
-(dolist (file *files*)
-  (delete-file (x:cc file ".o")))
-
+                             :init-name "ini_app"
+                             :epilogue-code '(eql-user::ini))
