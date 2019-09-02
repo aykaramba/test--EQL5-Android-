@@ -195,6 +195,9 @@ make a clean install, then `.eclrc` will be copied automatically):
 ```
 Now Quicklisp libraries like **drakma** (which depend on ssl) should work.
 
+(If you get an error about not being able to load `libssl.so` after installing
+`cl+ssl`, just close the app and restart it: this should solve the problem.)
+
 
 
 ### QWidget support
