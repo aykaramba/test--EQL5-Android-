@@ -3,4 +3,6 @@
 (load "lisp/qml-lisp")
 (load "lisp/sokoban")
 
-(|showMaximized| qml:*quick-view*)
+(progn
+  (qsoko:run)
+  (|showMaximized| qml:*quick-view*))
