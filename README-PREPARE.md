@@ -75,7 +75,7 @@ and run it: `scripts/build-standalone-toolchain-32.sh`.
 Export the path in your `~/.bashrc`, something like:
 
 ```
-  export ANDROID_NDK_TOOLCHAIN_32='/home/username/android/my-ndk10e-toolchain-32'
+  $ export ANDROID_NDK_TOOLCHAIN_32='/home/<username>/android/my-ndk10e-toolchain-32'
 ```
 
 
@@ -83,13 +83,8 @@ Export the path in your `~/.bashrc`, something like:
 Step 3. Build cross-compiled ECL for Android
 --------------------------------------------
 
-Please see also the following project (you will not need it, but you may find
-a few useful hints there):
-
-[ecl-android](https://gitlab.common-lisp.net/ecl/ecl-android)
-
-To quickly build the cross-compiled ECL, just use the 2 scripts included in
-this project (see `scripts/`).
+To build the cross-compiled ECL, just use the 2 scripts included in this
+project (see `scripts/`).
 
 These scripts follow the steps described in the 'ecl-android' project
 mentioned above, with a small modification.
@@ -100,10 +95,10 @@ mentioned above, with a small modification.
 * do (adapt the path to match your NDK directory):
 
 (Optionally you may replace the ECL source file `src/lsp/mislib.lisp` with the
-latest file from git for a bugfix in the some time functions.)
+latest file from git for a bugfix in some time functions.)
 
 ```
-    $ export ANDROID_NDK_ROOT='/home/username/android/android-ndk-r10e'
+  $ export ANDROID_NDK_TOOLCHAIN_32='/home/<username>/android/my-ndk10e-toolchain-32'
 ```
 
 * run both scripts in order
@@ -144,13 +139,13 @@ Example:
 ```
   # <snip ~/.bashrc>
 
-  export JAVA_HOME='/home/username/android/jdk1.8.0_131'
-  export ANDROID_NDK_ROOT='/home/username/android/android-ndk-r10e'
-  export ANDROID_NDK_TOOLCHAIN_32='/home/username/android/my-ndk10e-toolchain-32'
-  export ECL_ANDROID='/home/username/ecl/android/ecl-android'
+  export JAVA_HOME='/home/<username>/android/jdk1.8.0_131'
+  export ANDROID_NDK_ROOT='/home/<username>/android/android-ndk-r10e'
+  export ANDROID_NDK_TOOLCHAIN_32='/home/<username>/android/my-ndk10e-toolchain-32'
+  export ECL_ANDROID='/home/<username>/ecl/android/ecl-android'
 
-  alias ecl-android='/home/username/ecl/android/ecl-android-host/bin/ecl -norc'
-  alias qmake-android='/home/username/Qt5.10.1/5.10.1/android_armv7/bin/qmake'
+  alias ecl-android='/home/<username>/ecl/android/ecl-android-host/bin/ecl -norc'
+  alias qmake-android='/home/<username>/Qt5.10.1/5.10.1/android_armv7/bin/qmake'
 
   # </snip ~/.bashrc>
 ```

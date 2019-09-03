@@ -25,7 +25,7 @@ and run it: `scripts/64bit/build-standalone-toolchain-64.sh`.
 Export the path in your `~/.bashrc`, something like:
 
 ```
-  export ANDROID_NDK_TOOLCHAIN_64='/home/username/android/my-ndk18b-toolchain-64'
+  export ANDROID_NDK_TOOLCHAIN_64='/home/<username>/android/my-ndk18b-toolchain-64'
 ```
 
 
@@ -38,7 +38,7 @@ Step 2. Build cross-compiled ECL for Android
 * run script `1-` followed by `2-`
 
 (Optionally you may replace the ECL source file `src/lsp/mislib.lisp` with the
-latest file from git for a bugfix in the some time functions.)
+latest file from git for a bugfix in some time functions.)
 
 Now you should have your cross-compiled ECL under
 `~/ecl/android-64/ecl-android/`, and your host ECL (for cross-compiling) under
@@ -71,12 +71,12 @@ Example:
 ```
   # <snip ~/.bashrc>
 
-  export ANDROID_NDK_ROOT='/home/username/android/android-ndk-r18b'
-  export ANDROID_NDK_TOOLCHAIN_64='/home/username/android/my-ndk18b-toolchain-64'
-  export ECL_ANDROID_64='/home/username/ecl/android-64/ecl-android'
+  export ANDROID_NDK_ROOT='/home/<username>/android/android-ndk-r18b'
+  export ANDROID_NDK_TOOLCHAIN_64='/home/<username>/android/my-ndk18b-toolchain-64'
+  export ECL_ANDROID_64='/home/<username>/ecl/android-64/ecl-android'
 
-  alias ecl-android-64='/home/username/ecl/android-64/ecl-android-host/bin/ecl -norc'
-  alias qmake-android-64='/home/username/Qt5.12.1/5.12.1/android_arm64_v8a/bin/qmake'
+  alias ecl-android-64='/home/<username>/ecl/android-64/ecl-android-host/bin/ecl -norc'
+  alias qmake-android-64='/home/<username>/Qt5.12.1/5.12.1/android_arm64_v8a/bin/qmake'
 
   # </snip ~/.bashrc>
 ```

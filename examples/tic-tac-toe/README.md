@@ -19,4 +19,4 @@ Please see also:
 
 ### Build
 
-For building the android package (apk), see `README-ANDROID.txt`.
+For building the android package (apk), see [README-ANDROD](README-ANDROID.md).
