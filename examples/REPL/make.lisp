@@ -19,9 +19,10 @@
                 "")))
 
 (require :cmp)
+(require :sb-bsd-sockets)
 (require :asdf)
 
-;;(setf *break-on-signals* 'error)
+(setf *break-on-signals* 'error)
 
 (setf *load-verbose* nil)
 (setf *compile-verbose* t)
