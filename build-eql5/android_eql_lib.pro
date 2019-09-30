@@ -19,6 +19,7 @@ HEADERS += gen/_lobjects.h \
            eql5/eql_fun.h \
            eql5/eql_global.h \
            eql5/dyn_object.h \
+           module_interface.h \
            qt_eql.h \
            ui_loader.h \
            single_shot.h \
@@ -26,6 +27,7 @@ HEADERS += gen/_lobjects.h \
            extras.h
 
 SOURCES += gen/_lobjects.cpp \
+           module_interface.cpp \
            qt_eql.cpp \
            dyn_object.cpp \
            ecl_fun.cpp \

@@ -153,6 +153,9 @@ Example:
 Please don't forget to pass `-norc` to your host ECL (otherwise it could
 conflict with your standard ECL compiled files, e.g. ASDF).
 
+(Use `source ~/.basrhc` to make new environment variables take effect in your
+current terminal session.)
+
 --
 
 Now you should be able to build `examples/tic-tac-toe/`.
