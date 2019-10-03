@@ -1,20 +1,13 @@
 import QtQuick 2.7
+import QtQuick.Controls 2.0
 
-Text {
+Button {
     width: main.isPhone ? 37 : 50
     height: width
-    horizontalAlignment: Text.AlignHCenter
-    verticalAlignment: Text.AlignVCenter
+    flat: true
+    focusPolicy: Qt.NoFocus
+    font.family: fontAwesome.name
     font.pixelSize: 1.2 * width
     opacity: 0.2
     scale: 1.2
-
-    signal pressed()
-    signal pressAndHold()
-
-    MouseArea {
-        anchors.fill: parent
-        onPressed: parent.pressed()
-        onPressAndHold: parent.pressAndHold()
-    }
 }

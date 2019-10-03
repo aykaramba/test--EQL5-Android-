@@ -1,4 +1,4 @@
-import QtQuick 2.0
+import QtQuick 2.7
 import QtQuick.Controls 2.0
 
 Button {
@@ -7,9 +7,4 @@ Button {
     font.family: fontAwesome.name
     font.pixelSize: main.isPhone ? 25 : 36
     focusPolicy: Qt.NoFocus
-
-    FontLoader {
-        id: fontAwesome
-        source: "../fonts/fontawesome-webfont.ttf"
-    }
 }

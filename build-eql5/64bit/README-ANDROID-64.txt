@@ -10,7 +10,7 @@ to use a Qt version different from 5.12.1), just follow the below steps.
 IMPORTANT NOTES
 ---------------
 
-You will need EQL5 version >= 17.7.1 (check eql5 -v).
+You will need EQL5 version >= 19.9.1 (check eql5 -v).
 
 For developing android apps, simply stay with the exact same ECL/Qt5/EQL5
 versions you used to build the cross-compiled EQL5 libs.

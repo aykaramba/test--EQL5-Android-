@@ -13,7 +13,7 @@ ScrollBar {
         implicitWidth: main.isPhone ? 4 : 8
         implicitHeight: implicitWidth
         radius: width / 2
-        color: control.pressed ? "#c05050" : "#a0a0a0"
+        color: control.pressed ? "#202020" : "#909090"
         opacity: 0.0
 
         states: State {
