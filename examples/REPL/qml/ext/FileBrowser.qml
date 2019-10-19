@@ -139,7 +139,7 @@ Rectangle {
 
                 Text {
                     id: itemCount
-                    text: Lisp.call("format", null, " ~D item~P", folderModel.count, folderModel.count)
+                    text: Lisp.call("cl:format", null, " ~D item~P", folderModel.count, folderModel.count)
                     anchors.verticalCenter: parent.verticalCenter
                 }
             }

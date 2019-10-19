@@ -36,7 +36,7 @@ Rectangle {
         onClicked: {
             // highlight selected
             folderView.currentIndex = index
-            Lisp.call("qsleep", 0.1)
+            Lisp.call("eql:qsleep", 0.1)
             folderView.currentIndex = -1
 
             if(fileIsDir) {

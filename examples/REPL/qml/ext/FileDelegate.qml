@@ -26,7 +26,7 @@ Rectangle {
             width: 1/4 * folderView.width - 4
             anchors.verticalCenter: parent.verticalCenter
             horizontalAlignment: Text.AlignRight
-            text: fileIsDir ? "" : Lisp.call("format", null, "~:D", fileSize)
+            text: fileIsDir ? "" : Lisp.call("cl:format", null, "~:D", fileSize)
         }
     }
 
@@ -36,7 +36,7 @@ Rectangle {
         onClicked: {
             // highlight selected
             folderView.currentIndex = index
-            Lisp.call("qsleep", 0.1)
+            Lisp.call("eql:qsleep", 0.1)
             folderView.currentIndex = -1
 
             if(fileIsDir) {
