@@ -34,18 +34,21 @@ Now start **CL myApp** on android and tap on the REPL switch.
 
 Now use `lisp/my.lisp` and `qml/my.qml` for development.
 
+* to load Lisp files located on the desktop computer, use `load*` (instead of
+`load`)
+
+example:
+```
+  EQL-USER> (load* "lisp/my.lisp") ; always add file ending
+```
 * to reload the QML file (after saving the changes) eval `:r` on the PC
 
 ![screenshot Emacs/Slime](../../screenshots/sketching.png)
 
-Of course the best QML editor available is **Qt Creator**, although the above
-QML window uses Emacs and [qml-mode](https://www.emacswiki.org/emacs/qml-mode.el).
-In `my.qml` you can of course link to any file or image present on the PC.
-
-In order to evaluate the whole `my.lisp` after restarting the android app, use:
-
-* select all `C-x h`
-* eval region `C-c C-r`
+The best QML editor available is **Qt Creator**, although the above QML window
+uses Emacs and [qml-mode](https://www.emacswiki.org/emacs/qml-mode.el).
+In QML you may (of course) include/add other QML files (or images/fonts/etc.); just
+use local path names for them.
 
 **Note**: Sometimes the Slime connection doesn't work the *first time* you try
 to connect; just try to connect a second time; if this doesn't work, you
