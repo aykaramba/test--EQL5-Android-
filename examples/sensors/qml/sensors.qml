@@ -8,6 +8,7 @@ StackView {
     id: main
     objectName: "main"
     initialItem: mainRect
+    focus: true
 
     property bool isPhone: (Math.max(width, height) < 1000) // trivial but seems reliable
 

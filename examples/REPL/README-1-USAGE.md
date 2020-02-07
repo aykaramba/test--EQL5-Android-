@@ -51,6 +51,15 @@ The icons for this menu are taken from `fontawesome-webfont.ttf` (included).
 
 
 
+### Copy result to global Clipboard
+
+In order to use the result in another app, just enter `*` followed by RET, as
+you would do to show the latest eval value.
+
+This will copy the result to the clipboard.
+
+
+
 ### Moving the cursor
 
 There is a hidden option for moving the cursor using convenient arrow buttons:

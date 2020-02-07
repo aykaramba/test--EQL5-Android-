@@ -11,8 +11,8 @@
 
 (in-package :dialogs)
 
-(defvar *file-name* t)
-(defvar *callback*  t)
+(defvar *file-name* nil)
+(defvar *callback*  nil)
 
 (defvar *qml-main*         "main")         ; StackView
 (defvar *qml-query-text*   "query_text")
@@ -106,10 +106,10 @@
     (if (directory-p name)
         (set-file-browser-path name)
         (progn
-          (pop-dialog)
           (setf *file-name* name)
           (when *callback*
-            (funcall *callback*))))))
+            (funcall *callback*))
+          (qlater 'pop-dialog))))) ; QLATER: prevent crash (internal threads are a bitch)
 
 (defun sd-card-app-data-path ()
   "Tries to find app data path on external SD card (if available)"

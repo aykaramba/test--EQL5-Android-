@@ -10,6 +10,9 @@ remember:
  * define an initial `width` and `height` in your QML main item
  * performance and animations will not be as smooth as with `QQuickView`
 
+The above means that it's not really meant for mobile, except if you don't use
+animations at all.
+
 
 
 ### Prepare
@@ -24,6 +27,14 @@ in [README-PREPARE](../../README-PREPARE.md)
 ### Notes
 
 This examples assumes you already tried `../tic-tac-toe`.
+
+As you can see from the zoom animation, it's generally not a good idea to use
+animations on a `PaintedItem` (not smooth enough). Also, using a `QQuickWidget`
+instead of a `QQuickView` will affect any animation negatively.
+
+In the end you're better off just using canvas functions and JS in QML. You
+can still prepare/calculate e.g. a vector of values in Lisp, and just pass it
+to a trivial JS paint function in QML.
 
 
 

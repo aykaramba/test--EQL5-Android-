@@ -1,4 +1,4 @@
-~/Qt5.10.1/5.10.1/android_armv7/bin/androiddeployqt \
+~/Qt"$QT_VERSION"/"$QT_VERSION"/android_arm64_v8a/bin/androiddeployqt \
   --input android-libtic_tac_toe.so-deployment-settings.json \
   --output android-build \
   --gradle \

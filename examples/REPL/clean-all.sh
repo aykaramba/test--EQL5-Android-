@@ -5,7 +5,7 @@ find ~/quicklisp/dists/quicklisp/software -name "*.o" -delete # all cross-compil
 
 # C++
 rm -fr tmp
-rm -f Makefile*.*
+rm -f Makefile*
 
 # apk
 rm -fr android-build

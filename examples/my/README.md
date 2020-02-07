@@ -67,25 +67,28 @@ N.B: Always run script `clean-lisp-files.sh` after changing your ECL version!
 The following will first collect (recursively) all file names and save them in
 `files.txt`. For details of this **hack** see `make-ASDF.lisp`.
 
+(Please see note in `../README.md` for a proper ASDF integration.)
+
 Being the whole file list already generated, cross-compiling is now trivial.
 
-**32 bit**
-
-```
-  ./1-copy-libs.sh              # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
-
-  ecl-android --shell make.lisp # note 'ecl-android'
-  qmake-android my.pro          # note 'qmake-android'
-  make
-```
 
 **64 bit**
 
 ```
-  ./1-copy-libs-64.sh              # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
+  ./1-copy-libs.sh               # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
 
-  ecl-android-64 --shell make.lisp
-  qmake-android-64 my64.pro        # note 'my64.pro'
+  ecl-android --shell make.lisp
+  qmake-android my.pro
+  make
+```
+
+**32 bit**
+
+```
+  ./1-copy-libs-32.sh              # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
+
+  ecl-android-32 --shell make.lisp # note '32'
+  qmake-android-32 my32.pro        # note '32' (2x)
   make
 ```
 
@@ -103,19 +106,14 @@ If you get strange compile errors from Qt5, just run this before `qmake...`:
 
 ### Build APK file
 
-(Please note that copying the 32/64 Manifest file is only necessary if you
-switch from the 32bit build to the 64bit one, or vice versa.)
-
-**32 bit**
+**64 bit**
 ```
-  cp android-sources/.AndroidManifest-32.xml android-sources/AndroidManifest.xml
   ./2-build-apk.sh
 ```
 
-**64 bit**
+**32 bit**
 ```
-  cp android-sources/.AndroidManifest-64.xml android-sources/AndroidManifest.xml
-  ./2-build-apk-64.sh
+  ./2-build-apk-32.sh
 ```
 
 This will build the APK, which needs to be copied and installed manually
@@ -136,3 +134,30 @@ you need to run:
 If you wonder why the APK of this example is bigger than the other ones: that's
 because it contains all available **Qt5 modules** from EQL5-Android, and also
 many of the **QML modules** available (for playing around).
+
+
+
+### Deploying to Play Store
+
+In order to deploy **both 32 and 64** bit versions of your APK, you need to
+include these snippets according to the target platform:
+
+```
+.snip.build.gradle.32
+
+.snip.build.gradle.64
+```
+
+Add them in `android-build/build.gradle`.
+
+**N.B:** Another very important tip: if you use Qt 5.13 (like here), you
+need to set a **different** "Minimum required SDK" (as shown in Qt Creator,
+opening `AnddroidManifest.xml`) for 32 and for 64 bit.
+
+E.g. use **API 21** for 32 bit and **API 22** for 64 bit. This is not
+technically needed, but required by the Play Store, otherwise one APK would
+shadow the other one.
+
+The above is only necessary because Qt 5.13 has a minimum target API of 21
+for both 32 and 64 bit. Older Qt versions have different minimum API levels
+for both bit versions.

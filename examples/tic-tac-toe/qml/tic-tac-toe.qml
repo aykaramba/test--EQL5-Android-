@@ -2,13 +2,16 @@
 
 import QtQuick 2.7
 import QtQuick.Controls 2.0
+import QtQuick.Window 2.2
 import "ext/" as Ext
 import EQL5 1.0
 
 Rectangle {
     id: game
     objectName: "game"
-    width: 420; height: 500
+    width: 420
+    height: 500
+    scale: width / board_image.width
 
     property bool running: true
     property int difficulty: 10 // chance it will actually think
@@ -35,7 +38,8 @@ Rectangle {
         Grid {
             id: board
             objectName: "board"
-            width: board_image.width; height: board_image.height
+            width: board_image.width
+            height: board_image.height
             columns: 3
 
             Repeater {

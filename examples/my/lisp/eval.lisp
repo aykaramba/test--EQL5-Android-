@@ -2,6 +2,7 @@
   (:use :cl :eql :qml)
   (:export
    #:*eval-thread*
+   #:append-output
    #:eval-in-thread
    #:ini))
 

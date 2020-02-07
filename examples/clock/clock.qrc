@@ -1,0 +1,7 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource>
+    <file>qml/painted-item.qml</file>
+
+    <file>../../img/logo.png</file>
+</qresource>
+</RCC>

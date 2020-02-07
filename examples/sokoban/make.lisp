@@ -1,8 +1,6 @@
 (load "../../utils/EQL5-symbols")
 (load "../../utils/cross-compile")
 
-(require :cmp)
-
 (setf *break-on-signals* 'error)
 
 (in-package :eql-user)
@@ -37,10 +35,10 @@
                  (if (probe-file obj)
                      (file-write-date obj)
                      0)))
-      (cross:compile-file* file))))
+      (compile-file file :system-p t))))
 
-(cross:build-static-library* "build/app"
-                             :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
-                                                 *files*)
-                             :init-name "ini_app"
-                             :epilogue-code '(qsoko:run))
+(c:build-static-library "build/app"
+                        :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
+                                            *files*)
+                        :init-name "ini_app"
+                        :epilogue-code '(qsoko:run))

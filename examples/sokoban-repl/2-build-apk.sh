@@ -1,4 +1,5 @@
-~/Qt5.10.1/5.10.1/android_armv7/bin/androiddeployqt \
-  --input android-libsokoban_repl.so-deployment-settings.json \
+~/Qt"$QT_VERSION"/"$QT_VERSION"/android_arm64_v8a/bin/androiddeployqt \
+  --input android-libsokoban.so-deployment-settings.json \
   --output android-build \
-  --gradle
+  --gradle \
+  --install

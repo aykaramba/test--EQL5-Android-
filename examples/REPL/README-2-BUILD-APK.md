@@ -30,9 +30,11 @@ N.B: Always run script `clean-lisp-files.sh` after changing your ECL version!
 The following will first collect (recursively) all file names and save them in
 `files.txt`. For details of this **hack** see `make-ASDF.lisp`.
 
+(Please see note in `../README.md` for a proper ASDF integration.)
+
 Being the whole file list already generated, cross-compiling is now trivial.
 
-**32 bit**
+**64 bit**
 
 ```
   ./1-copy-libs.sh              # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
@@ -42,13 +44,13 @@ Being the whole file list already generated, cross-compiling is now trivial.
   make
 ```
 
-**64 bit**
+**32 bit**
 
 ```
-  ./1-copy-libs-64.sh              # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
+  ./1-copy-libs-32.sh              # copy EQL5, ECL, prebuilt ECL libs (ASDF...)
 
-  ecl-android-64 --shell make.lisp
-  qmake-android-64 repl64.pro      # note 'repl64.pro'
+  ecl-android-32 --shell make.lisp
+  qmake-android-32 repl32.pro      # note 'repl32.pro'
   make
 ```
 
@@ -73,16 +75,14 @@ to work on some devices:
 (Please note that copying the 32/64 Manifest file is only necessary if you
 switch from the 32bit build to the 64bit one, or vice versa.)
 
-**32 bit**
+**64 bit**
 ```
-  cp android-sources/.AndroidManifest-32.xml android-sources/AndroidManifest.xml
   ./2-build-apk.sh
 ```
 
-**64 bit**
+**32 bit**
 ```
-  cp android-sources/.AndroidManifest-64.xml android-sources/AndroidManifest.xml
-  ./2-build-apk-64.sh
+  ./2-build-apk-32.sh
 ```
 
 This will build the APK, which needs to be copied and installed manually
@@ -99,6 +99,8 @@ you need to run:
 (The above manifest file is a copy of `android-build/AndroidManifest.xml`,
 created during the first build of the apk.)
 
+Please see also note in example `../my/README.md` about the Play Store.
+
 
 
 ### Desktop notes
@@ -107,6 +109,12 @@ To run this example on the desktop, do:
 
 ```
   $ eql5 run.lisp
+```
+
+Or in Slime run this, then connect from Emacs:
+
+```
+  $ eql5 ~/slime/eql-start-swank.lisp run.lisp
 ```
 
 N.B: Don't use command line option `-qtpl`, as this would interfere with the

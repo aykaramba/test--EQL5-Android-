@@ -49,26 +49,6 @@ Build (cross-compile)
   qmake-android tic_tac_toe.pro # note 'qmake-android'
   make
 ```
-**Note:** The first time you use `qmake-android` followed by `make`, you
-will get a strange error like this:
-
-```
-qmetatype.h:2203:100: error: conflicting declaration 'void* __dso_handle'
-           gc.h:1625:24: note: previous declaration as 'int __dso_handle []'
-```
-
-You need to patch the offending `gc.h` file from android ECL; here's the diff:
-
-```
-file ~/android/ecl-android/include/ecl/gc/gc.h, line 1625:
----
-<   extern int _etext[], __dso_handle[];
----
->   // extern int _etext[], __dso_handle[]; // keep original line
->   extern int _etext[];                    // same as original
->   extern void* __dso_handle;              // match it with decl in Qt sources
-```
---
 
 We use a trick for cross-compiling: since we don't want an EQL5 version only
 for cross-compiling, linked to a 32 bit ECL, we pretend to be the `eql5`
@@ -92,11 +72,7 @@ it's a good idea to move them there (Android Studio for example will install
 them by default in `~/Android/Sdk` during the first start of Android Studio).
 
 There is a nice Qt utility, which will automate the whole (and complex) build
-process. It's located under your Qt installation directory, e.g.
-
-```
-  ~/Qt5.10.1/5.10.1/android_armv7/bin/androiddeployqt
-```
+process.
 
 Run the tool using the second script:
 
@@ -114,9 +90,6 @@ This will run the following command:
 ```
 
 The mentioned `json` file is generated automatically during `make`, see above.
-
-**gradle** is the new **ant**. It will be downloaded the first time you start a
-build.
 
 Now the build should succeed (verbosely, as requested). The APK package is in
 `android-build/build/outputs/apk/`.

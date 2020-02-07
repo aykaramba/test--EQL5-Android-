@@ -16,12 +16,13 @@
                                      *all-wrappers*))
 
 (dolist (file *lisp-files*)
-  (cross:compile-file* (format nil "lisp/~A.lisp" file)))
+  (compile-file (format nil "lisp/~A.lisp" file) :system-p t))
 
-(cross:build-static-library* "android_ini_eql5"
-                             (mapcar (lambda (file)
-                                       (format nil "lisp/~A.o" file))
-                                     *lisp-files*))
+(c:build-static-library "android_ini_eql5"
+                        :lisp-files (mapcar (lambda (file)
+                                              (format nil "lisp/~A.o" file))
+                                            *lisp-files*)
+                        :init-name "ini_EQL")
 
 ;; for eql5.pro (doesn't create directories)
 

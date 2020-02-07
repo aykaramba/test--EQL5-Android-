@@ -35,7 +35,7 @@
     :done))
 
 (defun ini ()
-  (si:install-bytecodes-compiler)
+  (ext:install-bytecodes-compiler)
   (let ((.eclrc ".eclrc"))
     (if (probe-file .eclrc)
         (load .eclrc)
@@ -98,48 +98,16 @@
 (export 'start-swank)
 (export 'stop-swank)
 
-(defun jni ()
-  (qfind-child (qapp) "JNI"))
+#+release
+(defvar *c-bridge* (qfind-child (qapp) "c_bridge"))
 
 ;; permissions (android api >= 23)
 
 (defun ensure-android-permission (&optional (name "android.permission.WRITE_EXTERNAL_STORAGE"))
   "Check/request Android permission (for API level >= 23); the name defaults to \"android.permission.WRITE_EXTERNAL_STORAGE\". Returns T on granted permission."
-  (! "checkPermission" (:qt (jni)) name)) ; see '../build/load.h'
+  (! "checkPermission" (:qt *c-bridge*) name)) ; see '../build/main.h'
 
 (export 'ensure-android-permission)
-
-;; update app
-
-(defvar *qml-folder-model* "folder_model")
-
-(let (name-filters)
-  (defun install-update (&optional from)
-    "Copies new version of 'libqtapp.so' in 'update/' directory. After restart of the app, the new version will be used."
-    (if from
-        (do-install-update from)
-        (progn
-          (unless name-filters
-            (setf name-filters (qml:qml-get *qml-folder-model* "nameFilters")))
-          (qml:qml-set *qml-folder-model* "nameFilters" (list "*.so"))
-          (funcall (sym 'get-file-name :dialogs)
-                   (lambda () (do-install-update (symbol-value (sym '*file-name* :dialogs))))))))
-  (defun do-install-update (from)
-    (unless (x:empty-string from)
-      (let ((to "update/libqtapp.so"))
-        (ensure-directories-exist to)
-        (when (probe-file to)
-          (delete-file to))
-        (if (|copy.QFile| from to)
-            (when (= |QMessageBox.Apply|
-                     (|question.QMessageBox| nil "Update" "Update installed successfully.<br><br>Apply update, <b>restarting</b> the app now?"
-                                             (logior |QMessageBox.Apply| |QMessageBox.Cancel|)))
-              (! "restartApp" (:qt (jni))) ; see ../build/load.h'
-              (qquit))
-            (qmsg "<b>Error</b> copying the update."))))
-    (qml:qml-set *qml-folder-model* "nameFilters" name-filters))) ; reset (must stay here)
-
-(export 'install-update)
 
 ;; shell
 
@@ -173,8 +141,6 @@
 (define-symbol-macro :l (funcall (sym 'load-file :dialogs)))
 (define-symbol-macro :f (funcall (sym 'get-file-name :dialogs)))
 (define-symbol-macro :r (my:reload-qml))
-
-(define-symbol-macro :u (install-update)) ; unofficial
 
 (defun help ()
   (format t "~%~

@@ -1,4 +1,7 @@
-~/Qt5.10.1/5.10.1/android_armv7/bin/androiddeployqt \
+# be careful with option --install, as this would uninstall
+# the app first, deleting all files (e.g. from Quicklisp)
+
+~/Qt"$QT_VERSION"/"$QT_VERSION"/android_arm64_v8a/bin/androiddeployqt \
   --input android-libmy.so-deployment-settings.json \
   --output android-build \
   --gradle

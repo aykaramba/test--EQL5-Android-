@@ -1,10 +1,10 @@
 /home/polos/quicklisp/dists/quicklisp/software/iterate-20180228-git/package
 /home/polos/quicklisp/dists/quicklisp/software/iterate-20180228-git/iterate
 /home/polos/EQL5-Android/examples/my/lisp/qml-lisp
+/home/polos/EQL5-Android/examples/my/lisp/eval
+/home/polos/EQL5-Android/examples/my/lisp/thread-safe
 /home/polos/EQL5-Android/examples/my/package
 /home/polos/EQL5-Android/examples/my/lisp/ini
-/home/polos/EQL5-Android/examples/my/lisp/eval
 /home/polos/EQL5-Android/examples/my/lisp/dialogs
-/home/polos/EQL5-Android/examples/my/lisp/thread-safe
 /home/polos/EQL5-Android/examples/my/lisp/my-ini
 /home/polos/EQL5-Android/examples/my/lisp/my

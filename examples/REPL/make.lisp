@@ -10,17 +10,11 @@
 
 (load "../../utils/EQL5-symbols")
 
-;; pass command line argument '64' for aarch64
-;; (not needed if you use 'ecl-android-64' alias)
-
 (load (x:cc "../../utils/cross-compile"
-            (if (find "64" (ext:command-args) :test 'search)
-                "-64"
-                "")))
+            (if (find "32" (ext:command-args) :test 'search) "-32" "")))
 
-(require :cmp)
-(require :sb-bsd-sockets)
-(require :asdf)
+;;(require :sb-bsd-sockets)
+;;(require :asdf)
 
 (setf *break-on-signals* 'error)
 
@@ -53,11 +47,11 @@
                  (if (probe-file obj)
                      (file-write-date obj)
                      0)))
-      (cross:compile-file* file))))
+      (compile-file file :system-p t))))
 
-(cross:build-static-library* "build/app"
-                             :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
-                                                 *files*)
-                             :init-name "ini_app"
-                             :epilogue-code '(editor:start))
+(c:build-static-library "build/app"
+                        :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
+                                            *files*)
+                        :init-name "ini_app"
+                        :epilogue-code '(editor:start))
 

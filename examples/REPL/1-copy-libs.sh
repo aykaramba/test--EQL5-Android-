@@ -1,14 +1,14 @@
 # ECL, EQL5 libs
 
-rm -fr   android-sources/libs/arm64-v8a
-mkdir -p android-sources/libs/armeabi-v7a
+rm -fr   android-sources/libs/armeabi-v7a
+mkdir -p android-sources/libs/arm64-v8a
 
-cp ../../lib/libeql5.so         android-sources/libs/armeabi-v7a/
-cp ../../lib/libeql5_quick.so   android-sources/libs/armeabi-v7a/
-cp ../../lib/libeql5_network.so android-sources/libs/armeabi-v7a/
-cp ../../lib/libcrypto.so       android-sources/libs/armeabi-v7a/
-cp ../../lib/libssl.so          android-sources/libs/armeabi-v7a/
-cp $ECL_ANDROID/lib/libecl.so   android-sources/libs/armeabi-v7a/
+cp ../../lib/libeql5.so         android-sources/libs/arm64-v8a/
+cp ../../lib/libeql5_quick.so   android-sources/libs/arm64-v8a/
+cp ../../lib/libeql5_network.so android-sources/libs/arm64-v8a/
+cp ../../lib/libcrypto.so       android-sources/libs/arm64-v8a/
+cp ../../lib/libssl.so          android-sources/libs/arm64-v8a/
+cp $ECL_ANDROID/lib/libecl.so   android-sources/libs/arm64-v8a/
 
 # all prebuilt ECL libs (ASDF etc.)
 
@@ -23,7 +23,7 @@ cp $ECL_ANDROID/lib/ecl-16.1.3/encodings/* android-sources/assets/lib/encodings/
 
 # strip
 
-$ANDROID_NDK_TOOLCHAIN_32/bin/arm-linux-androideabi-strip android-sources/assets/lib/*.fas
+$ANDROID_NDK_TOOLCHAIN/bin/aarch64-linux-android-strip android-sources/assets/lib/*.fas
 
 # a Swank version (with a small patch) that is guaranteed to work on android
 
