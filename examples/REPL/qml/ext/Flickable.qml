@@ -1,10 +1,11 @@
-import QtQuick 2.7
-import QtQuick.Controls 2.0
+import QtQuick 2.10
+import QtQuick.Controls 2.5
 import "." as Ext
 
 Flickable {
     clip: true
 
+    // if this crashes your app (e.g. Qt 5.13.2 on desktop), just comment it out
     ScrollBar.vertical: Ext.ScrollBar {}
 
     function ensureVisible(r) {

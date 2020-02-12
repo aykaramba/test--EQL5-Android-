@@ -1,7 +1,7 @@
 // This is a modified version taken from the QML sources
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
+import QtQuick 2.10
+import QtQuick.Controls 2.5
 
 ScrollBar {
     id: control

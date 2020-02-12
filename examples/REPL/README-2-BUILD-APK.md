@@ -105,6 +105,8 @@ Please see also note in example `../my/README.md` about the Play Store.
 
 ### Desktop notes
 
+Please see note in `qml/ext/Flickable.qml` about a possible Qt bug.
+
 To run this example on the desktop, do:
 
 ```

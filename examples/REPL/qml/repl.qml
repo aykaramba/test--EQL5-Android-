@@ -1,5 +1,5 @@
-import QtQuick 2.7
-import QtQuick.Controls 2.0
+import QtQuick 2.10
+import QtQuick.Controls 2.5
 import QtQuick.Window 2.2
 import 'ext/' as Ext
 import EQL5 1.0
@@ -96,7 +96,6 @@ StackView {
 
     Rectangle {
         id: mainRect
-        objectName: "main"
 
         Rectangle {
             id: rectEdit

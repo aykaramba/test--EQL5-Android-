@@ -1,8 +1,7 @@
 // for (c) please see COPYING.txt
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtQuick.Window 2.2
+import QtQuick 2.10
+import QtQuick.Controls 2.10
 import "ext/" as Ext
 import EQL5 1.0
 
@@ -11,7 +10,6 @@ Rectangle {
     objectName: "game"
     width: 420
     height: 500
-    scale: width / board_image.width
 
     property bool running: true
     property int difficulty: 10 // chance it will actually think
@@ -24,10 +22,14 @@ Rectangle {
     }
 
     Image {
-        id: board_image
+        id: boardImage
         objectName: "board_image"
         anchors.centerIn: parent
         source: "../pics/board.png"
+
+        Component.onCompleted: {
+            game.scale = game.width / width
+        }
     }
 
     Column {
@@ -38,8 +40,8 @@ Rectangle {
         Grid {
             id: board
             objectName: "board"
-            width: board_image.width
-            height: board_image.height
+            width: boardImage.width
+            height: boardImage.height
             columns: 3
 
             Repeater {
