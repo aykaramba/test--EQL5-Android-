@@ -86,24 +86,15 @@ This will run the following command:
   androiddeployqt --input android-libtic_tac_toe.so-deployment-settings.json \
                   --output android-build \
                   --gradle \
+                  --install \
                   --verbose
 ```
 
 The mentioned `json` file is generated automatically during `make`, see above.
 
-Now the build should succeed (verbosely, as requested). The APK package is in
-`android-build/build/outputs/apk/`.
-
-
-
-Test
-----
-
-Now you can connect your Android device via the USB port, copy over the `*.apk`
-file, and install/run it.
-
-(Your Android device needs special developer settings in order to do this,
-which are different for every Android version. The web is your friend...)
+Now the build should succeed (verbosely, as requested). The APK package can be
+found in `android-build/build/outputs/apk/`; it will be installed automatically
+if you add option `--install` to `androiddeployqt` (like above).
 
 
 
@@ -130,3 +121,17 @@ The logged lines will contain `[EQL5]`, so you can use:
   adb logcat -s "[EQL5]"
 ```
 
+
+
+### Desktop notes
+
+To run it on the desktop, do:
+```
+  eql5 run.lisp
+```
+
+Using Slime (see docu in desktop EQL5), first run
+```
+  eql5 ~/slime/eql-start-swank.lisp run.lisp
+```
+then connect from Emacs `M-x slime-connect`

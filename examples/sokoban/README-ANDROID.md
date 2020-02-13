@@ -39,3 +39,17 @@ Remember to run `2-install-lib.sh` after recompiling.
   ./3-build-apk.sh
 ```
 
+
+
+### Desktop notes
+
+To run it on the desktop, do:
+```
+  eql5 run.lisp
+```
+
+Using Slime (see docu in desktop EQL5), first run
+```
+  eql5 ~/slime/eql-start-swank.lisp run.lisp
+```
+then connect from Emacs `M-x slime-connect`

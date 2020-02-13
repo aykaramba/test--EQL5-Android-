@@ -4,7 +4,8 @@ Info
 
 This is a (simplified and extended) port of the Qt QML example **accelbubble**.
 
-(Please see also example [../my](../my).)
+(Please see also example [../my](../my) for building the APK or running it on
+the desktop.)
 
 
 Note

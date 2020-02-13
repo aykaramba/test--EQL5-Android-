@@ -152,7 +152,7 @@ Add them in `android-build/build.gradle`.
 
 **N.B:** Another very important tip: if you use Qt 5.13 (like here), you
 need to set a **different** "Minimum required SDK" (as shown in Qt Creator,
-opening `AnddroidManifest.xml`) for 32 and for 64 bit.
+opening `AndroidManifest.xml`) for 32 and for 64 bit.
 
 E.g. use **API 21** for 32 bit and **API 22** for 64 bit. This is not
 technically needed, but required by the Play Store, otherwise one APK would
@@ -160,4 +160,19 @@ shadow the other one.
 
 The above is only necessary because Qt 5.13 has a minimum target API of 21
 for both 32 and 64 bit. Older Qt versions have different minimum API levels
-for both bit versions.
+for both bit versions (so the problem doesn't exist with older Qt versions).
+
+
+
+### Desktop notes
+
+To run it on the desktop, do:
+```
+  eql5 run.lisp
+```
+
+Using Slime (see docu in desktop EQL5), first run
+```
+  eql5 ~/slime/eql-start-swank.lisp run.lisp
+```
+then connect from Emacs `M-x slime-connect`
