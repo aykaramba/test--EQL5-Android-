@@ -12,5 +12,8 @@
 
     <file>../../img/logo.png</file>
 
+    <!-- example of a translation file (here: spanish '_es') -->
+    <file>my_es.qm</file>
+
 </qresource>
 </RCC>

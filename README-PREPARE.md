@@ -2,8 +2,8 @@
 Try it first!
 -------------
 
-If you own an android device (ARM), you may try some example first, which can
-be downloaded from here:
+If you own an android device (ARM), you may try some of the examples first,
+which can be downloaded from here:
 
 [Common Lisp and QML for Mobile](https://www.lights-of-holiness.eu/android/)
 
@@ -38,9 +38,9 @@ The minimum android **API** level (for Qt5.13) is **21**, which means that
 the android version must be at least **5.0**.
 
 If you absolutely need to support older android versions, please use an older
-Qt version like Qt 5.12 (minimum API level 16), and see folder
+Qt version like Qt 5.12 (minimum API level 16), and see directory
 `examples/my/android-4.2-fix` (since this hack for older android versions has
-been removed from all examples).
+now been removed from all examples, because confusing if not needed).
 
 
 

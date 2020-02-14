@@ -16,3 +16,7 @@ SOURCES        += build/main.cpp
 RESOURCES      = my.qrc
 
 ANDROID_PACKAGE_SOURCE_DIR = android-sources
+
+lupdate_only {
+    HEADERS = tr.h # only a dummy for translations in Lisp files
+}

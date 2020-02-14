@@ -7,6 +7,7 @@
 #include <QLabel>
 #include <QTextCodec>
 #include <QFileInfo>
+#include <QTranslator>
 #include <QtDebug>
 
 extern "C" {
@@ -39,11 +40,13 @@ int main(int argc, char** argv) {
     qApp->processEvents();
     splash->deleteLater();
 
-qDebug() << "[EQL5]" << 0;
-    EQL::ini(argv);
-qDebug() << "[EQL5]" << 1;
+    // your own translation files
+    // (for including translations used by Qt itself, please see Qt assistant)
+    QTranslator tr;
+    if(tr.load("my_" + QLocale::system().name().left(2), ":/")) {
+        qapp.installTranslator(&tr); }
+
     EQL eql;
-qDebug() << "[EQL5]" << 2;
     // we need a fallback restart for connections from Slime
     eql.exec(ini_app, "(loop (with-simple-restart (restart-qt-events \"Restart Qt event processing.\") (qexec)))");
 

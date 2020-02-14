@@ -11,6 +11,8 @@ A basic app skeleton, but containing all EQL5 modules plus many QML modules
 for playing around, and including a simple REPL (hidden by default), can be
 found in `my/`.
 
+The `my` example is also the only one describing how to do **i18n**.
+
 
 P.S. If you need good ASDF integration, please take a look at `asdf_libs` of
 this project, especially `compile.lisp`:

@@ -176,3 +176,35 @@ Using Slime (see docu in desktop EQL5), first run
   eql5 ~/slime/eql-start-swank.lisp run.lisp
 ```
 then connect from Emacs `M-x slime-connect`
+
+
+
+### Internationalization (i18n)
+
+Since the basics of translations are aleady covered by the docu in EQL5
+desktop `~/eql5/doc/QtLinguist.htm`, I will only describe some details:
+
+* in Lisp, wrap every string to be translated in `eql:tr`
+* in QML, wrap every string to be translated in `qsTr`
+
+To have the `*.ts` files generated for you, just compile the Lisp files
+as usual; since we load `tr.lisp` in `make.lisp`, all Lisp strings will be
+written in a dummy file called `tr.h`.
+
+Now you need to create/update your translation file(s). This is done by
+simply running script
+```
+  ./my-lupdate`
+```
+The above generated file (e.g. `my_es.ts`) can now be opened in the Qt
+*linguist* executable.
+
+After translating, the last step is to run:
+```
+  ./my-lrelease
+```
+This will create e.g. `my_es.qm`, ready to be included in the resource file
+(see `my.qrc`).
+
+In `build/main.cpp` you can find an example how to automatically load the
+translation file for the user defined locale of the mobile device.

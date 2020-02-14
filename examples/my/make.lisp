@@ -9,6 +9,7 @@
 ;;;
 
 (load "../../utils/EQL5-symbols")
+(load "tr.lisp")
 
 (load (x:cc "../../utils/cross-compile"
             (if (find "32" (ext:command-args) :test 'search) "-32" "")))
