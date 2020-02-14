@@ -181,23 +181,28 @@ then connect from Emacs `M-x slime-connect`
 
 ### Internationalization (i18n)
 
-Since the basics of translations are aleady covered by the docu in EQL5
-desktop `~/eql5/doc/QtLinguist.htm`, I will only describe some details:
+The basics of translations are aleady covered by the docu in EQL5 desktop
+`~/eql5/doc/QtLinguist.htm`; if you are already familiar with it, the below
+description should suffice:
 
-* in Lisp, wrap every string to be translated in `eql:tr`
-* in QML, wrap every string to be translated in `qsTr`
+* in Lisp, wrap every string to be translated in macro `eql:tr`
+* in QML, wrap every string to be translated in `qsTr()`
+```
+  (print (tr "Lisp string"))
 
-To have the `*.ts` files generated for you, just compile the Lisp files
-as usual; since we load `tr.lisp` in `make.lisp`, all Lisp strings will be
-written in a dummy file called `tr.h`.
+  text: qsTr("QML string")
+```
+
+In order to collect all Lisp strings, you need a clean recompile of all Lisp
+files. This will create a dummy file for the translations called `tr.h`.
 
 Now you need to create/update your translation file(s). This is done by
 simply running script
 ```
   ./my-lupdate`
 ```
-The above generated file (e.g. `my_es.ts`) can now be opened in the Qt
-*linguist* executable.
+The above generated file (e.g. `my_es.ts`) can now be opened in Qt
+**linguist**.
 
 After translating, the last step is to run:
 ```
