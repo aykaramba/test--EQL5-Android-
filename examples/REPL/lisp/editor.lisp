@@ -606,7 +606,8 @@
 (defun feed-top-level (text)
   (when eval:*eval-thread*
     (if (mp:process-active-p eval:*eval-thread*)
-        (when (confirm-dialog "Kill?" "Eval thread still running.<br><br>Kill it now?")
+        (progn
+          (print-eval-output :trace ";; killing old eval process")
           (eval* ":k"))
         (setf eval:*eval-thread* nil)))
   (unless eval:*eval-thread*
