@@ -8,8 +8,9 @@ import EQL5 1.0
 Rectangle {
     id: game
     objectName: "game"
-    width: 420
-    height: 500
+    width: 400
+    height: 700
+    scale: 0.9
 
     property bool running: true
     property int difficulty: 10 // chance it will actually think
@@ -26,10 +27,6 @@ Rectangle {
         objectName: "board_image"
         anchors.centerIn: parent
         source: "../pics/board.png"
-
-        Component.onCompleted: {
-            game.scale = game.width / width
-        }
     }
 
     Column {

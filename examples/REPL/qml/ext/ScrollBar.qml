@@ -1,17 +1,15 @@
 // This is a modified version taken from the QML sources
 
 import QtQuick 2.10
-import QtQuick.Controls 2.5
+import QtQuick.Controls 2.10
 
 ScrollBar {
     id: control
-    implicitWidth: main.isPhone ? 15 : 22
-    implicitHeight: implicitWidth
-    padding: 1
+    orientation: Qt.Vertical
 
     contentItem: Rectangle {
-        implicitWidth: main.isPhone ? 4 : 8
-        implicitHeight: implicitWidth
+        implicitWidth: 18
+        implicitHeight: 100
         radius: width / 2
         color: control.pressed ? "#202020" : "#909090"
         opacity: 0.0
@@ -31,3 +29,4 @@ ScrollBar {
         }
     }
 }
+

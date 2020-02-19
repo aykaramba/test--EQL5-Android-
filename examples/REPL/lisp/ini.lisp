@@ -38,7 +38,7 @@
 
 ;; will be updated on every ECL/EQL5 upgrade
 ;; N.B. always increment by 2, so 32bit will be odd and 64bit even
-(defconstant +app-version+ (+ 3 #+aarch64 1))
+(defconstant +app-version+ (+ 5 #+aarch64 1))
 
 (let ((file ".app-version"))
   (defun app-version ()

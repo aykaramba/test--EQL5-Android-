@@ -5,7 +5,8 @@ import "." as Ext
 Flickable {
     clip: true
 
-    // if this crashes your app (e.g. Qt 5.13.2 on desktop), just comment it out
+    // if this gives a strange error message on startup
+    // (e.g. Qt 5.13.2 on desktop), just comment it out
     ScrollBar.vertical: Ext.ScrollBar {}
 
     function ensureVisible(r) {
