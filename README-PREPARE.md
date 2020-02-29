@@ -12,12 +12,17 @@ which can be downloaded from here:
 Acknowledgements
 ----------------
 
+**PLEASE NOTE: CURRENTLY ALL PREBUILT LIBRARIES ARE MISSING, BECAUSE I'M WAITNG
+FOR THE OFFICIAL ECL 20.x.x RELEASE. THEY WILL BE ADDED AS SOON AS NEXT ECL
+WILL BE OFFICIALLY RELEASED.**
+(You may build them on your own though, using latest ECL git snapshot.)
+
 The build process defaults now (2020) to **64bit**.
 
 This project requires *exactly* the following development environment:
 (in order to match the pre-built EQL5 libraries for android)
 
-* ECL 20.1.0 [official release](https://common-lisp.net/project/ecl/static/files/release/ecl-20.1.0.tgz) (not a git snapshot)
+* ECL 20.x.x [official release](https://common-lisp.net/project/ecl/static/files/release/)
 * Qt 5.13 [linux-x64-android](https://download.qt.io/archive/qt/5.13/5.13.2/)
 * Android NDK version >= 19c
 
