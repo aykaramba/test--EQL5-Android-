@@ -14,7 +14,8 @@ export ECL_TO_RUN=`pwd`/ecl-android-host/bin/ecl
 
 ./configure --host=arm-linux-androideabi \
             --prefix=`pwd`/ecl-android \
-            --with-cross-config=`pwd`/src/util/android-arm.cross_config \
-            --disable-c99complex
+            --disable-c99complex \
+            --enable-manual=no \
+            --with-cross-config=`pwd`/src/util/android-arm.cross_config
 make
 make install
