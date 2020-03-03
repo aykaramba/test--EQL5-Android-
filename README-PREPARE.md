@@ -103,8 +103,8 @@ Step 4. Settings in your `~/.bashrc`:
 
 ```
     JAVA_HOME             : path of your Java jdk
-    ANDROID_NDK_TOOLCHAIN : path of NDK standalone toolchain (see above)
-    ANDROID_NDK_ROOT      : path of NDK version (needs to be 10e)
+    ANDROID_NDK_TOOLCHAIN : path of NDK toolchain
+    ANDROID_NDK_ROOT      : path of NDK root
     ECL_ANDROID           : path of your cross-compiled ECL
     QT_VERSION            : Qt5 version
 
