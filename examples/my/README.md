@@ -193,6 +193,10 @@ description should suffice:
   text: qsTr("QML string")
 ```
 
+Make sure you load `tr.lisp` before compiling (here: in `make.lisp`):
+```
+  (load "tr.lisp")
+```
 In order to collect all Lisp strings, you need a clean recompile of all Lisp
 files. This will create a dummy file for the translations called `tr.h`.
 
