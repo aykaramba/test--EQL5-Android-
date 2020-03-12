@@ -65,7 +65,7 @@ above location.
 
 
 
-Step 3. Build cross-compiled ECL for Android
+Step 2. Build cross-compiled ECL for Android
 --------------------------------------------
 
 To build the cross-compiled ECL **aarch64**, just use the 2 scripts included in
@@ -96,7 +96,7 @@ ambiguous (see below example paths).
 
 
 
-Step 4. Settings in your `~/.bashrc`:
+Step 3. Settings in your `~/.bashrc`:
 -------------------------------------
 
 * environment variables
