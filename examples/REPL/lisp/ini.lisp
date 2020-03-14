@@ -100,7 +100,7 @@
 
 (defun start-swank (&key (loopback "0.0.0.0") log-events
                       (load-contribs t) (setup t) (delete t) (quiet t)
-                      (port 4005) (dont-close t) style)
+                      (port 4005) (dont-close t) (style :spawn))
   (unless (find-package :swank)
     (require :asdf)
     (funcall (sym 'load-system :asdf) :swank))
