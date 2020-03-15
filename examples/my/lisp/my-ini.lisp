@@ -38,24 +38,16 @@
 
 ;;; load remote Lisp file
 
-(defvar *network-manager* nil)
-(defvar *event-loop*      nil)
-
 (let ((ini t))
   (defun eql::load* (file &optional url)
     "Load Lisp file from an url."
     (set-url url)
     (when ini
       (setf ini nil)
-      (setf *network-manager* (qnew "QNetworkAccessManager")
-            *event-loop*      (qnew "QEventLoop"))
-      (qconnect *network-manager* "finished(QNetworkReply*)" 'download-finished))
-    (qlet ((url "QUrl(QString)" (x:cc *reload-url* file))
-           (request "QNetworkRequest(QUrl)" url))
-      (|get| *network-manager* request))
-    ;; make LOAD* synchronous
-    (|exec| *event-loop* |QEventLoop.ExcludeUserInputEvents|)
-    (x:cc *reload-url* file)))
+      (load "load-from-url"))
+    (let ((remote-file (x:cc *reload-url* file)))
+      (load-from-url remote-file)
+      remote-file)))
 
 (export 'eql::load* :eql)
 

@@ -1108,41 +1108,18 @@
 
 ;;; load remote Lisp file
 
-(defvar *network-manager* nil)
-(defvar *event-loop*      nil)
-
 (let ((ini t))
   (defun eql::load* (file &optional url)
     "Load Lisp file from an url."
     (set-url url)
     (when ini
       (setf ini nil)
-      (setf *network-manager* (qnew "QNetworkAccessManager")
-            *event-loop*      (qnew "QEventLoop"))
-      (qconnect *network-manager* "finished(QNetworkReply*)" 'download-finished))
-    (qlet ((url "QUrl(QString)" (x:cc *reload-url* file))
-           (request "QNetworkRequest(QUrl)" url))
-      (|get| *network-manager* request))
-    ;; make LOAD* synchronous
-    (|exec| *event-loop* |QEventLoop.ExcludeUserInputEvents|)
-    (x:cc *reload-url* file)))
+      (load "load-from-url"))
+    (let ((remote-file (x:cc *reload-url* file)))
+      (load-from-url remote-file)
+      remote-file)))
 
 (export 'eql::load* :eql)
-
-(defun download-finished (reply)
-  (|deleteLater| reply) ; QNetworkReply*: heap result, delete manually
-  (let ((error (|error| reply)))
-    (if (= |QNetworkReply.NoError| error)
-        (unwind-protect
-            (load (make-string-input-stream (x:bytes-to-string (|readAll| reply))))
-          (|exit| *event-loop*))
-        (show-download-error error)))
-  (|exit| *event-loop*))
-
-(defun show-download-error (error)
-  (let ((msg (x:when-it (find error (cdadr (qenums "QNetworkReply" "NetworkError")) :key 'cdr)
-               (format nil "Download error:~%~A" (car x:it)))))
-    (qmsg (or msg (tr "Unknown download error.")))))
 
 ;;; reload QML from remote
 

@@ -69,15 +69,18 @@
 
 (defvar *force-compile* (find "-f" (ext:command-args) :test 'string=))
 
-(dolist (file *source-files*)
-  (let ((src (x:cc file ".lisp"))
-        (obj (x:cc file ".o")))
-    (when (or *force-compile*
-              (> (file-write-date src)
-                 (if (probe-file obj)
-                     (file-write-date obj)
-                     0)))
-      (compile-file file :system-p t))))
+(defun compile-files ()
+  (dolist (file *source-files*)
+    (let ((src (x:cc file ".lisp"))
+          (obj (x:cc file ".o")))
+      (when (or *force-compile*
+                (> (file-write-date src)
+                   (if (probe-file obj)
+                       (file-write-date obj)
+                       0)))
+        (compile-file file :system-p t)))))
+
+(compile-files)
 
 (c:build-static-library "build/app"
                         :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
@@ -85,3 +88,17 @@
                         :init-name "ini_app"
                         :epilogue-code '(editor:start))
 
+;;; build 'load-from-url.fas'
+
+(require :ecl-curl)
+
+(defvar *destination* "android-sources/assets/lib/load-from-url")
+
+(let ((*source-files* (list "lisp/load-from-url")))
+  (compile-files)
+  (c:build-fasl *destination*
+                :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
+                                    *source-files*)))
+
+(ext:run-program (x:cc (ext:getenv "ANDROID_NDK_TOOLCHAIN") "/bin/aarch64-linux-android-strip")
+                 (list (namestring (probe-file (x:cc *destination* ".fas")))))
