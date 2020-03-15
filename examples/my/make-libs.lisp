@@ -65,10 +65,12 @@
                      0)))
       (compile-file file :system-p t))))
 
-(c:build-fasl "build/libs"
+(defvar *destination* "android-sources/assets/lib/libs")
+
+(c:build-fasl *destination*
               :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
                                   *source-files*))
 
 (ext:run-program (x:cc (ext:getenv "ANDROID_NDK_TOOLCHAIN") "/bin/aarch64-linux-android-strip")
-                 (list (namestring (probe-file "build/libs.fas"))))
+                 (list (namestring (probe-file (x:cc *destination* ".fas")))))
 
