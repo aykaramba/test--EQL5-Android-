@@ -27,13 +27,6 @@ this property in
 
 N.B: Always run script `clean-lisp-files.sh` after changing your ECL version!
 
-The following will first collect (recursively) all file names and save them in
-`files.txt`. For details of this **hack** see `make-ASDF.lisp`.
-
-(Please see note in `../README.md` for a proper ASDF integration.)
-
-Being the whole file list already generated, cross-compiling is now trivial.
-
 **64 bit**
 
 ```
@@ -159,6 +152,32 @@ Edit e.g. `qml/repl.qml` on the PC and save it; on the android REPL, eval:
 
 **Hint**: search the web for `qml-mode` for Emacs, or just use QtCreator,
 which is perfect for editing QML files (e.g. `qtcreator my.qml`)
+
+
+
+### ASDF
+
+The new integration (added 2020) should work for all ASDF systems supported
+on mobile. (I tested successfully with e.g. `:ironclad`.)
+
+For every dependency of your ASDF system, you should add a line in
+`dependencies.lisp` how to load it (usually via Quicklisp).
+
+If some parts of your app depend on ECL contribs, like `:sockets`, you need
+to build a `*.fas` file for them (see below), and load it only after program
+startup (that is, after function `copy-asset-files` from `lisp/ini.lisp` has
+been called). Otherwise the parts depending on ECL contribs will fail to load.
+
+So, if you want to build an additional `*.fas` file, see `libs.asd` and
+`dependencies-libs.lisp` (e.g. for building a library to be loaded after
+program startup, that is, when all ECL assets have already been copied to the
+app dir, so you can require e.g. `:sockets` etc),
+
+For building the `*.fas` file, run:
+```
+  ecl-android --shell make-libs.lisp
+```
+Now you should find the resulting file `android-sources/assets/lib/libs.fas`.
 
 
 

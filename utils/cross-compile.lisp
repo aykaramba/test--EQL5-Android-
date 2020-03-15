@@ -10,18 +10,29 @@
 (defvar *ndk-toolchain* (ext:getenv "ANDROID_NDK_TOOLCHAIN"))
 (defvar *ecl-android*   (ext:getenv "ECL_ANDROID"))
 
-(setf compiler::*ecl-include-directory* (x:cc *ecl-android* "/include/")
-      compiler::*ecl-library-directory* (x:cc *ecl-android* "/lib/"))
+(setf c::*ecl-include-directory* (x:cc *ecl-android* "/include/")
+      c::*ecl-library-directory* (x:cc *ecl-android* "/lib/"))
 
-(setf compiler::*cc*       (let ((path (or (probe-file (x:cc *ndk-toolchain* "/bin/aarch64-linux-android21-clang")) ; >= ndk-19
-                                           (probe-file (x:cc *ndk-toolchain* "/bin/aarch64-linux-android-clang"))   ; <= ndk-18
-                                           (error "clang compiler not found"))))
-                                  (namestring path))
-      compiler::*ld*       (x:cc *ndk-toolchain* "/bin/aarch64-linux-android-ld")
-      compiler::*ar*       (x:cc *ndk-toolchain* "/bin/aarch64-linux-android-ar")
-      compiler::*ranlib*   (x:cc *ndk-toolchain* "/bin/aarch64-linux-android-ranlib")
-      compiler::*cc-flags* (x:join (list "-DANDROID -DPLATFORM_ANDROID"
-                                         "-O2 -fPIC -fno-common -D_THREAD_SAFE"
-                                         (x:cc "-I" *ecl-android* "/build/gmp"))))
+(defun ecl-config (flags)
+  (read-line (ext:run-program (x:cc *ecl-android* "/bin/ecl-config")
+                              (list flags))))
+
+(setf c::*cc*              (let* ((%path (x:cc *ndk-toolchain* "/bin/aarch64-linux-android~A-clang"))
+                                  (path (or (probe-file (format nil %path 21)) ; >= ndk-19
+                                            (probe-file (format nil %path "")) ; <= ndk-18
+                                            (error "clang compiler not found"))))
+                             (namestring path))
+      c::*ld*              (x:cc *ndk-toolchain* "/bin/aarch64-linux-android-ld")
+      c::*ar*              (x:cc *ndk-toolchain* "/bin/aarch64-linux-android-ar")
+      c::*ranlib*          (x:cc *ndk-toolchain* "/bin/aarch64-linux-android-ranlib")
+      c::*cc-flags*        (x:cc (ecl-config "--cflags")
+                                 " -DANDROID -DPLATFORM_ANDROID -O2 -fPIC -fno-common -D_THREAD_SAFE -I"
+                                 *ecl-android* "/build/gmp")
+      c::*ld-flags*        (x:cc "-L" *ecl-android* "/lib -lecl -ldl -lm "
+                                 "-L" *ndk-toolchain* "/sysroot/usr/lib/aarch64-linux-android/")
+      c::*ld-rpath*        nil
+      c::*ld-shared-flags* (x:cc "-shared " c::*ld-flags*)
+      c::*ld-bundle-flags* c::*ld-shared-flags*)
+      
 
 (format t "~%*** cross compiling for 'aarch64' ***~%")

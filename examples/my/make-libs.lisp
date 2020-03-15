@@ -1,0 +1,74 @@
+;;; see description in 'make.lisp'
+
+(load "../../utils/EQL5-symbols")
+
+;;; *** STEP (1) **************************************************************
+
+(si:install-bytecodes-compiler)
+
+;;; load Quicklisp manually (we didn't load '.eclrc' for good reasons, because
+;;; we are not standard ECL, only the host one for cross-compiling)
+
+(let ((quicklisp-init (merge-pathnames "quicklisp/setup.lisp" (user-homedir-pathname))))
+  (when (probe-file quicklisp-init)
+    (load quicklisp-init)))
+
+;;; load byte-compiled ASDF system
+
+(defvar *source-files* nil)
+
+(defmethod asdf:perform ((o asdf:load-op) (c asdf:cl-source-file))
+  (let ((file (namestring (asdf:component-pathname c))))
+    (push (subseq file 0 (position #\. file :from-end t))
+          *source-files*))
+  (asdf::perform-lisp-load-fasl o c))
+
+(load "dependencies-libs")
+
+(progn
+  (push "./" asdf:*central-registry*)
+  (asdf:load-system :libs))
+
+;;; load and prepare cross-compiler
+
+(load (x:cc "../../utils/cross-compile"
+            (if (find "32" (ext:command-args) :test 'search) "-32" "")))
+
+(setf *load-verbose* nil)
+(setf *compile-verbose* t)
+(setf c::*suppress-compiler-warnings* nil)
+(setf c::*suppress-compiler-notes* nil)
+
+(setf c::*compile-in-constants* t)
+
+(pushnew :release *features*)
+
+;;; *** STEP (2) **************************************************************
+
+(require :cmp)
+
+(setf *break-on-signals* 'error)
+
+;;; cross-compile/link manually (byte-compiled version is already loaded)
+
+(setf *source-files* (nreverse *source-files*))
+
+(defvar *force-compile* (find "-f" (ext:command-args) :test 'string=))
+
+(dolist (file *source-files*)
+  (let ((src (x:cc file ".lisp"))
+        (obj (x:cc file ".o")))
+    (when (or *force-compile*
+              (> (file-write-date src)
+                 (if (probe-file obj)
+                     (file-write-date obj)
+                     0)))
+      (compile-file file :system-p t))))
+
+(c:build-fasl "build/libs"
+              :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
+                                  *source-files*))
+
+(ext:run-program (x:cc (ext:getenv "ANDROID_NDK_TOOLCHAIN") "/bin/aarch64-linux-android-strip")
+                 (list (namestring (probe-file "build/libs.fas"))))
+

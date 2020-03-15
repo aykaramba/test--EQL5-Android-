@@ -1,22 +1,48 @@
+;;; This is a simple way to cross-compile without worrying about loading the
+;;; object files compiled for the wrong architecture (a well known problem).
 ;;;
-;;; (1) generate (recursive) file list for ASDF system
+;;; ECL offers us the unique possibility to compile with both the byte-codes
+;;; compiler and the C compiler.
 ;;;
-
-(ext:run-program "ecl" '("--shell" "make-ASDF") :output t :error t)
-
+;;; What we do here is to load the entire byte-compiled ASDF system beforehand.
 ;;;
-;;; (2) cross-compile (see 'files.txt')
-;;;
+;;; Then we say "good bye" to ASDF (which already did the heavy lifting), and
+;;; simply cross-compile the (meantime) collected files manually, and combine
+;;; them to a static library.
 
 (load "../../utils/EQL5-symbols")
 
+;;; *** STEP (1) **************************************************************
+
+(si:install-bytecodes-compiler)
+
+;;; load Quicklisp manually (we didn't load '.eclrc' for good reasons, because
+;;; we are not standard ECL, only the host one for cross-compiling)
+
+(let ((quicklisp-init (merge-pathnames "quicklisp/setup.lisp" (user-homedir-pathname))))
+  (when (probe-file quicklisp-init)
+    (load quicklisp-init)))
+
+;;; load byte-compiled ASDF system
+
+(defvar *source-files* nil)
+
+(defmethod asdf:perform ((o asdf:load-op) (c asdf:cl-source-file))
+  (let ((file (namestring (asdf:component-pathname c))))
+    (push (subseq file 0 (position #\. file :from-end t))
+          *source-files*))
+  (asdf::perform-lisp-load-fasl o c))
+
+(load "dependencies")
+
+(progn
+  (push "./" asdf:*central-registry*)
+  (asdf:load-system :repl))
+
+;;; load and prepare cross-compiler
+
 (load (x:cc "../../utils/cross-compile"
             (if (find "32" (ext:command-args) :test 'search) "-32" "")))
-
-;;(require :sb-bsd-sockets)
-;;(require :asdf)
-
-(setf *break-on-signals* 'error)
 
 (setf *load-verbose* nil)
 (setf *compile-verbose* t)
@@ -25,23 +51,27 @@
 
 (setf c::*compile-in-constants* t)
 
-(trace c::builder) ; print out all the object files involved
-
 (pushnew :release *features*)
 
-(defparameter *files* (with-open-file (s "files.txt" :direction :input)
-                        (loop :for line = (read-line s nil nil)
-                              :while line :collect line)))
+;; i18n
+(x:when-it (probe-file "tr")
+  (load x:it))
 
-(defparameter *force-compile* (find "-f" (ext:command-args) :test 'string=))
+;;; *** STEP (2) **************************************************************
 
-(dolist (file *files*)
+(require :cmp)
+
+(setf *break-on-signals* 'error)
+
+;;; cross-compile/link manually (byte-compiled version is already loaded)
+
+(setf *source-files* (nreverse *source-files*))
+
+(defvar *force-compile* (find "-f" (ext:command-args) :test 'string=))
+
+(dolist (file *source-files*)
   (let ((src (x:cc file ".lisp"))
         (obj (x:cc file ".o")))
-    (print src)
-    ;; exclude files using inline C code
-    (unless (find (pathname-name src) '(#| nothing yet |#) :test 'string=)
-      (load src))
     (when (or *force-compile*
               (> (file-write-date src)
                  (if (probe-file obj)
@@ -51,7 +81,7 @@
 
 (c:build-static-library "build/app"
                         :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
-                                            *files*)
+                                            *source-files*)
                         :init-name "ini_app"
                         :epilogue-code '(editor:start))
 
