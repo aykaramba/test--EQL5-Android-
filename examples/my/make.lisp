@@ -41,8 +41,9 @@
 
 ;;; load and prepare cross-compiler
 
-(load (x:cc "../../utils/cross-compile"
-            (if (find "32" (ext:command-args) :test 'search) "-32" "")))
+(defvar *32bit* (find "32" (ext:command-args) :test 'search))
+
+(load (x:cc "../../utils/cross-compile" (if *32bit*"-32" "")))
 
 (setf *load-verbose* nil)
 (setf *compile-verbose* t)
@@ -100,5 +101,6 @@
                 :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
                                     *source-files*)))
 
-(ext:run-program (x:cc (ext:getenv "ANDROID_NDK_TOOLCHAIN") "/bin/aarch64-linux-android-strip")
+(ext:run-program (x:cc (ext:getenv "ANDROID_NDK_TOOLCHAIN") "/bin/"
+                       (if *32bit* "arm-linux-androideabi-strip" "aarch64-linux-android-strip"))
                  (list (namestring (probe-file (x:cc *destination* ".fas")))))

@@ -194,6 +194,11 @@ For building the `*.fas` file, run:
   ecl-android --shell make-libs.lisp
 ```
 Now you should find the resulting file `android-sources/assets/lib/libs.fas`.
+It can then be loaded (*after* program startup, in order to have the ECL
+contribs available) with a trivial:
+```
+  (load "libs")
+```
 
 
 
