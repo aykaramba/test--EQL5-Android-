@@ -39,7 +39,7 @@
                  (if (probe-file obj)
                      (file-write-date obj)
                      0)))
-      (compile-file file :system-p t))))
+      (compile-file src :system-p t))))
 
 (c:build-static-library "build/app"
                         :lisp-files (mapcar (lambda (file) (x:cc file ".o"))

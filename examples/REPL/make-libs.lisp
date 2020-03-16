@@ -64,7 +64,7 @@
                  (if (probe-file obj)
                      (file-write-date obj)
                      0)))
-      (compile-file file :system-p t))))
+      (compile-file src :system-p t))))
 
 (defvar *destination* "android-sources/assets/lib/libs")
 

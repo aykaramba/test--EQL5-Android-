@@ -34,5 +34,4 @@
       c::*ld-shared-flags* (x:cc "-shared " c::*ld-flags*)
       c::*ld-bundle-flags* c::*ld-shared-flags*)
       
-
 (format t "~%*** cross compiling for 'aarch64' ***~%")
