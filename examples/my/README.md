@@ -176,8 +176,8 @@ then connect from Emacs `M-x slime-connect`
 The new integration (added 2020) should work for all ASDF systems supported
 on mobile. (I tested successfully with e.g. `:ironclad`.)
 
-For every dependency of your ASDF system, you should add a line in
-`dependencies.lisp` how to load it (usually via Quicklisp).
+For every dependency of your ASDF system (see `my.asd`), you should add a line
+in `dependencies.lisp` how to load it (usually via Quicklisp).
 
 If some parts of your app depend on ECL contribs, like `:sockets`, you need
 to build a `*.fas` file for them (see below), and load it only after program
