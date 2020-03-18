@@ -183,6 +183,18 @@ contribs available) with a trivial:
 ```
   (load "libs")
 ```
+Please note that you need to `require` the used ECL contribs before loading.
+In the case of `:drakma`, this would be (the OpenSSL libs need to be provided
+by the app and loaded manually):
+```
+  (require :sockets)
+  (require :asdf)
+
+  (ffi:load-foreign-library "libcrypto.so")
+  (ffi:load-foreign-library "libssl.so")
+
+  (load "libs")
+```
 
 
 
