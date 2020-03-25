@@ -8,7 +8,7 @@ ScrollBar {
     orientation: Qt.Vertical
 
     contentItem: Rectangle {
-        implicitWidth: 18
+        implicitWidth: 12
         implicitHeight: 100
         radius: width / 2
         color: control.pressed ? "#202020" : "#909090"

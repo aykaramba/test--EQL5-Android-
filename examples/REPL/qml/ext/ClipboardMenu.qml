@@ -1,11 +1,10 @@
 import QtQuick 2.10
 import QtQuick.Controls 2.5
-import QtQuick.Window 2.2
 import "." as Ext
 
 Popup {
     objectName: "clipboard_menu"
-    x: (Screen.desktopAvailableWidth - width) / 2
+    x: (main.width - width) / 2
     y: 4
 
     Row {

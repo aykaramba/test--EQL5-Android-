@@ -12,13 +12,14 @@ StackView {
 
     property bool isPhone: (Math.max(width, height) < 1000) // trivial but seems reliable
     property bool skipEnsureVisible: false
+    property int navBarHeight: 0                            // can be set in '~/.eclrc'
 
     function keyboardHeight() {
         return Qt.inputMethod.keyboardRectangle.height / Lisp.call("qml:scale")
     }
 
     function halfHeight() {
-        return (Screen.desktopAvailableHeight - keyboardHeight() - rectCommand.height) / 2
+        return (main.height - keyboardHeight() - rectCommand.height - navBarHeight) / 2
     }
 
     // show/hide dialogs (using StackView)
@@ -504,7 +505,7 @@ StackView {
 
         Button {
             objectName: "keyboard"
-            y: Screen.desktopAvailableHeight - height - 10
+            y: main.height - main.navBarHeight - height - 10
             width: main.isPhone ? 70 : 100
             height: main.isPhone ? 50 : 70
             anchors.horizontalCenter: parent.horizontalCenter

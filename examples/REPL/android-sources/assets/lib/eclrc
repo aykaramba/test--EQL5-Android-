@@ -3,6 +3,9 @@
 (x:when-it (probe-file "settings/colors.lisp")
   (load x:it))
 
+;; height of navigation bar (normally not needed)
+(qml:qml-set nil "navBarHeight" 0) ; e.g. 48
+
 ;; bigger font size (one of :bigger, :smaller)
 ;;(editor:change-font :bigger 2)
 
