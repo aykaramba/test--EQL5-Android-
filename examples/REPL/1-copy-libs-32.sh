@@ -6,9 +6,11 @@ mkdir -p android-sources/libs/armeabi-v7a
 cp ../../lib32/libeql5.so         android-sources/libs/armeabi-v7a/
 cp ../../lib32/libeql5_quick.so   android-sources/libs/armeabi-v7a/
 cp ../../lib32/libeql5_network.so android-sources/libs/armeabi-v7a/
+cp $ECL_ANDROID_32/lib/libecl.so  android-sources/libs/armeabi-v7a/
+
+# comment out if not needed
 cp ../../lib32/libcrypto.so       android-sources/libs/armeabi-v7a/
 cp ../../lib32/libssl.so          android-sources/libs/armeabi-v7a/
-cp $ECL_ANDROID_32/lib/libecl.so  android-sources/libs/armeabi-v7a/
 
 # all prebuilt ECL libs (ASDF etc.)
 

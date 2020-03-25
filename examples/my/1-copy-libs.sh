@@ -9,9 +9,11 @@ cp ../../lib/libeql5_multimedia.so android-sources/libs/arm64-v8a/
 cp ../../lib/libeql5_network.so    android-sources/libs/arm64-v8a/
 cp ../../lib/libeql5_sql.so        android-sources/libs/arm64-v8a/
 cp ../../lib/libeql5_svg.so        android-sources/libs/arm64-v8a/
+cp $ECL_ANDROID/lib/libecl.so      android-sources/libs/arm64-v8a/
+
+# comment out if not needed
 cp ../../lib/libcrypto.so          android-sources/libs/arm64-v8a/
 cp ../../lib/libssl.so             android-sources/libs/arm64-v8a/
-cp $ECL_ANDROID/lib/libecl.so      android-sources/libs/arm64-v8a/
 
 # all prebuilt ECL libs (ASDF etc.)
 
