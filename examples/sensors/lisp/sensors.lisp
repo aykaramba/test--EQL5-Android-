@@ -18,11 +18,11 @@
 ;; and the data processing speed (which could be slow in some cases)
 
 (defun ini ()
-  (setf *max-x* (- (qml-get *qml-main* "width")  (qml-get *qml-bubble* "width"))
-        *max-y* (- (qml-get *qml-main* "height") (qml-get *qml-bubble* "height")))
-  (when (qml-get *qml-accel* "active")   ; don't start if sensor isn't present
+  (setf *max-x* (- (q< |width| *qml-main*)  (q< |width| *qml-bubble*))
+        *max-y* (- (q< |height| *qml-main*) (q< |height| *qml-bubble*)))
+  (when (q< |active| *qml-accel*)   ; don't start if sensor isn't present
     (move-bubble))
-  (when (qml-get *qml-compass* "active") ; don't start if sensor isn't present
+  (when (q< |active| *qml-compass*) ; don't start if sensor isn't present
     (display-azimuth)))
 
 ;;; accelerometer
@@ -77,8 +77,8 @@
                                 "singleShot" t))
     (qconnect *compass-timer* "timeout()" 'display-azimuth))
   ;; not speed optimized (long interval)
-  (qml-set *qml-azimuth* "text"
-           (princ-to-string (round* (qml-get *qml-compass* "reading.azimuth"))))
+  (q> |text| *qml-azimuth*
+      (princ-to-string (round* (q< |reading.azimuth| *qml-compass*))))
   (|start| *compass-timer*))
 
 ;;; interrupt timers

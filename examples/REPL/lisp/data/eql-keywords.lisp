@@ -106,6 +106,11 @@
     "qml-set"
     "qml-set-all"
     "qml-call"
+    "q!"
+    "q<"
+    "q>"
+    "q>*"
     "find-quick-item"
     "js"
+    "js-arg"
     ))

@@ -23,13 +23,13 @@
 
 (defun show-repl (show) ; called from QML
   (when show
-    (qml-set *qml-repl* "opacity" 0)
-    (qml-set *qml-repl* "visible" t))
+    (q> |opacity| *qml-repl* 0)
+    (q> |visible| *qml-repl* t))
   (dotimes (n 10)
-    (qml-set *qml-repl* "opacity" (/ (if show (1+ n) (- 9 n)) 10))
+    (q> |opacity| *qml-repl* (/ (if show (1+ n) (- 9 n)) 10))
     (qsleep 0.015))
   (unless show
-    (qml-set *qml-repl* "visible" nil))
+    (q> |visible| *qml-repl* nil))
   ;; sensor processing would interfere with REPL (on some devices)
   (if show
       (stop-sensor-timers)

@@ -53,10 +53,10 @@
   (qml:find-quick-item "board"))
 
 (defun level ()
-  (floor (qml-get *qml-level* "value")))
+  (floor (q< |value| *qml-level*)))
 
 (defun set-level (index)
-  (qml-set *qml-level* "value" index))
+  (q> |value| *qml-level* index))
 
 (defun assoc* (item alist)
   (cdr (assoc item alist)))
@@ -100,10 +100,10 @@
 
 (defun create-item (type)
   (let ((item (create-item-type type)))
-    (qml-set item "source" (file-to-url (format nil "qml/img/~(~A~).png" type)))
+    (q> |source| item (file-to-url (format nil "qml/img/~(~A~).png" type)))
     (|setObjectName| item (string-downcase type))
     (unless *item-size*
-      (setf *item-size* (qml-get item "sourceSize")))
+      (setf *item-size* (q< |sourceSize| item)))
     item))
 
 (defun create-items ()
@@ -159,9 +159,9 @@
                                (+ (if (eql :next direction/index) 1 -1)
                                   (level)))))))
     (when (/= level (level))
-      (queued (qml-set *qml-zoom-board-out* "running" t)
+      (queued (q> |running| *qml-zoom-board-out* t)
               (set-level level) ; will call SET-MAZE from QML
-              (qml-set *qml-zoom-board-in* "running" t))))
+              (q> |running| *qml-zoom-board-in* t))))
   (setf *level-changed* t)
   (level))
 
@@ -209,13 +209,13 @@
 (defun set-x (item x &optional animate)
   (let ((x* (+ x *translate-x*)))
     (if animate
-        (qml-set item "x" x*)
+        (q> |x| item x*)
         (|setX| item x*))))
 
 (defun set-y (item y &optional animate)
   (let ((y* (+ y *translate-y*)))
     (if animate
-        (qml-set item "y" y*)
+        (q> |y| item y*)
         (|setY| item y*))))
 
 (defun child-at (x y)
@@ -290,8 +290,8 @@
   t)
 
 (defun final-animation ()
-  (queued (qml-set *qml-rotate-player* "running" t)
-          (qml-set-all *qml-wiggle-box* "running" t)))
+  (queued (q> |running| *qml-rotate-player* t)
+          (q>* |running| *qml-wiggle-box* t)))
 
 (defun connect ()
   (flet ((pressed (item function)
@@ -312,7 +312,7 @@
   (qadd-event-filter nil |QEvent.KeyPress| 'key-pressed)
   (setf sokoban:*move-hook* 'move-item
         sokoban:*undo-hook* 'add-undo-step)
-  (qml-set *qml-level* "to" (1- (length *my-mazes*)))
+  (q> |to| *qml-level* (1- (length *my-mazes*)))
   (set-maze))
 
 (defun eql::back-pressed () ; called from QML

@@ -14,12 +14,12 @@
 
 (defun cell-state (i)
   (if (stringp *board*)
-      (qml-get (nth i (children *board*)) "state")
+      (q< |state| (nth i (children *board*)))
       (svref *board* i)))
 
 (defun set-cell-state (i state)
   (if (stringp *board*)
-      (qml-set (nth i (children *board*)) "state" state)
+      (q> |state| (nth i (children *board*)) state)
       (setf (svref *board* i) state)))
 
 (defun empty-cell (i)
@@ -28,7 +28,7 @@
 ;;; game
 
 (defun tic-tac-clicked (index)
-  (when (and (qml-get "game" "running")
+  (when (and (q< |running| "game")
              (can-play-at-pos index))
     (unless (make-move index "X")
       (computer-turn))))
@@ -51,8 +51,8 @@
     (return-from winner t)))
 
 (defun restart-game ()
-  (qml-set "message_display" "visible" nil)
-  (qml-set "game" "running" t)
+  (q> |visible| "message_display" nil)
+  (q> |running| "game" t)
   (dotimes (i 9)
     (set-cell-state i "")))
 
@@ -70,7 +70,7 @@
 (defun computer-turn ()
   (qsleep 1/7)
   (let ((r (random 10)))
-    (if (< r (qml-get "game" "difficulty"))
+    (if (< r (q< |difficulty| "game"))
         (smart-ai)
         (random-ai))))
 
@@ -133,6 +133,6 @@
           (make-move choice "O")))))
 
 (defun game-finished (message)
-  (qml-set "message_display" "text" message)
-  (qml-set "message_display" "visible" t)
-  (qml-set "game" "running" nil))
+  (q> |text| "message_display" message)
+  (q> |visible| "message_display" t)
+  (q> |running| "game" nil))

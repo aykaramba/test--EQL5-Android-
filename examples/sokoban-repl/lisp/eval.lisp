@@ -2,6 +2,7 @@
   (:use :cl :eql :qml)
   (:export
    #:*eval-thread*
+   #:append-output
    #:eval-in-thread
    #:ini))
 
@@ -69,7 +70,7 @@
             (setf *** ** ** * * (first vals))
             (update-output)
             (append-output (format nil "~{~S~^~%~}" vals) *color-values*))
-          (qml-call *qml-repl-input* "clear")
+          (q! |clear| *qml-repl-input*)
           (history-add str))
       (condition (c)
         (show-error c color))))
@@ -78,7 +79,7 @@
 (defun eval-exited ()
   (update-output)
   (show-progress-bar nil)
-  (qml-set *qml-flick-output* "contentX" 0))
+  (q> |contentX| *qml-flick-output* 0))
 
 (defun show-error (error color)
   (let ((e1 (prin1-to-string error))
@@ -88,8 +89,8 @@
       (append-output e2 color))))
 
 (defun show-progress-bar (&optional (show t))
-  (qml-set *qml-progress* "enabled" show)
-  (qml-set *qml-progress* "visible" show))
+  (q> |enabled| *qml-progress* show)
+  (q> |visible| *qml-progress* show))
 
 ;;; output
 
@@ -98,29 +99,29 @@
     (unless (x:empty-string chunk)
       (let ((text (x:string-substitute "<br>" (string #\Newline) (qescape chunk))))
         ;; "insert" is cleaner with formatting than "append"
-        (qml-call *qml-repl-output* "insert"
-                  (qml-get *qml-repl-output* "length")
-                  (format nil "<pre><font face='~A'>~A</font></pre>"
-                          #+android "Droid Sans Mono"
-                          #-android "Monospace"
-                          (x:if-it (search "[EQL:err]" text)
-                                   (let ((error-text (subseq text x:it)))
-                                     (x:string-substitute (format nil "<font color='~A'>~A</font>"
-                                                                  *color-error*
-                                                                  error-text)
-                                                          error-text
-                                                          text))
-                                   text))))
-      (qml-set *qml-repl-output* "cursorPosition"
-               (qml-get *qml-repl-output* "length")))))
-
-(defun append-output (text &optional (color "white"))
-  (qml-call *qml-repl-output* "append"
-            (format nil "<pre><font face='~A' color='~A'>~A</font></pre>"
+        (q! |insert| *qml-repl-output*
+            (q< |length| *qml-repl-output*)
+            (format nil "<pre><font face='~A'>~A</font></pre>"
                     #+android "Droid Sans Mono"
                     #-android "Monospace"
-                    color
-                    (x:string-substitute "<br>" (string #\Newline) (qescape text)))))
+                    (x:if-it (search "[EQL:err]" text)
+                             (let ((error-text (subseq text x:it)))
+                               (x:string-substitute (format nil "<font color='~A'>~A</font>"
+                                                            *color-error*
+                                                            error-text)
+                                                    error-text
+                                                    text))
+                             text))))
+      (q> |cursorPosition| *qml-repl-output*
+          (q< |length| *qml-repl-output*)))))
+
+(defun append-output (text &optional (color "white"))
+  (q! |append| *qml-repl-output*
+      (format nil "<pre><font face='~A' color='~A'>~A</font></pre>"
+              #+android "Droid Sans Mono"
+              #-android "Monospace"
+              color
+              (x:string-substitute "<br>" (string #\Newline) (qescape text)))))
 
 ;;; command history
 
@@ -173,6 +174,6 @@
                                 (max (1- *history-index*) 0)
                                 (min (1+ *history-index*) (1- (length *history*)))))
       (let ((text (aref *history* *history-index*)))
-        (qml-set *qml-repl-input* "text" text)
-        (qml-set *qml-repl-input* "cursorPosition"
-                 (- (length text) (if (x:ends-with ")" text) 1 0)))))))
+        (q> |text| *qml-repl-input* text)
+        (q> |cursorPosition| *qml-repl-input*
+            (- (length text) (if (x:ends-with ")" text) 1 0)))))))

@@ -29,47 +29,47 @@
 (defun pop-dialog ()
   "Pops the currently shown dialog, returning T if there was a dialog to pop."
   (prog1
-      (> (qml-get *qml-main* "depth") 1)
+      (> (q< |depth| *qml-main*) 1)
     (js *qml-main* "popDialog()")
     (exited)))
 
 (defun wait-while-transition ()
   ;; needed for evtl. recursive calls
-  (x:while (qml-get *qml-main* "busy")
+  (x:while (q< |busy| *qml-main*)
     (qsleep 0.1)))
 
 (defun query-dialog (query)
   (unless (x:empty-string query)
-    (qml-set *qml-query-text* "text" (string-trim '(#\Newline) query)))
-  (qml-call *qml-query-input* "clear")
+    (q> |text| *qml-query-text* (string-trim '(#\Newline) query)))
+  (q! |clear| *qml-query-input*)
   (wait-while-transition)
   (push-dialog :query)
-  (qml-call *qml-query-input* "forceActiveFocus")
+  (q! |forceActiveFocus| *qml-query-input*)
   (|show| (|inputMethod.QGuiApplication|)) ; needed on recursive calls
   (wait-for-closed)
   (pop-dialog)
-  (qml-get *qml-query-input* "text"))
+  (q< |text| *qml-query-input*))
 
 (defun debug-dialog (messages)
-  (qml-call *qml-debug-text* "clear")
-  (qml-set *qml-debug-input* "text" ":q")
+  (q! |clear| *qml-debug-text*)
+  (q> |text| *qml-debug-input* ":q")
   (dolist (text/color messages)
     (let* ((color (cdr text/color))
            (bold (string/= "black" color)))
-      (qml-call *qml-debug-text* "append"
-                (format nil "<pre><font face='Hack' color='~A'>~A~A~A</font></pre>"
-                        color
-                        (if bold "<b>" "")
-                        (x:string-substitute "<br>" (string #\Newline)
-                                             (qescape (string-trim '(#\Newline) (car text/color))))
-                        (if bold "</b>" "")))))
+      (q! |append| *qml-debug-text*
+          (format nil "<pre><font face='Hack' color='~A'>~A~A~A</font></pre>"
+                  color
+                  (if bold "<b>" "")
+                  (x:string-substitute "<br>" (string #\Newline)
+                                       (qescape (string-trim '(#\Newline) (car text/color))))
+                  (if bold "</b>" "")))))
   (wait-while-transition)
   (push-dialog :debug)
-  (qml-call *qml-debug-input* "forceActiveFocus")
+  (q! |forceActiveFocus| *qml-debug-input*)
   (wait-for-closed)
   (pop-dialog)
   (qlater (lambda () (editor:ensure-focus :show)))
-  (qml-get *qml-debug-input* "text"))
+  (q< |text| *qml-debug-input*))
 
 (let ((exited t))
   (defun wait-for-closed ()
@@ -92,9 +92,9 @@
     (setf *callback* callback)
     ;; force update
     (qlet ((none "QUrl")
-           (curr (qml-get *qml-folder-model* "folder")))
+           (curr (q< |folder| *qml-folder-model*)))
       (dolist (folder (list none curr))
-        (qml-set *qml-folder-model* "folder" folder)))
+        (q> |folder| *qml-folder-model* folder)))
     (push-dialog :file)))
 
 (defun directory-p (path)
@@ -141,4 +141,4 @@
     (qlet ((url "QUrl(QString)" (if (x:ends-with "/" path*)
                                     path*
                                     (x:cc path* "/"))))
-      (qml-set *qml-folder-model* "folder" url))))
+      (q> |folder| *qml-folder-model* url))))

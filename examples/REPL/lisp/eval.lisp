@@ -123,13 +123,13 @@
     (set-eval-state nil)))
 
 (defun show-progress-bar (&optional (show t))
-  (qml-set *qml-progress* "enabled" show)
-  (qml-set *qml-progress* "visible" show))
+  (q> |enabled| *qml-progress* show)
+  (q> |visible| *qml-progress* show))
 
 (defun set-eval-state (evaluating)
   (unless eql::*reloading-qml*
-    (qml-set *qml-eval* "enabled"
-             (if (find-package :swank) t (not evaluating)))
+    (q> |enabled| *qml-eval*
+        (if (find-package :swank) t (not evaluating)))
     (show-progress-bar evaluating)))
 
 (defun clear-buffers ()

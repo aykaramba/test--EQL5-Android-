@@ -16,10 +16,15 @@
    #:find-quick-item
    #:ini-quick-view
    #:js
+   #:js-arg
    #:qml-call
    #:qml-get
    #:qml-set
    #:qml-set-all
+   #:q!
+   #:q<
+   #:q>
+   #:q>*
    #:paint
    #:scale
    #:reload
@@ -169,6 +174,22 @@
   (qrun* (dolist (item (qfind-children (root-item) name))
            (qml-set item property-name value update))))
 
+(defmacro q! (method-name item/name &rest arguments)
+  "Convenience macro for QML-CALL. Use symbol instead of string name."
+  `(qml-call ,item/name ,(symbol-name method-name) ,@arguments))
+
+(defmacro q> (property-name item/name value &optional update)
+  "Convenience macro for QML-SET. Use symbol instead of string name."
+  `(qml-set ,item/name ,(symbol-name property-name) ,value ,update))
+
+(defmacro q< (property-name item/name)
+  "Convenience macro for QML-GET. Use symbol instead of string name."
+  `(qml-get ,item/name ,(symbol-name property-name)))
+
+(defmacro q>* (property-name item/name value &optional update)
+  "Convenience macro for QML-SET-ALL. Use symbol instead of string name."
+  `(qml-set-all ,item/name ,(symbol-name property-name) ,value ,update))
+
 ;;; JS
 
 (defun js (item/name js-format-string &rest arguments)
@@ -179,6 +200,11 @@
                          (apply 'format nil js-format-string arguments))
                 (variant (|evaluate| qml-exp)))
            (qvariant-value variant))))
+
+(defun js-arg (object)
+  "To be used for arguments in function JS."
+  (with-output-to-string (*standard-output*)
+    (print-js-readably object)))
 
 ;;; ini
 

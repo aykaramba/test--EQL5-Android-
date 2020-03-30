@@ -23,13 +23,13 @@
 (defun pop-dialog ()
   "Pops the currently shown dialog, returning T if there was a dialog to pop."
   (prog1
-      (> (qml-get *qml-main* "depth") 1)
+      (> (q< |depth| *qml-main*) 1)
     (js *qml-main* "popDialog()")
     (exited)))
 
 (defun wait-while-transition ()
   ;; needed for evtl. recursive calls
-  (x:while (qml-get *qml-main* "busy")
+  (x:while (q< |busy| *qml-main*)
     (qsleep 0.1)))
 
 (let ((exited t))
@@ -53,9 +53,9 @@
     (setf *callback* callback)
     ;; force update
     (qlet ((none "QUrl")
-           (curr (qml-get *qml-folder-model* "folder")))
+           (curr (q< |folder| *qml-folder-model*)))
       (dolist (folder (list none curr))
-        (qml-set *qml-folder-model* "folder" folder)))
+        (q> |folder| *qml-folder-model* folder)))
     (push-dialog :file)))
 
 (defun directory-p (path)
@@ -100,4 +100,4 @@
     (qlet ((url "QUrl(QString)" (if (x:ends-with "/" path*)
                                     path*
                                     (x:cc path* "/"))))
-      (qml-set *qml-folder-model* "folder" url))))
+      (q> |folder| *qml-folder-model* url))))

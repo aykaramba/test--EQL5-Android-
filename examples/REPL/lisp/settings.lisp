@@ -6,4 +6,4 @@
                                 #+windows "Courier New" #+windows 10))
 
 (dolist (item (list *qml-edit* *qml-command* *qml-output*))
-  (qml-set item "font" *code-font*))
+  (q> |font| item *code-font*))

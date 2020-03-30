@@ -38,7 +38,7 @@
 
 ;; will be updated on every ECL/EQL5 upgrade
 ;; N.B. always increment by 2, so 32bit will be odd and 64bit even
-(defconstant +app-version+ (+ 5 #+aarch64 1))
+(defconstant +app-version+ (+ 7 #+aarch64 1))
 
 (let ((file ".app-version"))
   (defun app-version ()
@@ -163,12 +163,12 @@
 
 (defun help (&optional startup)
   (flet ((output (text &optional pre)
-           (qml:qml-call "output" "insert"
-                         (qml:qml-get "output" "cursorPosition")
-                         (if pre
-                             (format nil "<pre><font face='Hack'>~A</font></pre>" text)
-                             text))))
-    (let* ((mini (and startup (qml:qml-get nil "isPhone")))
+           (qml:q! |insert| "output"
+                   (qml:q< |cursorPosition| "output")
+                   (if pre
+                       (format nil "<pre><font face='Hack'>~A</font></pre>" text)
+                       text))))
+    (let* ((mini (and startup (qml:q< |isPhone| nil)))
            (text (if mini
                      (format nil "~% <b>:h</b> for help")
                      (format nil "~% :a  (require :asdf)          ; see asdf:load-system~
