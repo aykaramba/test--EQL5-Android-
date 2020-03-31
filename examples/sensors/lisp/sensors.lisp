@@ -13,9 +13,10 @@
 
 (si::trap-fpe t nil) ; ignore floating point overflows
 
-;; we use a single shot timer for the sensor read interval, so we are independent of
-;; both the data rate of the device (which could be very high, a few hundret Hertz)
-;; and the data processing speed (which could be slow in some cases)
+;; we use a single shot timer for the sensor read interval, so we are
+;; independent of both the data rate of the device (which could be very high,
+;; a few hundret Hertz) and the data processing speed (which could be slow in
+;; some cases)
 
 (defun ini ()
   (setf *max-x* (- (q< |width| *qml-main*)  (q< |width| *qml-bubble*))
@@ -45,9 +46,10 @@
 (defconstant +const+ (/ 180 pi))
 
 (defun do-move-bubble ()
-  ;; this function is speed optimized, using neither QML-GET nor QML-SET;
-  ;; for this reason you can't have e.g. animations attached to the 'bubble' item;
-  ;; if you need animations etc. on the 'bubble' item, use the (slower) QML-SET
+  ;; this function is speed optimized, using neither QML-GET (Q<) nor QML-SET
+  ;; (Q>); for this reason you can't have e.g. animations attached to the
+  ;; 'bubble' item; if you need animations etc. on the 'bubble' item, use the
+  ;; (slower) QML-SET (Q>)
   (when (find-quick-item *qml-accel*)     ; needed for QML reloading
     (let ((x (qget *accel-reading* "x"))  ; fastest way to read sensor data
           (y (qget *accel-reading* "y"))
