@@ -1134,7 +1134,7 @@
   (let ((src (|toString| (|source| qml:*quick-view*))))
     (if (x:starts-with "qrc:/" src)
         (|setSource| qml:*quick-view* (qnew "QUrl(QString)"
-                                            (x:string-substitute url "qrc:/" src)))
+                                            (x:string-substitute *reload-url* "qrc:/" src)))
         (qml:reload))
     (|toString| (|source| qml:*quick-view*))))
 
