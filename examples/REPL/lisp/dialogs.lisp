@@ -17,7 +17,7 @@
 (defvar *qml-main*         "main")         ; StackView
 (defvar *qml-query-text*   "query_text")
 (defvar *qml-query-input*  "query_input")
-(defvar *qml-debug-text*   "debug_text")
+(defvar *qml-debug-model*  "debug_model")
 (defvar *qml-debug-input*  "debug_input")
 (defvar *qml-folder-model* "folder_model")
 
@@ -50,19 +50,20 @@
   (pop-dialog)
   (q< |text| *qml-query-input*))
 
+(defun append-debug-output (text color bold)
+  (js *qml-debug-model* "addBlock(~S, ~S, ~A)"
+      text
+      color
+      (js-arg bold)))
+
 (defun debug-dialog (messages)
-  (q! |clear| *qml-debug-text*)
+  (q! |clear| *qml-debug-model*)
   (q> |text| *qml-debug-input* ":q")
   (dolist (text/color messages)
-    (let* ((color (cdr text/color))
-           (bold (string/= "black" color)))
-      (q! |append| *qml-debug-text*
-          (format nil "<pre><font face='Hack' color='~A'>~A~A~A</font></pre>"
-                  color
-                  (if bold "<b>" "")
-                  (x:string-substitute "<br>" (string #\Newline)
-                                       (qescape (string-trim '(#\Newline) (car text/color))))
-                  (if bold "</b>" "")))))
+    (let* ((text (string-trim '(#\Newline) (car text/color)))
+           (color (cdr text/color))
+           (bold (not (string= "black" color)))) ; boolean
+      (append-debug-output text color bold)))
   (wait-while-transition)
   (push-dialog :debug)
   (q! |forceActiveFocus| *qml-debug-input*)

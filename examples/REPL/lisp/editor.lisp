@@ -44,7 +44,6 @@
                             (cons *qml-rect-edit*    *background-color*)
                             (cons *qml-command*      *text-color*)
                             (cons *qml-rect-command* *background-color*)
-                            (cons *qml-output*       *output-text-color*)
                             (cons *qml-rect-output*  *output-background-color*)))
     (q> |color| (car item/color)
         (cdr item/color)))
@@ -81,7 +80,8 @@
 (defvar *qml-flick-edit*       "flick_edit")
 (defvar *qml-command*          "command")
 (defvar *qml-rect-command*     "rect_command")
-(defvar *qml-output*           "output")
+(defvar *qml-output*           "output_model")
+(defvar *qml-output-view*      "output")
 (defvar *qml-rect-output*      "rect_output")
 (defvar *qml-flick-output*     "flick_output")
 (defvar *qml-clear*            "clear")
@@ -659,27 +659,30 @@
                    (setf *ex-cmd* cmd)
                    (feed-top-level (or cmd text)))))))))
 
+(defun append-output (text color bold line &optional rich-text)
+  (js *qml-output* "addBlock(~S, ~S, ~A, ~A, ~A)"
+      text
+      color
+      (js-arg bold)
+      (js-arg line)
+      (js-arg rich-text)))
+
+(defun ensure-output-visible () ; called from QML
+  (qsingle-shot 250 (lambda () (q! |positionViewAtEnd| *qml-output-view*))))
+
 (defun print-eval-output (type text)
-  (let ((text* (qescape text))
-        (bold (not (eql :expression type))))
-    ;; "insert" is cleaner with formatting than "append"
-    (q! |insert| *qml-output*
-        (q< |length| *qml-output*)
-        (format nil "<pre><font face='Hack' color='~A'>~A~%~A~A</font></pre>"
-                (case type
-                  (:output *output-string-color*)
-                  (:values *output-value-color*)
-                  (:trace  *output-trace-color*)
-                  (:error  *output-error-color*)
-                  (t       *output-text-color*))
-                (if bold "<b>" "")
-                (if (eql :values type)
-                    (x:string-substitute "<br>" *separator* text*)
-                    (x:string-substitute "<br>" (string #\Newline) text*))
-                (if bold "</b>" ""))))
-  (q> |cursorPosition| *qml-output*
-      (q< |length| *qml-output*))
-  (q> |contentX| *qml-flick-output* 0))
+  (let ((color (case type
+                 (:output *output-string-color*)
+                 (:values *output-value-color*)
+                 (:trace  *output-trace-color*)
+                 (:error  *output-error-color*)
+                 (t       *output-text-color*)))
+        (bold (not (eql :expression type)))
+        (line (eql :expression type)))
+    (append-output (if (eql :values type)
+                       (x:string-substitute #.(string #\Newline) *separator* text)
+                       text)
+                   color bold line)))
 
 (defun eval-expression (&optional single (history t))
   (let ((text (string-trim '(#\Space #\Tab #\Newline #\Return)
@@ -752,8 +755,9 @@
                  (* steps
                     (if (q< |isPhone| nil) 1 2)
                     (if (eql :bigger to) 1 -1)))))
-    (dolist (item (list *qml-edit* *qml-command* *qml-output*))
-      (q> |font.pixelSize| item size))))
+    (q> |font.pixelSize| *qml-edit* size)
+    (q> |font.pixelSize| *qml-command* size)
+    (q> |fontSize| *qml-output-view* size)))
 
 (defun clear ()
   (q! |clear| *qml-edit*)

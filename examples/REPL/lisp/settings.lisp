@@ -5,5 +5,7 @@
                                 #+linux   "Monospace"   #+linux   15
                                 #+windows "Courier New" #+windows 10))
 
-(dolist (item (list *qml-edit* *qml-command* *qml-output*))
-  (q> |font| item *code-font*))
+;;(q> |font| *qml-edit* *code-font*)
+;;(q> |font| *qml-command* *code-font*)
+;;(q> |fontSize| *qml-output-view* (|pixelSize| *code-font*))
+

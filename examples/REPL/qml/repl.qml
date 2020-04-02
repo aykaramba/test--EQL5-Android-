@@ -243,6 +243,7 @@ StackView {
                             command.cursorPosition = command.positionAt(mouse.x, mouse.y)
                             Qt.inputMethod.show() // needed for edge case (since we have 2 input fields)
                             Lisp.call("editor:set-focus-editor", command.objectName)
+                            Lisp.call("editor:ensure-output-visible")
                         }
 
                         onPressAndHold: Lisp.call("editor:copy-paste", command.cursorPosition)
@@ -268,40 +269,82 @@ StackView {
             width: main.width
             height: main.halfHeight()
 
-            Ext.Flickable {
-                id: flickOutput
-                objectName: "flick_output"
+            ListView {
+                id: output
+                objectName: "output"
                 anchors.fill: parent
-                contentWidth: output.paintedWidth
-                contentHeight: output.paintedHeight
+                contentWidth: parent.width * 5
+                clip: true
+                model: outputModel
+                flickableDirection: Flickable.HorizontalAndVerticalFlick
+                ScrollBar.vertical: Ext.ScrollBar {}
 
-                onFlickStarted: output.forceActiveFocus()
+                property int fontSize: 18
 
-                TextEdit {
-                    id: output
-                    objectName: "output"
-                    width: flickOutput.width
-                    height: flickOutput.height
-                    leftPadding: 2
-                    font.pixelSize: 18
-                    textFormat: TextEdit.RichText
-                    readOnly: true
+                delegate: Column {
+                    Rectangle {
+                        width: output.contentWidth
+                        height: blockLine ? 1 : 0
+                        color: "#c0c0ff"
+                    }
 
-                    Component.onCompleted: Lisp.call("editor:delayed-ini")
+                    Text {
+                        padding: 2
+                        textFormat: Text.PlainText
+                        font.pixelSize: output.fontSize
+                        font.family: "Hack"
+                        text: blockRichText ? "" : blockText
+                        color: blockColor
+                        font.bold: blockBold
+                        visible: !blockRichText
+                    }
 
-                    onCursorRectangleChanged: flickOutput.ensureVisible(cursorRectangle)
+                    Text {
+                        padding: 2
+                        textFormat: Text.RichText
+                        font.pixelSize: output.fontSize
+                        font.family: "Hack"
+                        text: blockRichText ? blockText : ""
+                        color: blockColor
+                        font.bold: blockBold
+                        visible: blockRichText
 
-                    MouseArea {
-                        width: output.paintedWidth
-                        height: output.paintedHeight
+                        MouseArea {
+                            width: parent.paintedWidth
+                            height: parent.paintedHeight
 
-                        onPressed: {
-                            // custom link handling, since 'onLinkActivated' does not work within a Flickable
-                            var link = output.linkAt(mouse.x, mouse.y)
-                            if(link.length) {
-                                Qt.openUrlExternally(link)
+                            onPressed: {
+                                // custom link handling, since 'onLinkActivated' does not work within a Flickable
+                                var link = parent.linkAt(mouse.x, mouse.y)
+                                if(link.length) {
+                                    Qt.openUrlExternally(link)
+                                }
                             }
                         }
+                    }
+                }
+
+                onFlickStarted: forceActiveFocus()
+
+                Component.onCompleted: Lisp.call("editor:delayed-ini")
+            }
+
+            ListModel {
+                id: outputModel
+                objectName: "output_model"
+
+                function addBlock(text, color, bold, line, richText) {
+                    append(dict(text, color, bold, line, richText))
+                    output.positionViewAtEnd()
+                }
+
+                function dict(text, color, bold, line, richText) {
+                    return {
+                        blockText: text,
+                        blockColor: color,
+                        blockBold: bold,
+                        blockLine: line,
+                        blockRichText: richText
                     }
                 }
             }

@@ -3,6 +3,8 @@
 ;;; Requires 'assets/lib/*' to contain all precompiled ECL contribs.
 ;;;
 
+(si::trap-fpe t nil) ; ignore floating point exceptions
+
 (in-package :eql)
 
 (defvar *assets-lib* "assets:/lib/")
@@ -162,15 +164,14 @@
 (export 'shell)
 
 (defun help (&optional startup)
-  (flet ((output (text &optional pre)
-           (qml:q! |insert| "output"
-                   (qml:q< |cursorPosition| "output")
-                   (if pre
-                       (format nil "<pre><font face='Hack'>~A</font></pre>" text)
-                       text))))
+  (flet ((output (text &optional rich-text)
+           (qml:js "output_model" "addBlock(~S, ~S, false, false, ~A)"
+                   text
+                   (symbol-value (sym '*output-text-color* :editor))
+                   (qml:js-arg rich-text))))
     (let* ((mini (and startup (qml:q< |isPhone| nil)))
            (text (if mini
-                     (format nil "~% <b>:h</b> for help")
+                     (format nil "~% :h for help")
                      (format nil "~% :a  (require :asdf)          ; see asdf:load-system~
                                   ~% :q  (eql:quicklisp)          ; will install/load it~
                                   ~% :s  (eql:start-swank)        ; PC: adb forward tcp:4005 tcp:4005~
@@ -184,12 +185,13 @@
                                   ~% * tap on [Back] to hide keyboard / show cursor move buttons; hold them to move to beginning/end of line/file~
                                   ~% * double [Space] for auto-completion (e.g. m-v-b)~
                                   ~%~%"))))
-      (output text t)
+      (output text)
       (unless mini
         (output #.(with-open-file (s "lisp/htm/docu-links.htm")
                     (let ((text (make-string (file-length s))))
                       (read-sequence text s)
-                      text))))))
+                      text))
+                t))))
   (values))
 
 (export 'help)

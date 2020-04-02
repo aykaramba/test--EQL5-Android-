@@ -13,7 +13,6 @@
 (defvar *trace-output-buffer*    (make-string-output-stream))
 (defvar *error-output-buffer*    (make-string-output-stream))
 (defvar *terminal-out-buffer*    (make-string-output-stream))
-(defvar *prompt*                 t)
 (defvar *silent*                 nil)
 (defvar *debug-invoked*          nil)
 (defvar *query-invoked*          nil)
@@ -80,15 +79,12 @@
 (let ((n -1)) ; let '(help)' be [0]
   (defun feed-top-level (str)
     (unless (x:empty-string str)
-      (if *prompt*
-          (let ((pkg (if (zerop n) "EQL-USER" (current-package-name)))
-                (counter (princ-to-string (incf n))))
-            (format t "~A [~A] ~A~%~A"
-                    pkg
-                    counter
-                    (make-string (- 50 (length counter) (length pkg)) :initial-element #\-)
-                    str))
-          (format t "~A~%~%~A" #.(make-string 50 :initial-element #\_) str))
+      (let ((pkg (if (zerop n) "EQL-USER" (current-package-name)))
+            (counter (princ-to-string (incf n))))
+        (format t "~A [~A]~%~A"
+                pkg
+                counter
+                str))
       (multiple-value-bind (x end)
           (ignore-errors (read-from-string str))
         (declare (ignore x))

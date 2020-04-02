@@ -1,6 +1,5 @@
 import QtQuick 2.10
 import QtQuick.Controls 2.5
-import QtQuick.Window 2.2
 import "." as Ext
 import EQL5 1.0
 
@@ -69,8 +68,8 @@ Rectangle {
             color: "#d0d0d0"
         }
 
-        Flickable {
-            id: flickText
+        ListView {
+            id: debugText
             width: parent.width
             height: debugDialog.height
                     - back.height
@@ -78,21 +77,37 @@ Rectangle {
                     - label.height
                     - line.height
                     - main.keyboardHeight()
-            contentWidth: text.paintedWidth
-            contentHeight: text.paintedHeight + text.topPadding
+            contentWidth: parent.width * 5
             clip: true
+            model: debugModel
+            flickableDirection: Flickable.HorizontalAndVerticalFlick
 
-            TextEdit {
-                id: text
-                objectName: "debug_text"
-                width: flickText.width
-                height: flickText.height
-                leftPadding: 8
-                rightPadding: 8
-                topPadding: 8
+            delegate: Text {
+                padding: 8
+                textFormat: Text.PlainText
                 font.pixelSize: debugInput.font.pixelSize - (main.isPhone ? 2 : 0)
-                textFormat: TextEdit.RichText
-                readOnly: true
+                font.family: "Hack"
+                font.bold: blockBold
+                text: blockText
+                color: blockColor
+            }
+        }
+
+        ListModel {
+            id: debugModel
+            objectName: "debug_model"
+
+            function addBlock(text, color, bold) {
+                append(dict(text, color, bold))
+                output.positionViewAtEnd()
+            }
+
+            function dict(text, color, bold) {
+                return {
+                    blockText: text,
+                    blockColor: color,
+                    blockBold: bold
+                }
             }
         }
     }
