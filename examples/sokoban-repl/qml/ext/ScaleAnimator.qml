@@ -1,4 +1,4 @@
-import QtQuick 2.2
+import QtQuick 2.10
 import EQL5 1.0
 
 ScaleAnimator {

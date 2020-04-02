@@ -284,7 +284,7 @@ StackView {
                 delegate: Column {
                     Rectangle {
                         width: output.contentWidth
-                        height: blockLine ? 1 : 0
+                        height: blockLine ? 2 : 0
                         color: "#c0c0ff"
                     }
 
@@ -335,6 +335,7 @@ StackView {
 
                 function addBlock(text, color, bold, line, richText) {
                     append(dict(text, color, bold, line, richText))
+                    output.contentX = 0
                     output.positionViewAtEnd()
                 }
 

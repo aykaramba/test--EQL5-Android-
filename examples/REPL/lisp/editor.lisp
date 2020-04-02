@@ -668,7 +668,9 @@
       (js-arg rich-text)))
 
 (defun ensure-output-visible () ; called from QML
-  (qsingle-shot 250 (lambda () (q! |positionViewAtEnd| *qml-output-view*))))
+  (qsingle-shot 250 (lambda ()
+                      (q> |contentX| *qml-output-view* 0)
+                      (q! |positionViewAtEnd| *qml-output-view*))))
 
 (defun print-eval-output (type text)
   (let ((color (case type

@@ -1,6 +1,6 @@
 // for (c) please see COPYING.txt
 
-import QtQuick 2.0
+import QtQuick 2.10
 
 Item {
     signal clicked

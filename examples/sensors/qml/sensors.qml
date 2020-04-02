@@ -1,6 +1,6 @@
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import QtSensors 5.7
+import QtQuick 2.10
+import QtQuick.Controls 2.10
+import QtSensors 5.10
 import "ext/" as Ext
 import EQL5 1.0
 

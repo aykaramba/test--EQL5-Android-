@@ -1,6 +1,6 @@
-import QtQuick 2.7
-import QtQuick.Controls 2.0
-import Qt.labs.folderlistmodel 2.1
+import QtQuick 2.10
+import QtQuick.Controls 2.10
+import Qt.labs.folderlistmodel 2.10
 import "." as Ext
 import EQL5 1.0
 
