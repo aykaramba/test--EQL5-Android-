@@ -277,7 +277,6 @@ StackView {
                 clip: true
                 model: outputModel
                 flickableDirection: Flickable.HorizontalAndVerticalFlick
-                ScrollBar.vertical: Ext.ScrollBar {}
 
                 property int fontSize: 18
 
@@ -289,6 +288,7 @@ StackView {
                     }
 
                     Text {
+                        x: 2
                         padding: 2
                         textFormat: Text.PlainText
                         font.pixelSize: output.fontSize
@@ -300,6 +300,7 @@ StackView {
                     }
 
                     Text {
+                        x: 2
                         padding: 2
                         textFormat: Text.RichText
                         font.pixelSize: output.fontSize
@@ -464,30 +465,28 @@ StackView {
             easing.type: Easing.InExpo
         }
 
-        // paren buttons (on the right above keyboard)
+        // paren buttons (above keyboard)
 
         Rectangle {
             objectName: "rect_paren_buttons"
             width: rowParens.width
             height: rowParens.height
-            anchors.right: rectOutput.right
+            anchors.horizontalCenter: rectOutput.horizontalCenter
             anchors.bottom: rectOutput.bottom
             color: "transparent"
-            border.width: 1
-            border.color: "#a0a0a0"
-            opacity: 0.7
             visible: (Qt.inputMethod.keyboardRectangle.height > 0)
 
             Row {
                 id: rowParens
-                padding: 2
+                padding: 5
+                spacing: 5
 
                 Ext.ParenButton {
-                    text: "("
+                    source: "img/paren-open.png"
                     onClicked: Lisp.call("editor:insert", "(")
                 }
                 Ext.ParenButton {
-                    text: ")"
+                    source: "img/paren-close.png"
                     onClicked:      Lisp.call("editor:insert", ")")
                     onPressAndHold: Lisp.call("editor:close-all-parens")
                 }
@@ -499,10 +498,10 @@ StackView {
         Rectangle {
             id: rectArrows
             objectName: "rect_arrows"
-            width: arrows.width + 50
-            height: width + 20
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
+            width: arrows.width + 20
+            height: width
+            anchors.right: rectOutput.right
+            anchors.bottom: rectOutput.bottom
             color: "transparent"
             visible: (edit.focus || command.focus)
 

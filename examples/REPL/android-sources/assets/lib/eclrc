@@ -4,16 +4,16 @@
   (load x:it))
 
 ;; height of navigation bar (normally not needed)
-(qml:qml-set nil "navBarHeight" 0) ; e.g. 48
+(qml:q> |navBarHeight| nil 0) ; e.g. 48
 
 ;; bigger font size (one of :bigger, :smaller)
 ;;(editor:change-font :bigger 2)
 
 ;; hide paren buttons
-;;(qml:qml-set "rect_paren_buttons" "visible" nil)
+;;(qml:q> |visible| "rect_paren_buttons" nil)
 
 ;; hide arrow buttons
-;;(qml:qml-set "rect_arrows" "visible" nil)
+;;(qml:q> |visible| "rect_arrows" nil)
 
 ;; use plain text search (instead of regular expression)
 ;;(setf editor:*plain-text-search* t)
