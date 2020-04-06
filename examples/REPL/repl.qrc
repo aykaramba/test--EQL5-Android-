@@ -10,6 +10,7 @@
     <file>qml/ext/FileDelegate.qml</file>
     <file>qml/ext/DialogButton.qml</file>
     <file>qml/ext/Button.qml</file>
+    <file>qml/ext/MenuBack.qml</file>
     <file>qml/ext/MenuButton.qml</file>
     <file>qml/ext/ClipboardMenu.qml</file>
     <file>qml/ext/ArrowButton.qml</file>

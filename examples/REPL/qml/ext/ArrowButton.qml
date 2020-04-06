@@ -8,6 +8,6 @@ Button {
     focusPolicy: Qt.NoFocus
     font.family: fontAwesome.name
     font.pixelSize: 1.2 * width
-    opacity: 0.1
+    opacity: 0.12
     scale: 1.2
 }

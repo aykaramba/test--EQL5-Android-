@@ -12,29 +12,13 @@ Rectangle {
     Column {
         anchors.fill: parent
 
-        Rectangle {
-            id: menu
-            width: parent.width
-            height: back.height
-            color: "#f0f0f0"
+        Ext.MenuBack {
+            id: menuBack
+            label: "Debug Dialog"
 
-            Text {
-                x: 8
-                anchors.verticalCenter: parent.verticalCenter
-                font.pixelSize: 18
-                font.bold: true
-                text: "Debug Dialog"
-            }
-
-            Ext.DialogButton {
-                id: back
-                x: parent.width - width
-                text: "\uf105"
-
-                onClicked: {
-                    debugInput.text = ":q"
-                    Lisp.call("dialogs:exited")
-                }
+            onPressed: {
+                debugInput.text = ":q"
+                Lisp.call("dialogs:exited")
             }
         }
 
@@ -72,7 +56,7 @@ Rectangle {
             id: debugText
             width: parent.width
             height: debugDialog.height
-                    - back.height
+                    - menuBack.height
                     - debugInput.height
                     - label.height
                     - line.height

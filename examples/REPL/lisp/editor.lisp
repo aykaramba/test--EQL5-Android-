@@ -797,10 +797,13 @@
 
 (defun save-to-file (file)
   (ensure-directories-exist file)
-  (with-open-file (s file :direction :output
-                     :if-exists :supersede)
-    (write-sequence (q< |text| *qml-edit*) s)
-    (|clearUndoRedoStacks| *qml-document-edit*)))
+  (unless (ignore-errors
+           (with-open-file (s file :direction :output
+                             :if-exists :supersede)
+             (write-sequence (q< |text| *qml-edit*) s)
+             (|clearUndoRedoStacks| *qml-document-edit*))
+           t)
+    (qmsg (format nil "File not saved. Please esnure you have write permissions in:~%~%~S" file))))
 
 (defun confirm-dialog (title text &optional (ok-button |QMessageBox.Yes|))
   (= ok-button

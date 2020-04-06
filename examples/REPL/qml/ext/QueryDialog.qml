@@ -12,29 +12,13 @@ Rectangle {
     Column {
         anchors.fill: parent
 
-        Rectangle {
-            id: menu
-            width: parent.width
-            height: back.height
-            color: "#f0f0f0"
+        Ext.MenuBack {
+            id: menuBack
+            label: "Query Dialog"
 
-            Text {
-                x: 8
-                anchors.verticalCenter: parent.verticalCenter
-                font.pixelSize: 18
-                font.bold: true
-                text: "Query Dialog"
-            }
-
-            Ext.DialogButton {
-                id: back
-                x: parent.width - width
-                text: "\uf105"
-
-                onClicked: {
-                    queryInput.clear()
-                    Lisp.call("dialogs:exited")
-                }
+            onPressed: {
+                queryInput.clear()
+                Lisp.call("dialogs:exited")
             }
         }
 

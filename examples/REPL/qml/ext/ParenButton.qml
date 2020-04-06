@@ -7,7 +7,7 @@ Button {
     height: width
     focusPolicy: Qt.NoFocus
     flat: true
-    opacity: 0.1
+    opacity: 0.12
 
     property url source
 

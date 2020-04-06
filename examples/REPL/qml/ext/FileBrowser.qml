@@ -46,32 +46,42 @@ Rectangle {
             Column {
                 id: headerColumn
 
-                Row {
-                    id: buttonRow
-                    spacing: 4
+		Ext.MenuBack {
+		    id: menuBack
 
-                    // one directory up
-                    Ext.DialogButton {
-                        text: "\uf062"
-                        onClicked: Lisp.call("dialogs:set-file-browser-path", urlToString(folderModel.parentFolder))
+                    Row {
+                        id: buttonRow
+                        spacing: 4
+                        anchors.horizontalCenter: parent.horizontalCenter
+
+                        // one directory up
+                        Ext.DialogButton {
+                            text: "\uf062"
+                            onClicked: Lisp.call("dialogs:set-file-browser-path", urlToString(folderModel.parentFolder))
+                     }
+
+                        // storage
+                        Ext.DialogButton {
+                            text: "\uf0c7"
+                            onClicked: Lisp.call("dialogs:set-file-browser-path", ":storage")
+                        }
+
+                        // documents
+                        Ext.DialogButton {
+                            text: "\uf0f6"
+                            onClicked: Lisp.call("dialogs:set-file-browser-path", ":data")
+                        }
+
+                        // home
+                        Ext.DialogButton {
+                            text: "\uf015"
+                            onClicked: Lisp.call("dialogs:set-file-browser-path", ":home")
+                        }
                     }
 
-                    // storage
-                    Ext.DialogButton {
-                        text: "\uf0c7"
-                        onClicked: Lisp.call("dialogs:set-file-browser-path", ":storage")
-                    }
-
-                    // documents
-                    Ext.DialogButton {
-                        text: "\uf0f6"
-                        onClicked: Lisp.call("dialogs:set-file-browser-path", ":data")
-                    }
-
-                    // home
-                    Ext.DialogButton {
-                        text: "\uf015"
-                        onClicked: Lisp.call("dialogs:set-file-browser-path", ":home")
+                    onPressed: {
+                        main.popDialog()
+                        Lisp.call("dialogs:set-file-name", "")
                     }
                 }
 
@@ -86,17 +96,6 @@ Rectangle {
 
                     onFocusChanged: if(focus) { cursorPosition = length }
                     onAccepted:     Lisp.call("dialogs:set-file-name", text)
-                }
-            }
-
-            // back
-            Ext.DialogButton {
-                x: header.width - width
-                text: "\uf105"
-
-                onClicked: {
-                    main.popDialog()
-                    Lisp.call("dialogs:set-file-name", "")
                 }
             }
         }
