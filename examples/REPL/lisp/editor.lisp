@@ -659,7 +659,7 @@
                    (setf *ex-cmd* cmd)
                    (feed-top-level (or cmd text)))))))))
 
-(defun append-output (text color bold line &optional rich-text)
+(defun append-output (text &optional (color *output-value-color*) (bold t) line rich-text)
   (js *qml-output* "addBlock(~S, ~S, ~A, ~A, ~A)"
       text
       color

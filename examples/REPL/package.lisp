@@ -5,6 +5,7 @@
   (:export
    #:*file*
    #:*plain-text-search*
+   #:append-output
    #:change-font
    #:close-all-parens
    #:eval*
