@@ -182,7 +182,7 @@
                                   ~% (shell \"df -h\")              ; see *output*~
                                   ~%~
                                   ~% * tap and hold to select/copy/paste/eval s-exp (e.g. on 'defun')~
-                                  ~% * tap on [Back] to hide keyboard / show cursor move buttons; hold them to move to beginning/end of line/file~
+                                  ~% * tap and hold cursor buttons to move to beginning/end of line/file~
                                   ~% * double [Space] for auto-completion (e.g. m-v-b)~
                                   ~%~%"))))
       (output text)

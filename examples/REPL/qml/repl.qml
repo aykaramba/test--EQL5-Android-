@@ -49,13 +49,13 @@ StackView {
                 from: 0
                 to: 1
                 easing.type: Easing.OutQuart
-                duration: 200
+                duration: 300
             }
             XAnimator {
                 from: width / 3
                 to: 0
                 easing.type: Easing.OutQuart
-                duration: 200
+                duration: 300
             }
         }
     }
@@ -64,7 +64,7 @@ StackView {
         OpacityAnimator {
             from: 1
             to: 0
-            duration: 200
+            duration: 300
         }
     }
 
@@ -72,7 +72,7 @@ StackView {
         OpacityAnimator {
             from: 0
             to: 1
-            duration: 200
+            duration: 300
         }
     }
 
@@ -82,13 +82,13 @@ StackView {
                 from: 1
                 to: 0
                 easing.type: Easing.InQuart
-                duration: 200
+                duration: 300
             }
             XAnimator {
                 from: 0
                 to: width / 3
                 easing.type: Easing.InQuart
-                duration: 200
+                duration: 300
             }
         }
     }
@@ -427,6 +427,7 @@ StackView {
 
         NumberAnimation {
             id: showButtonsTop
+            objectName: "show_buttons_top"
             target: buttonsTop
             property: "y"
             from: -buttonsTop.height
@@ -437,6 +438,7 @@ StackView {
 
         NumberAnimation {
             id: showButtonsRight
+            objectName: "show_buttons_right"
             target: buttonsRight
             property: "x"
             from: buttonsRight.parent.width

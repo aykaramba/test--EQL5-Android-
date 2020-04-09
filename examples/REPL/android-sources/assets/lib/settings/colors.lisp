@@ -20,6 +20,6 @@
 
 (progn
   (apply-colors)
-  (qml-call *qml-output* "clear")
+  (q! |clear| *qml-output*)
   (values))
 
