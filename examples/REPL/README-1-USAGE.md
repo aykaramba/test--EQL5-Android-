@@ -114,6 +114,13 @@ certain characters), you can put this in your `.eclrc`:
 
 ### Tips
 
+If you want to print some values while your code is running, just use function
+```
+  (ed:pr x) ; short for (editor:append-output x), see function definition
+```
+The argument x can be of any type and will be printed immediately (think loop).
+You may also define the text color etc. (see function definition).
+
 You can see your command history by simply opening file
 `.eql5-lisp-repl-history` in your home directory.
 
@@ -127,7 +134,7 @@ image where your REPL lives in, so you can clear it directly like this:
 ```
   (in-package :editor)
 
-  (qml-call *qml-output* "clear")
+  (q! |clear| *qml-output*)
 ```
 (or just `:c` on the command line)
 
@@ -164,8 +171,6 @@ To evaluate JS code (available in QML), use function `qml:js`:
 ```
 
 The first argument is the `this` context of JS; `nil` means the root item.
-
---
 
 
 

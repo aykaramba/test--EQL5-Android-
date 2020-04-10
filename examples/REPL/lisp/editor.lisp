@@ -659,13 +659,16 @@
                    (setf *ex-cmd* cmd)
                    (feed-top-level (or cmd text)))))))))
 
-(defun append-output (text &optional (color *output-value-color*) (bold t) line rich-text)
+(defun append-output (x &key (color *output-value-color*) (bold t) line rich-text)
+  "Prints X (of any type) to the output window. Optionally pass the following &key arguments: name of :color, T for :bold / :line (separating line) / :rich-text (text is subset of html). The ouput is printed immediately (important for longer running tasks)."
   (js *qml-output* "addBlock(~S, ~S, ~A, ~A, ~A)"
-      text
+      (if (stringp x) x (prin1-to-string x))
       color
       (js-arg bold)
       (js-arg line)
       (js-arg rich-text)))
+
+(eql::alias pr append-output)
 
 (defun ensure-output-visible () ; called from QML
   (qsingle-shot 250 (lambda ()
@@ -684,7 +687,9 @@
     (append-output (if (eql :values type)
                        (x:string-substitute #.(string #\Newline) *separator* text)
                        text)
-                   color bold line)))
+                   :color color
+                   :bold bold
+                   :line line)))
 
 (defun eval-expression (&optional single (history t))
   (let ((text (string-trim '(#\Space #\Tab #\Newline #\Return)

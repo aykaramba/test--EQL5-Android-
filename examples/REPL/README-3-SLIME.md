@@ -89,24 +89,16 @@ followed by `TAB`, which should complete to:
   (|prettyProductName.QSysInfo|)
 ```
 
-This will print your android version.
+This will print your OS version.
 
-To get the text (or better: html) of the output window, do:
-
-```
-  (in-package :editor)
-
-  (qml-get *qml-output* "text")
-```
-
-And just for fun you may try:
+Just for fun you may try:
 
 ```
   (in-package :editor)
 
-  (qml-set *qml-command* "text" "(+ 1 2)")
+  (q> |text| *qml-command* "(+ 1 2)")
 
-  (qml-call *qml-command* "append" (string #\Newline))
+  (q! |append| *qml-command* (string #\Newline))
 ```
 
 
@@ -135,4 +127,4 @@ want to change interactively.
 
 --
 
-Please see also [README-2](README-2-BUILD-APK.md), **"Reload QML files from android"**
+Please see also [README-2](README-2-BUILD-APK.md), **"Reload QML files from mobile device"**

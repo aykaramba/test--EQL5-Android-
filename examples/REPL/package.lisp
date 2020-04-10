@@ -1,6 +1,7 @@
 (in-package :cl-user)
 
 (defpackage :editor
+  (:nicknames :ed)
   (:use :cl :eql :qml)
   (:export
    #:*file*
@@ -11,6 +12,7 @@
    #:eval*
    #:ensure-focus
    #:find-text
+   #:pr ; nick for 'append-output'
    #:reload-qml
    #:save-changes
    #:start))

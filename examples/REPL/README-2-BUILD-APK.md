@@ -130,7 +130,7 @@ see EQL5 Slime docu).
 
 
 
-### Reload QML files from android
+### Reload QML files from mobile device
 
 You can reload the QML files directly from the REPL, editing them on your PC.
 
@@ -138,7 +138,7 @@ Switch to the REPL example directory, and run (after connecting the device
 through USB):
 
 ```
-  $ adb reverse tcp:8080 tcp:8080 # for below; needs android 5
+  $ adb reverse tcp:8080 tcp:8080 # for below; requires android >= 5
   $ ./web-server.sh               # needs python3
 ```
 
@@ -151,7 +151,7 @@ Edit e.g. `qml/repl.qml` on the PC and save it; on the android REPL, eval:
 (Reloading is possible because `QQuickView` accepts any URL as source file.)
 
 **Hint**: search the web for `qml-mode` for Emacs, or just use QtCreator,
-which is perfect for editing QML files (e.g. `qtcreator my.qml`)
+which is perfect for editing QML files.
 
 
 
