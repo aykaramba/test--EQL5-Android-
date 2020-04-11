@@ -30,8 +30,8 @@ The following ASDF libraries are already included, ready to use:
 ### Entering parens
 
 Of course we need an easy way to enter `(` and `)`, independent from the
-keyboard. On the top right above the keyboard you find 2 buttons for this purpose.  
-Holding the `)` button will close all currently open parens.
+keyboard. Above the keyboard you find 2 buttons for this purpose. Holding the
+`)` button will close all currently open parens.
 
 
 
@@ -47,8 +47,6 @@ be adapted automatically.
 To eval the selected expression only, just click on the lambda button of the
 popup menu.
 
-The icons for this menu are taken from `fontawesome-webfont.ttf` (included).
-
 
 
 ### Copy result to global Clipboard
@@ -62,18 +60,11 @@ This will copy the result to the clipboard.
 
 ### Moving the cursor
 
-There is a hidden option for moving the cursor using convenient arrow buttons:
-when the virtual keyboard is shown, hide it by tapping on the **back** button
-(triangle) of the device.
+With the arrow buttons on the right above the keyboard you can move the cursor
+in both the editor and the command line (where up and down will move it to the
+beginning and end, respectively).
 
-Now you can move the cursor in both the editor and the command line (where up
-and down will move the cursor to beginning and end, respectively). Switch back
-to the keyboard using the **keyboard** button.
-
-Tap-and-hold for moving to begin/end of line (left/right) or file (up/down).
-
-(If you need to train your muscle memory for the cursor buttons, just play
-Sokoban from the neighbor directory ;-)
+Tap-and-hold for moving to beginning/end of line (left/right) or file (up/down).
 
 
 
@@ -118,7 +109,8 @@ If you want to print some values while your code is running, just use function
 ```
   (ed:pr x) ; short for (editor:append-output x), see function definition
 ```
-The argument x can be of any type and will be printed immediately (think loop).
+The argument x can be of any type and will be printed immediately (think of a
+long running loop).
 You may also define the text color etc. (see function definition).
 
 You can see your command history by simply opening file

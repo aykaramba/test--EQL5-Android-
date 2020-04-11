@@ -659,7 +659,7 @@
                    (setf *ex-cmd* cmd)
                    (feed-top-level (or cmd text)))))))))
 
-(defun append-output (x &key (color *output-value-color*) (bold t) line rich-text)
+(defun append-output (x &key (color *output-value-color*) bold line rich-text)
   "Prints X (of any type) to the output window. Optionally pass the following &key arguments: name of :color, T for :bold / :line (separating line) / :rich-text (text is subset of html). The ouput is printed immediately (important for longer running tasks)."
   (js *qml-output* "addBlock(~S, ~S, ~A, ~A, ~A)"
       (if (stringp x) x (prin1-to-string x))

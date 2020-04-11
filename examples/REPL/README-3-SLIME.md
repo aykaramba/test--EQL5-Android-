@@ -7,7 +7,7 @@ Since a working (and patched) Swank version is already included, just eval
 
 #### PC
 
-On the PC you should preferably use Slime v2.23 (newer versions may work, but
+On the PC you should preferably use Slime v2.24 (newer versions may work, but
 will show a warning at startup).
 
 
