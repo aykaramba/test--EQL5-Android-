@@ -191,7 +191,8 @@
                     (let ((text (make-string (file-length s))))
                       (read-sequence text s)
                       text))
-                t))))
+                t)
+        (output (string #\Newline))))) ; ensure links not to be covered by paren buttons
   (values))
 
 (export 'help)

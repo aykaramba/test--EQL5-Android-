@@ -46,8 +46,13 @@ Rectangle {
             Column {
                 id: headerColumn
 
-		Ext.MenuBack {
-		    id: menuBack
+                Ext.MenuBack {
+                   id: menuBack
+
+                    onPressed: {
+                        Lisp.call("dialogs:set-file-name", "")
+                        Lisp.call("dialogs:pop-dialog")
+                    }
 
                     Row {
                         id: buttonRow
@@ -77,11 +82,6 @@ Rectangle {
                             text: "\uf015"
                             onClicked: Lisp.call("dialogs:set-file-browser-path", ":home")
                         }
-                    }
-
-                    onPressed: {
-                        main.popDialog()
-                        Lisp.call("dialogs:set-file-name", "")
                     }
                 }
 
