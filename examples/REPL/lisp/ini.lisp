@@ -179,6 +179,7 @@
                                   ~% :?  (editor:find-text regex) ; :? prin[1c] ; [Return] for next match~
                                   ~% :c                           ; clear output window~
                                   ~% :k                           ; kill eval thread~
+                                  ~% *                            ; copy to clipboard~
                                   ~% (shell \"df -h\")              ; see *output*~
                                   ~%~
                                   ~% * tap and hold to select/copy/paste/eval s-exp (e.g. on 'defun')~
