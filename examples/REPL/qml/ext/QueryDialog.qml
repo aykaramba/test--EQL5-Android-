@@ -35,7 +35,7 @@ Rectangle {
         Text {
             objectName: "query_text"
             width: parent.width
-            height: queryDialog.height - menuBack.height - queryInput.height - main.keyboardHeight()
+            height: main.availableHeight() - menuBack.height - queryInput.height
             leftPadding: 8
             rightPadding: 8
             topPadding: 8

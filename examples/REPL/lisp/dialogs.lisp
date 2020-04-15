@@ -19,6 +19,7 @@
 (defvar *qml-query-input*  "query_input")
 (defvar *qml-debug-model*  "debug_model")
 (defvar *qml-debug-input*  "debug_input")
+(defvar *qml-debug-text*   "debug_text")
 (defvar *qml-folder-model* "folder_model")
 
 ;; '(js *qml-main* ...)': see JS functions in '../qml/repl.qml'
@@ -67,6 +68,7 @@
   (wait-while-transition)
   (push-dialog :debug)
   (q! |forceActiveFocus| *qml-debug-input*)
+  (qsingle-shot 500 (lambda () (q! |positionViewAtEnd| *qml-debug-text*)))
   (wait-for-closed)
   (pop-dialog)
   (qlater (lambda () (editor:ensure-focus :show)))

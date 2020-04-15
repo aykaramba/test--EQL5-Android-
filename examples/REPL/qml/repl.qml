@@ -1,6 +1,6 @@
 import QtQuick 2.10
-import QtQuick.Controls 2.5
-import QtQuick.Window 2.2
+import QtQuick.Controls 2.10
+import QtQuick.Window 2.10
 import 'ext/' as Ext
 import EQL5 1.0
 
@@ -14,12 +14,13 @@ StackView {
     property bool skipEnsureVisible: false
     property int navBarHeight: 0                            // can be set in '~/.eclrc'
 
-    function keyboardHeight() {
-        return Qt.inputMethod.keyboardRectangle.height / Lisp.call("qml:scale")
+    function availableHeight() {
+        var h = Math.round(Qt.inputMethod.keyboardRectangle.y / Lisp.call("editor:scale"))
+        return (h === 0) ? main.height : h
     }
 
     function halfHeight() {
-        return (main.height - keyboardHeight() - rectCommand.height - navBarHeight) / 2
+        return (availableHeight() - rectCommand.height - navBarHeight) / 2
     }
 
     // show/hide dialogs (using StackView)

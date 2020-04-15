@@ -54,13 +54,13 @@ Rectangle {
 
         ListView {
             id: debugText
+            objectName: "debug_text"
             width: parent.width
-            height: debugDialog.height
+            height: main.availableHeight()
                     - menuBack.height
                     - debugInput.height
                     - label.height
                     - line.height
-                    - main.keyboardHeight()
             contentWidth: parent.width * 5
             clip: true
             model: debugModel
@@ -83,7 +83,7 @@ Rectangle {
 
             function addBlock(text, color, bold) {
                 append(dict(text, color, bold))
-                output.positionViewAtEnd()
+                debugText.positionViewAtEnd()
             }
 
             function dict(text, color, bold) {
