@@ -365,8 +365,9 @@
    defstruct defun defmacro destructuring-bind do do* dolist dotimes
    do-all-symbols do-external-symbols do-symbols flet labels lambda let let*
    loop multiple-value-bind prog progn prog1 prog2 qlet typecase unless when
-   with-open-file with-output-to-string eql::do-string eql::do-with
-   eql::let-it eql::when-it eql::when-it* eql::while eql::while-it))
+   with-open-file with-output-to-string with-input-from-string eql::do-string
+   eql::do-with eql::let-it eql::when-it eql::when-it* eql::while
+   eql::while-it))
 
 (defun auto-indent-spaces (kw)
   (when (symbolp kw)
