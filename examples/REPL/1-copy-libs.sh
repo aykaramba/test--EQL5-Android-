@@ -18,10 +18,10 @@ mkdir -p android-sources/assets/lib/encodings
 
 rm android-sources/assets/lib/*.fas
 
-cp $ECL_ANDROID/lib/ecl-16.1.3/*.asd       android-sources/assets/lib/
-cp $ECL_ANDROID/lib/ecl-16.1.3/*.fas       android-sources/assets/lib/
-cp $ECL_ANDROID/lib/ecl-16.1.3/*.doc       android-sources/assets/lib/
-cp $ECL_ANDROID/lib/ecl-16.1.3/encodings/* android-sources/assets/lib/encodings/
+cp $ECL_ANDROID/lib/ecl-20.4.24/*.asd       android-sources/assets/lib/
+cp $ECL_ANDROID/lib/ecl-20.4.24/*.fas       android-sources/assets/lib/
+cp $ECL_ANDROID/lib/ecl-20.4.24/*.doc       android-sources/assets/lib/
+cp $ECL_ANDROID/lib/ecl-20.4.24/encodings/* android-sources/assets/lib/encodings/
 
 # strip
 

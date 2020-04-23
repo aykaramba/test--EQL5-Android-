@@ -556,12 +556,13 @@
             (unless *closing-all-parens*
               (|processEvents.QCoreApplication| |QEventLoop.ExcludeUserInputEvents|)
               (sleep 0.15))
-            (q> |cursorPosition| edit pos)
-            (q> |selectionColor| edit color)
-            (when set-y
-              (q> |contentY| *qml-flick-edit* content-y)))
-          (when *closing-all-parens*
-            (qlater 'do-close-all-parens)))))))
+            (qlater (lambda ()
+                      (q> |cursorPosition| edit pos)
+                      (q> |selectionColor| edit color)
+                      (when set-y
+                        (q> |contentY| *qml-flick-edit* content-y))
+                      (when *closing-all-parens*
+                        (qlater 'do-close-all-parens))))))))))
 
 (let (n)
   (defun close-all-parens ()

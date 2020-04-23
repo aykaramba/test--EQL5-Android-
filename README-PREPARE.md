@@ -13,7 +13,7 @@ Acknowledgements
 ----------------
 
 **PLEASE NOTE: CURRENTLY ALL PREBUILT LIBRARIES ARE MISSING, BECAUSE I'M WAITNG
-FOR THE OFFICIAL ECL 20.x.x RELEASE. THEY WILL BE ADDED AS SOON AS NEXT ECL
+FOR THE OFFICIAL ECL 20.4.24 RELEASE. THEY WILL BE ADDED AS SOON AS NEXT ECL
 WILL BE OFFICIALLY RELEASED.**
 (You may build them on your own though, using latest ECL git snapshot.)
 
@@ -22,7 +22,7 @@ The build process defaults now (2020) to **64bit**.
 This project requires *exactly* the following development environment:
 (in order to match the pre-built EQL5 libraries for android)
 
-* ECL 20.x.x [official release](https://common-lisp.net/project/ecl/static/files/release/)
+* ECL 20.4.24 [official release](https://common-lisp.net/project/ecl/static/files/release/)
 * Qt 5.13 [linux-x64-android](https://download.qt.io/archive/qt/5.13/5.13.2/)
 * Android NDK version >= 19c
 
@@ -71,7 +71,7 @@ Step 2. Build cross-compiled ECL for Android
 To build the cross-compiled ECL **aarch64**, just use the 2 scripts included in
 this project (see `scripts/`).
 
-* extract ECL sources in e.g. `~/ecl`, renaming `ecl-20.x.x` to `android`
+* extract ECL sources in e.g. `~/ecl`, renaming `ecl-20.4.24` to `android`
 * copy the 2 scripts from `scripts/` to `~/ecl/android/`
 * do (adapt the path to match your NDK directory):
 
