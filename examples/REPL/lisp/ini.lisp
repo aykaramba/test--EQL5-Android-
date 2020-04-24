@@ -40,7 +40,7 @@
 
 ;; will be updated on every ECL/EQL5 upgrade
 ;; N.B. always increment by 2, so 32bit will be odd and 64bit even
-(defconstant +app-version+ (+ 9 #+aarch64 1))
+(defconstant +app-version+ (+ 11 #+aarch64 1))
 
 (let ((file ".app-version"))
   (defun app-version ()
@@ -60,7 +60,9 @@
     (delete-file x:it)) ; might not be available (in update)
   (when (copy-asset-files *assets-lib*)
     (shell "chmod 666 .eclrc")     ; a+rw might not work in older android
-    (shell "chmod 666 settings/*")
+    (shell "chmod 666 settings/*.lisp")
+    (shell "chmod 666 examples/*.lisp")
+    (shell "chmod 666 examples/Qt/*.lisp")
     (let ((*standard-output* nil))
       (ignore-errors (load ".eclrc"))) ; don't hang on startup
     (delayed-eval 1000 "(help t)")
