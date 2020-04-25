@@ -1049,7 +1049,6 @@
     (pressed "down"     (lambda () (arrow-pressed :down)))
     (pressed "left"     (lambda () (arrow-pressed :left)))
     (pressed "right"    (lambda () (arrow-pressed :right)))
-    (pressed "keyboard" (lambda () (ensure-focus :show)))
     (press-and-hold "up"    (lambda () (arrow-helt :up)))
     (press-and-hold "down"  (lambda () (arrow-helt :down)))
     (press-and-hold "left"  (lambda () (arrow-helt :left)))
@@ -1058,7 +1057,7 @@
 (defun set-focus-editor (qml-name) ; called from QML
   (setf *focus-editor* qml-name))
 
-(defun ensure-focus (&optional show) ; called from QML (and Lisp)
+(defun ensure-focus (&optional show) ; called from QML
   (q! |forceActiveFocus| *focus-editor*)
   (funcall (if show '|show| '|hide|) (|inputMethod.QGuiApplication|)))
 

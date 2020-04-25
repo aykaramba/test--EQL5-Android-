@@ -477,7 +477,7 @@ StackView {
             anchors.horizontalCenter: rectOutput.horizontalCenter
             anchors.bottom: rectOutput.bottom
             color: "transparent"
-            visible: (Qt.inputMethod.keyboardRectangle.height > 0)
+            visible: Qt.inputMethod.visible
 
             Row {
                 id: rowParens
@@ -506,7 +506,7 @@ StackView {
             anchors.right: rectOutput.right
             anchors.bottom: rectOutput.bottom
             color: "transparent"
-            visible: (edit.focus || command.focus)
+            visible: Qt.inputMethod.visible
 
             MouseArea {
                 anchors.fill: parent
@@ -547,19 +547,6 @@ StackView {
                     anchors.bottom: parent.bottom
                 }
             }
-        }
-
-        Button {
-            objectName: "keyboard"
-            y: main.height - main.navBarHeight - height - 10
-            width: main.isPhone ? 70 : 100
-            height: main.isPhone ? 50 : 70
-            anchors.horizontalCenter: parent.horizontalCenter
-            font.pixelSize: height
-            text: "\uf11c"
-            opacity: 0.35
-            focusPolicy: Qt.NoFocus
-            visible: rectArrows.visible
         }
     }
 
