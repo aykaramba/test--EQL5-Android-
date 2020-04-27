@@ -362,12 +362,12 @@
 
 (defparameter *two-spaces-indent-symbols*
  '(case ccase ecase ctypecase etypecase handler-bind handler-case catch
-   defstruct defun defmacro destructuring-bind do do* dolist dotimes
-   do-all-symbols do-external-symbols do-symbols flet labels lambda let let*
-   loop multiple-value-bind prog progn prog1 prog2 qlet typecase unless when
-   with-open-file with-output-to-string with-input-from-string eql::do-string
-   eql::do-with eql::let-it eql::when-it eql::when-it* eql::while
-   eql::while-it))
+   defclass defgeneric defstruct defun defmacro defmethod destructuring-bind do
+   do* dolist dotimes do-all-symbols do-external-symbols do-symbols flet labels
+   lambda let let* loop multiple-value-bind prog progn prog1 prog2 qlet
+   typecase unless when with-open-file with-output-to-string
+   with-input-from-string eql::do-string eql::do-with eql::let-it eql::when-it
+   eql::when-it* eql::while eql::while-it))
 
 (defun auto-indent-spaces (kw)
   (when (symbolp kw)
@@ -449,9 +449,10 @@
     (setf *indentation-already-calculated* nil)
     (let ((spaces (indentation line)))
       (unless (zerop spaces)
-        (q! |insert| *qml-edit*
-            (q< |cursorPosition| *qml-edit*)
-            (make-string spaces)))))
+        (qlater (lambda ()
+                  (q! |insert| *qml-edit*
+                      (q< |cursorPosition| *qml-edit*)
+                      (make-string spaces)))))))
   (setf *current-depth*          0
         *current-keyword-indent* 0))
 
@@ -1057,7 +1058,7 @@
 (defun set-focus-editor (qml-name) ; called from QML
   (setf *focus-editor* qml-name))
 
-(defun ensure-focus (&optional show) ; called from QML
+(defun ensure-focus (&optional show)
   (q! |forceActiveFocus| *focus-editor*)
   (funcall (if show '|show| '|hide|) (|inputMethod.QGuiApplication|)))
 

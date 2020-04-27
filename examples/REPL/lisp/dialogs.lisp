@@ -49,6 +49,7 @@
   (|show| (|inputMethod.QGuiApplication|)) ; needed on recursive calls
   (wait-for-closed)
   (pop-dialog)
+  (qlater (lambda () (editor:ensure-focus :show)))
   (q< |text| *qml-query-input*))
 
 (defun append-debug-output (text color bold)
