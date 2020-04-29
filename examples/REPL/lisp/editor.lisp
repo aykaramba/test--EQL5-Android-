@@ -754,8 +754,9 @@
                                 (min (1+ *history-index*) (1- (length *history*)))))
       (let ((text (aref *history* *history-index*)))
         (q> |text| *qml-command* text)
-        (q> |cursorPosition| *qml-command*
-            (- (length text) (if (x:ends-with ")" text) 1 0)))
+        (qlater (lambda ()
+                  (q> |cursorPosition| *qml-command*
+                      (- (length text) (if (x:ends-with ")" text) 1 0)))))
         text))))
 
 ;;; etc.
