@@ -103,6 +103,13 @@ certain characters), you can put this in your `.eclrc`:
 
 
 
+### External keyboard
+
+* keys **Up** and **Down** move in command line history
+* key **Tab** switches focus between the edtior and the command line
+
+
+
 ### Tips
 
 If you want to print some values while your code is running, just use function

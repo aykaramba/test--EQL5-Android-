@@ -124,6 +124,8 @@ StackView {
                     inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhNoTextHandles | Qt.ImhNoEditMenu
                     cursorDelegate: cursor
 
+                    Keys.onTabPressed: command.forceActiveFocus()
+
                     onCursorRectangleChanged: flickEdit.ensureVisible(cursorRectangle)
 
                     Component.onCompleted: Lisp.call(textDocument, "editor:set-text-document", objectName)
@@ -229,6 +231,10 @@ StackView {
                     inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhNoTextHandles | Qt.ImhNoEditMenu
                     cursorDelegate: cursor
                     focus: true
+
+                    Keys.onUpPressed:   Lisp.call("editor:history-move", "back")
+                    Keys.onDownPressed: Lisp.call("editor:history-move", "forward")
+                    Keys.onTabPressed:  edit.forceActiveFocus()
 
                     onCursorRectangleChanged: flickCommand.ensureVisible(cursorRectangle)
 

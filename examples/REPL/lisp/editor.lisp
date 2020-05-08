@@ -745,11 +745,12 @@
           (finish-output out)))
       (setf *history-index* (length *history*)))) ; 1 after last
   (defun history-move (dir)
+    ;; 'dir' is a string to be callable from QML
     (unless out
       (history-ini))
     (when (and *history-index*
                (plusp (length *history*)))
-      (setf *history-index* (if (eql :back dir)
+      (setf *history-index* (if (string= "back" dir)
                                 (max (1- *history-index*) 0)
                                 (min (1+ *history-index*) (1- (length *history*)))))
       (let ((text (aref *history* *history-index*)))
@@ -1014,8 +1015,8 @@
     (clicked "open_file"       'open-file)
     (clicked "save_file"       'save-file)
     (clicked "eval"            'eval-expression)
-    (clicked "history_back"    (lambda () (history-move :back)) nil)
-    (clicked "history_forward" (lambda () (history-move :forward)) nil)))
+    (clicked "history_back"    (lambda () (history-move "back")) nil)
+    (clicked "history_forward" (lambda () (history-move "forward")) nil)))
 
 ;;; auto hide menues
 
