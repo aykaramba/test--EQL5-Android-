@@ -96,13 +96,14 @@
 
 ;; Swank setup (stolen from 'ecl-android')
 
-(defun swank/create-server (port dont-close style)
+(defun swank/create-server (interface port dont-close style)
   (funcall (sym 'create-server :swank)
-                :port port
-                :dont-close dont-close
-                :style style))
+           :interface interface
+           :port port
+           :dont-close dont-close
+           :style style))
 
-(defun start-swank (&key (loopback "0.0.0.0") log-events
+(defun start-swank (&key (interface "0.0.0.0") log-events
                       (load-contribs t) (setup t) (delete t) (quiet t)
                       (port 4005) (dont-close t) (style :spawn))
   (unless (find-package :swank)
@@ -113,14 +114,13 @@
            :setup setup
            :delete delete
            :quiet quiet)
-  (setf (symbol-value (sym '*loopback-interface* :swank)) loopback)
   (setf (symbol-value (sym '*log-events* :swank)) log-events)
   (eval (read-from-string "(swank/backend:defimplementation swank/backend:lisp-implementation-program () \"org.lisp.ecl\")"))
   (if (eql :spawn style)
-      (swank/create-server port dont-close style)
+      (swank/create-server interface port dont-close style)
       (mp:process-run-function
        "SLIME-listener"
-       (lambda () (swank/create-server port dont-close style)))))
+       (lambda () (swank/create-server interface port dont-close style)))))
 
 (defun stop-swank ()
   (when (find-package :swank)
