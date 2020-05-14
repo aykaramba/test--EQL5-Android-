@@ -15,6 +15,7 @@
     <file>qml/ext/ClipboardMenu.qml</file>
     <file>qml/ext/ArrowButton.qml</file>
     <file>qml/ext/ParenButton.qml</file>
+    <file>qml/ext/TextField.qml</file>
 
     <file>qml/img/paren-open.png</file>
     <file>qml/img/paren-close.png</file>

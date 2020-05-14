@@ -39,12 +39,24 @@ Rectangle {
             Lisp.call("eql:qsleep", 0.1)
             folderView.currentIndex = -1
 
-            if(fileIsDir) {
-                Lisp.call("dialogs:set-file-browser-path", filePath)
-            }
-            else {
-                fileBrowser.visible = false
-                Lisp.call("dialogs:set-file-name", filePath)
+            if(fileBrowser.editMode) {
+                fileBrowser.path.text = filePath
+                fileBrowser.editFrom = filePath
+                fileBrowser.path.forceActiveFocus()
+                var start = String(filePath).lastIndexOf("/") + 1
+                var end = String(filePath).lastIndexOf(".")
+                if(end !== -1) {
+                    fileBrowser.path.cursorPosition = start
+                    fileBrowser.path.moveCursorSelection(end, TextInput.SelectCharacters)
+                }
+            } else {
+                if(fileIsDir) {
+                    Lisp.call("dialogs:set-file-browser-path", filePath)
+                }
+                else {
+                    fileBrowser.visible = false
+                    Lisp.call("dialogs:set-file-name", filePath)
+                }
             }
         }
     }

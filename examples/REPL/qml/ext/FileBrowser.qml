@@ -13,6 +13,9 @@ Rectangle {
     property Rectangle header
     property TextField path
 
+    property bool editMode: false
+    property string editFrom
+
     function urlToString(url) { return url.toString().substring("file://".length) }
 
     ListView {
@@ -63,7 +66,7 @@ Rectangle {
                         Ext.DialogButton {
                             text: "\uf062"
                             onClicked: Lisp.call("dialogs:set-file-browser-path", urlToString(folderModel.parentFolder))
-                     }
+                        }
 
                         // storage
                         Ext.DialogButton {
@@ -85,7 +88,7 @@ Rectangle {
                     }
                 }
 
-                TextField {
+                Ext.TextField {
                     id: path
                     objectName: "path"
                     width: fileBrowser.width
@@ -95,8 +98,33 @@ Rectangle {
                     Component.onCompleted: fileBrowser.path = path // header, footer need this
 
                     onFocusChanged: if(focus) { cursorPosition = length }
-                    onAccepted:     Lisp.call("dialogs:set-file-name", text)
+
+                    onAccepted: {
+                        if(fileBrowser.editMode) {
+                            Lisp.call("dialogs:rename-file*", fileBrowser.editFrom, path.text)
+                            fileBrowser.editMode = false
+                        } else {
+                            Lisp.call("dialogs:set-file-name", text)
+                        }
+                    }
                 }
+            }
+
+            // edit mode
+            Ext.DialogButton {
+                id: fileEdit
+                objectName: "file_edit"
+                anchors.right: parent.right
+                contentItem: Text {
+                    id: editButton
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    text: "\uf044"
+                    color: fileBrowser.editMode ? "red" : "#007aff"
+                    font.pixelSize: 24
+                }
+
+                onClicked: fileBrowser.editMode = !fileBrowser.editMode
             }
         }
 

@@ -829,7 +829,7 @@
       (save-to-file *file*)
       (setf dialog nil))
     (when dialog
-      (dialogs:get-file-name 'do-save-file))))
+      (dialogs:get-file-name 'do-save-file t))))
 
 (defun do-save-file ()
   (let ((ok t))
@@ -875,10 +875,11 @@
   (select-expression pos)
   (q! |open| *qml-clipboard-menu*))
 
-(defun select-expression (pos)
+(defun select-expression (&optional cursor-position)
   "Selects whole s-expr, if one is found; otherwise just selects current line."
   (let* ((edit (active-edit))
          (text (q< |text| edit))
+         (pos (or cursor-position (q< |cursorPosition| edit)))
          (start pos)
          ch)
     (flet ((select (start end)

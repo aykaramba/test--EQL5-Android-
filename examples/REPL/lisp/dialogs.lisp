@@ -21,6 +21,7 @@
 (defvar *qml-debug-input*  "debug_input")
 (defvar *qml-debug-text*   "debug_text")
 (defvar *qml-folder-model* "folder_model")
+(defvar *qml-path*         "path")
 
 ;; '(js *qml-main* ...)': see JS functions in '../qml/repl.qml'
 
@@ -86,7 +87,7 @@
 ;; file browser
 
 (let ((1st t))
-  (defun get-file-name (&optional callback)
+  (defun get-file-name (&optional callback focus)
     #+android
     (ensure-android-permission) ; defaults to 'external storage'
     (|hide| (|inputMethod.QGuiApplication|))
@@ -99,7 +100,9 @@
            (curr (q< |folder| *qml-folder-model*)))
       (dolist (folder (list none curr))
         (q> |folder| *qml-folder-model* folder)))
-    (push-dialog :file)))
+    (push-dialog :file)
+    (when focus
+      (qsingle-shot 500 (lambda () (q! |forceActiveFocus| *qml-path*))))))
 
 (defun directory-p (path)
   (qlet ((info "QFileInfo(QString)" path))
@@ -114,6 +117,9 @@
           (when *callback*
             (funcall *callback*))
           (qlater 'pop-dialog))))) ; QLATER: prevent crash (internal threads are a bitch)
+
+(defun rename-file* (from to)
+  (ignore-errors (rename-file from to)))
 
 (defun sd-card-app-data-path ()
   "Tries to find app data path on external SD card (if available)"
