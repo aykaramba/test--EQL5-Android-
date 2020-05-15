@@ -21,6 +21,7 @@
 (defvar *qml-debug-input*  "debug_input")
 (defvar *qml-debug-text*   "debug_text")
 (defvar *qml-folder-model* "folder_model")
+(defvar *qml-file-browser* "file_browser")
 (defvar *qml-path*         "path")
 
 ;; '(js *qml-main* ...)': see JS functions in '../qml/repl.qml'
@@ -100,6 +101,7 @@
            (curr (q< |folder| *qml-folder-model*)))
       (dolist (folder (list none curr))
         (q> |folder| *qml-folder-model* folder)))
+    (q> |editMode| *qml-file-browser* nil)
     (push-dialog :file)
     (when focus
       (qsingle-shot 500 (lambda () (q! |forceActiveFocus| *qml-path*))))))

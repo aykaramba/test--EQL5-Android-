@@ -50,7 +50,7 @@ Rectangle {
                 id: headerColumn
 
                 Ext.MenuBack {
-                   id: menuBack
+                    id: menuBack
 
                     onPressed: {
                         Lisp.call("dialogs:set-file-name", "")
