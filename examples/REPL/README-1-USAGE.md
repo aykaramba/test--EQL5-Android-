@@ -107,6 +107,8 @@ certain characters), you can put this in your `.eclrc`:
 
 * keys **Up** and **Down** move in command line history
 * key **Tab** switches focus between the edtior and the command line
+* keys **Ctrl+E** (E for **E**xpression) selects s-expression (like tap-and-hold)
+* keys **Ctrl+L** (L for **L**ambda) evals selected (single) expression
 
 
 

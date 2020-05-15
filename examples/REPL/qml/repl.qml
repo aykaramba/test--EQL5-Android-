@@ -130,6 +130,16 @@ StackView {
 
                     Component.onCompleted: Lisp.call(textDocument, "editor:set-text-document", objectName)
 
+                    // for external keyboard
+                    Shortcut {
+                        sequence: "Ctrl+E" // E for Expression
+                        onActivated: Lisp.call("editor:select-expression")
+                    }
+                    Shortcut {
+                        sequence: "Ctrl+L" // L for Lambda
+                        onActivated: Lisp.call("editor:eval-single-expression")
+                    }
+
                     MouseArea {
                         width: Math.max(rectEdit.width, edit.paintedWidth)
                         height: Math.max(rectEdit.height, edit.paintedHeight)

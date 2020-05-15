@@ -701,6 +701,9 @@
     (when (and single history)
       (history-add text))))
 
+(defun eval-single-expression ()
+  (eval-expression *selected-text* nil))
+
 ;;; command history
 
 (defvar *history*       (make-array 0 :adjustable t :fill-pointer t))
@@ -962,7 +965,7 @@
     (clicked "cut"        'cut)
     (clicked "copy"       'copy)
     (clicked "paste"      'paste)
-    (clicked "eval_exp"   (lambda () (eval-expression *selected-text* nil)))))
+    (clicked "eval_exp"   'eval-single-expression)))
 
 ;;; ini
 
