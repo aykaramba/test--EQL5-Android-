@@ -45,7 +45,7 @@ Rectangle {
                 fileBrowser.path.forceActiveFocus()
                 var start = filePath.lastIndexOf("/") + 1
                 var end = filePath.lastIndexOf(".")
-                if(end !== -1) {
+                if(end > start) {
                     fileBrowser.path.cursorPosition = start
                     fileBrowser.path.moveCursorSelection(end, TextInput.SelectCharacters)
                 }
