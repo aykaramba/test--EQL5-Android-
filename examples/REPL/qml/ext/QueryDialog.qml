@@ -29,7 +29,10 @@ Rectangle {
             font.family: "Hack"
             inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
 
-            onAccepted: Lisp.call("dialogs:exited")
+            onAccepted: {
+                Lisp.call("dialogs:exited")
+                Lisp.call("editor:ensure-output-visible")
+            }
         }
 
         Text {
