@@ -14,20 +14,20 @@ Rectangle {
 
     Button {
         id: backButton
+        height: main.isPhone ? 40 : 46
+        width: 80
 
         background: Rectangle {
             Text {
                 id: iconBack
                 x: 10
-                y: 3
                 height: backButton.height
-                text: "\uf104"
-                font.pixelSize: 32
+                verticalAlignment: Text.AlignVCenter
                 font.family: fontAwesome.name
+                font.pixelSize: 32
                 color: "#007aff"
+                text: "\uf104"
             }
-            implicitWidth: 40
-            implicitHeight: 40
             color: menuBack.color
         }
 
