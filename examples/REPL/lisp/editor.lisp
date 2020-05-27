@@ -804,7 +804,8 @@
               (setf *file* dialogs:*file-name*)
               (q> |text| *qml-edit* (read-file *file*))
               (reset-line-count)))
-        (qmsg (format nil "File does not exist:~%~%~S" dialogs:*file-name*)))))
+        (qmsg (format nil "File does not exist:~%~%~S" dialogs:*file-name*))))
+  (qsingle-shot 250 (lambda () (q! |forceActiveFocus| *qml-edit*))))
 
 ;;; save-file
 
@@ -1133,14 +1134,17 @@
 ;;; load remote Lisp file
 
 (let ((ini t))
-  (defun eql::load* (file &optional url)
+  (defun eql::load* (file &optional source url)
     "Load Lisp file from an url."
     (set-url url)
     (when ini
       (setf ini nil)
       (load "load-from-url"))
-    (let ((remote-file (x:cc *reload-url* file)))
-      (load-from-url remote-file)
+    (let* ((remote-file (x:cc *reload-url* file))
+           (text (qfrom-utf8 (eql::load-from-url remote-file))))
+      (if source
+          (q> |text| *qml-edit* text)
+          (load (make-string-input-stream text)))
       remote-file)))
 
 (export 'eql::load* :eql)

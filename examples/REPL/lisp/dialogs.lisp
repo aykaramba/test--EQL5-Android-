@@ -120,7 +120,7 @@
             (funcall *callback*))
           (qlater 'pop-dialog))))) ; QLATER: prevent crash (internal threads are a bitch)
 
-(defun rename-file* (from to)
+(defun rename-file* (from to) ; called from QML
   (ignore-errors (rename-file from to)))
 
 (defun sd-card-app-data-path ()

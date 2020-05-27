@@ -112,6 +112,21 @@ certain characters), you can put this in your `.eclrc`:
 
 
 
+### Loading remote files into the editor
+
+After connecting via USB, run this from the desktop (in the directory where
+your Lisp files are located):
+```
+  adb reverse tcp:8080 tcp:8080 # reverse port forwarding
+  ./web-server.sh               # see sources
+```
+Now load the file like this:
+```
+  (load* "example.lisp" t) ; pass T to load it into the editor
+```
+
+
+
 ### Tips
 
 If you want to print some values while your code is running, just use function

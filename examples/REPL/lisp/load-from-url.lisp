@@ -1,8 +1,6 @@
-(in-package :editor)
-
 (require :ecl-curl)
 
-(defun load-from-url (url)
+(defun eql::load-from-url (url)
   (multiple-value-bind (response headers stream)
       (loop
          (multiple-value-bind (response headers stream)
@@ -13,4 +11,8 @@
            (setf url (header-value :location headers))))
     (when (>= response 400)
       (error 'ecl-curl:download-error :url url :response response))
-    (load stream)))
+    (let ((byte-array (make-array 0 :adjustable t :fill-pointer t
+                                  :element-type '(unsigned-byte 8))))
+      (x:while-it (read-byte stream nil nil)
+        (vector-push-extend x:it byte-array))
+      byte-array)))
