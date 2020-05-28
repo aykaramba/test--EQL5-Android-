@@ -15,4 +15,5 @@
                                   :element-type '(unsigned-byte 8))))
       (x:while-it (read-byte stream nil nil)
         (vector-push-extend x:it byte-array))
+      (close stream)
       byte-array)))

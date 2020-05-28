@@ -13,4 +13,5 @@
            (setf url (header-value :location headers))))
     (when (>= response 400)
       (error 'ecl-curl:download-error :url url :response response))
-    (load stream)))
+    (load stream)
+    (close stream)))
