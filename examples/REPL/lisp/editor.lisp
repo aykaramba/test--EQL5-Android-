@@ -1139,9 +1139,9 @@
     (set-url url)
     (when ini
       (setf ini nil)
-      (load "load-from-url"))
+      (load "curl"))
     (let* ((remote-file (x:cc *reload-url* file))
-           (text (qfrom-utf8 (eql::load-from-url remote-file))))
+           (text (qfrom-utf8 (eql::curl remote-file))))
       (if source
           (q> |text| *qml-edit* text)
           (load (make-string-input-stream text)))

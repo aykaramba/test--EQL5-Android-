@@ -1,6 +1,6 @@
 (require :ecl-curl)
 
-(defun eql::load-from-url (url)
+(defun eql::curl (url)
   (multiple-value-bind (response headers stream)
       (loop
          (multiple-value-bind (response headers stream)

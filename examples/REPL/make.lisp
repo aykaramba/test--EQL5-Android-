@@ -89,13 +89,13 @@
                         :init-name "ini_app"
                         :epilogue-code '(editor:start))
 
-;;; build 'load-from-url.fas'
+;;; build 'curl.fas'
 
 (require :ecl-curl)
 
-(defvar *destination* "android-sources/assets/lib/load-from-url")
+(defvar *destination* "android-sources/assets/lib/curl")
 
-(let ((*source-files* (list "lisp/load-from-url")))
+(let ((*source-files* (list "lisp/curl")))
   (compile-files)
   (c:build-fasl *destination*
                 :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
