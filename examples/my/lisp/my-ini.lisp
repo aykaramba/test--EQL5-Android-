@@ -45,7 +45,7 @@
     (when ini
       (setf ini nil)
       (load "load-from-url"))
-    (let ((remote-file (x:cc *reload-url* file)))
+    (let ((remote-file (x:cc *reload-url* file (if (pathname-type file) "" ".lisp"))))
       (load-from-url remote-file)
       remote-file)))
 

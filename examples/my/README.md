@@ -39,7 +39,7 @@ Now use `lisp/my.lisp` and `qml/my.qml` for development.
 
 example:
 ```
-  EQL-USER> (load* "lisp/my.lisp") ; always add file ending
+  EQL-USER> (load* "lisp/my") ; file ending defaults to ".lisp"
 ```
 * to reload the QML file (after saving the changes) eval `:r` on the PC
 

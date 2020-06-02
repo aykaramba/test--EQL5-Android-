@@ -1140,7 +1140,7 @@
     (when ini
       (setf ini nil)
       (load "curl"))
-    (let* ((remote-file (x:cc *reload-url* file))
+    (let* ((remote-file (x:cc *reload-url* file (if (pathname-type file) "" ".lisp")))
            (text (qfrom-utf8 (eql::curl remote-file))))
       (if source
           (q> |text| *qml-edit* text)

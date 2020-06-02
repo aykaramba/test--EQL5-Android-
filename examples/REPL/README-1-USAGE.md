@@ -122,7 +122,7 @@ your Lisp files are located):
 ```
 Now load the file like this:
 ```
-  (load* "example.lisp" t) ; pass T to load it into the editor
+  (load* "example" t) ; pass T to load it into the editor
 ```
 
 
