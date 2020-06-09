@@ -51,21 +51,6 @@
 
 (export 'eql::load* :eql)
 
-(defun download-finished (reply)
-  (|deleteLater| reply) ; QNetworkReply*: heap result, delete manually
-  (let ((error (|error| reply)))
-    (if (= |QNetworkReply.NoError| error)
-        (unwind-protect
-            (load (make-string-input-stream (x:bytes-to-string (|readAll| reply))))
-          (|exit| *event-loop*))
-        (show-download-error error)))
-  (|exit| *event-loop*))
-
-(defun show-download-error (error)
-  (let ((msg (x:when-it (find error (cdadr (qenums "QNetworkReply" "NetworkError")) :key 'cdr)
-               (format nil "Download error:~%~A" (car x:it)))))
-    (qmsg (or msg (tr "Unknown download error.")))))
-
 ;;; reload QML from remote
 
 (defun reload-qml (&optional url)
