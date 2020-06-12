@@ -1,0 +1,73 @@
+(in-package :watch)
+
+(qrequire :quick)
+
+(defun start ()
+  (eval:ini)
+  (qml:ini-quick-view "qml/wearable.qml")
+  (qconnect qml:*quick-view* "statusChanged(QQuickView::Status)" ; for reloading
+            (lambda (status)
+              (case status
+                (#.|QQuickView.Ready|
+                 (qml-reloaded))
+                (#.|QQuickView.Error|
+                 (qmsg (x:join (mapcar '|toString| (|errors| *quick-view*))
+                               #.(make-string 2 :initial-element #\Newline)))))))
+  (qlater 'keep-screen-on)
+  (qsingle-shot 1000 'load-ip))
+
+(defvar *qml-remote-ip* "remote_ip")
+
+(defun save-ip ()
+  (x:when-it (q< |currentIndex| *qml-remote-ip*)
+    (with-open-file (s "ip.4" :direction :output :if-exists :supersede)
+      (write-line (princ-to-string x:it) s))
+    (setf *reload-url* (format nil "http://192.168.1.~D:8080/" x:it))))
+
+(defvar *reload-url* nil)
+
+(defun load-ip ()
+  (setf *reload-url* (format nil "http://192.168.1.~A:8080/"
+        (if (probe-file "ip.4")
+            (with-open-file (s "ip.4")
+              (let ((str (read-line s)))
+                (prog1
+                    str
+                  (q> |currentIndex| *qml-remote-ip*
+                      (or (ignore-errors (parse-integer str)) 0)))))
+            "0"))))
+
+(defun set-url (url)
+  (when url
+    (setf *reload-url* url)))
+
+;;; load remote Lisp file
+
+(let ((ini t))
+  (defun eql::load* (file &optional url)
+    "Load Lisp file from an url."
+    (set-url url)
+    (when ini
+      (setf ini nil)
+      (load "curl"))
+    (let ((remote-file (x:cc *reload-url* file (if (pathname-type file) "" ".lisp"))))
+      (load (make-string-input-stream (qfrom-utf8 (eql::curl remote-file))))
+      remote-file)))
+
+(export 'eql::load* :eql)
+
+;;; reload QML from remote
+
+(defun reload-qml (&optional url)
+  "Reload QML file(s) from an url."
+  (set-url url)
+  (let ((src (|toString| (|source| qml:*quick-view*))))
+    (if (x:starts-with "qrc:/" src)
+        (|setSource| qml:*quick-view* (qnew "QUrl(QString)"
+                                            (x:string-substitute *reload-url* "qrc:/" src)))
+        (qml:reload))
+    (|toString| (|source| qml:*quick-view*))))
+
+(defun qml-reloaded ()
+  ;; re-ini
+  )
