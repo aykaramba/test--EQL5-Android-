@@ -1,7 +1,6 @@
 (in-package :my)
 
 (qrequire :quick)
-(qrequire :network)
 
 (defun start ()
   (eval:ini)

@@ -5,7 +5,7 @@
                                 #+linux   "Monospace"   #+linux   15
                                 #+windows "Courier New" #+windows 10))
 
-;;(q> |font| *qml-edit* *code-font*)
-;;(q> |font| *qml-command* *code-font*)
-;;(q> |fontSize| *qml-output-view* (|pixelSize| *code-font*))
+(q> |font| "edit" *code-font*)
+(q> |font| "command" *code-font*)
+(q> |fontSize| *qml-output-view* (|pointSize| *code-font*))
 
