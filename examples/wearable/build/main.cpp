@@ -20,6 +20,9 @@ int main(int argc, char** argv) {
     //qApp->setOrganizationDomain("my-team.org");
     qApp->setApplicationName(QFileInfo(qApp->applicationFilePath()).baseName());
 
+    CBridge c_bridge(&qapp, "c_bridge");
+    c_bridge.keepScreenOn();
+
     // splash pixmap (see "../../../img/logo-watch.png")
     QLabel* splash = new QLabel;
     splash->setPixmap(QPixmap(":/img/logo-watch.png"));
@@ -28,17 +31,11 @@ int main(int argc, char** argv) {
     qApp->processEvents();
     splash->deleteLater();
 
-    CBridge c_bridge(&qapp, "c_bridge");
-    c_bridge.keepScreenOn();
-
     QTextCodec* utf8 = QTextCodec::codecForName("UTF-8");
     QTextCodec::setCodecForLocale(utf8);
 
     EQL eql;
-    eql.exec(ini_app);
-
-    CL_CATCH_ALL_BEGIN(ecl_process_env()) {
-        QApplication::exec(); }
-    CL_CATCH_ALL_END;
+    // we need a fallback restart for connections from Slime
+    eql.exec(ini_app, "(loop (with-simple-restart (restart-qt-events \"Restart Qt event processing.\") (qexec)))");
 
     return 0; }
