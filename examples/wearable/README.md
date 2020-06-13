@@ -47,3 +47,17 @@ it will show the IP to connect to from the PC.
 You need to complete the IP of your PC WiFi address (see 'tumbler' widget) and
 run `./web-server.sh` in order to be able to load Lisp files from the PC (see
 `load*`) and reload QML files (see command `:r`).
+
+
+
+# Desktop
+
+To run it on the desktop, do (fonts sizes will be different):
+```
+  eql5 run.lisp
+```
+
+To develop on the desktop, run the following, then connect from Slime:
+```
+  eql5 ~/slime/eql-start-swank.lisp run.lisp
+```
