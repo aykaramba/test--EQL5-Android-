@@ -18,24 +18,25 @@
 
 (defvar *qml-remote-ip* "remote_ip")
 
+(defun set-reload-url (ip.4)
+  (setf *reload-url* (format nil "http://192.168.1.~A:8080/" ip.4)))
+
 (defun save-ip ()
   (x:when-it (q< |currentIndex| *qml-remote-ip*)
     (with-open-file (s "ip.4" :direction :output :if-exists :supersede)
       (write-line (princ-to-string x:it) s))
-    (setf *reload-url* (format nil "http://192.168.1.~D:8080/" x:it))))
+    (set-reload-url x:it)))
 
 (defvar *reload-url* nil)
 
 (defun load-ip ()
-  (setf *reload-url* (format nil "http://192.168.1.~A:8080/"
-        (if (probe-file "ip.4")
-            (with-open-file (s "ip.4")
-              (let ((str (read-line s)))
-                (prog1
-                    str
-                  (q> |currentIndex| *qml-remote-ip*
-                      (or (ignore-errors (parse-integer str)) 0)))))
-            "0"))))
+  (set-reload-url (if (probe-file "ip.4")
+                      (with-open-file (s "ip.4")
+                        (let ((str (read-line s)))
+                          (q> |currentIndex| *qml-remote-ip*
+                              (or (ignore-errors (parse-integer str)) 0))
+                          str))
+                      "0")))
 
 (defun set-url (url)
   (when url

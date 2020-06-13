@@ -24,9 +24,11 @@ shown in the WiFi connection menu on the watch).
   ./2-build-apk.sh
 ```
 
+You'll need to confirm the connection request on your watch.
+
 If the connection script doesn't work the first time (or during deployment, see
-below), just try again. You may also (sometimes) need to turn off/on your WiFi
-on the watch.
+below), just try again, or run `adb kill-server` prior to connect. You may also
+(sometimes) need to turn off/on your WiFi on the watch.
 
 The first time you run `2-build-apk.sh` it may take up to several minutes to
 deploy your app to the watch through WiFi (just try to be patient...).
