@@ -52,7 +52,7 @@ run `./web-server.sh` in order to be able to load Lisp files from the PC (see
 
 ### Desktop
 
-To run it on the desktop, do (fonts sizes will be different):
+To run it on the desktop, do (font sizes will be different):
 ```
   eql5 run.lisp
 ```
@@ -68,3 +68,6 @@ To develop on the desktop, run the following, then connect from Slime:
 In some cases, like closing Emacs while Swank is still running, the app
 may get into some sort of a zombie state, and not re-open again. In those
 (rare) cases I needed to restart the watch in order to solve the issue.
+
+In the case of running Swank, just close the app from Slime using `(eql:qquit)`
+(or simply `(qq)`). This will avoid the above situation.

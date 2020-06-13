@@ -99,6 +99,5 @@
                 :lisp-files (mapcar (lambda (file) (x:cc file ".o"))
                                     *source-files*)))
 
-(ext:run-program (x:cc (ext:getenv "ANDROID_NDK_TOOLCHAIN")
-                       "/bin/arm-linux-androideabi-strip" "aarch64-linux-android-strip")
+(ext:run-program (x:cc (ext:getenv "ANDROID_NDK_TOOLCHAIN") "/bin/arm-linux-androideabi-strip")
                  (list (namestring (probe-file (x:cc *destination* ".fas")))))
