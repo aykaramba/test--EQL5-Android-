@@ -28,8 +28,8 @@
 
 (defun button-text (index &optional extended)
   (if extended
-      (nth index '("1/x" "sqrt" "exp" "log"  "sin"  "sinh"
-                   "cos" "cosh" "tan" "tanh" "atan" "atanh"))
+      (nth index '("1/x" "sqrt" "isqrt" "exp" "log" "pi"
+                   "sin" "sinh" "cos" "cosh" "tan" "tanh"))
       (case index
         (0  "C")
         (1  ".")

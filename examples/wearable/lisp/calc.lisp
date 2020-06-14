@@ -28,8 +28,10 @@
 (defvar *qml-blah*     "blah")
 
 (defun error-to-string (err)
-  (let ((err (string-trim "#<a >" (write-to-string err :case :downcase))))
-    (subseq err 0 (position #\# err))))
+  (let ((str (string-trim "#<a >" (write-to-string err :case :downcase))))
+    (x:if-it (search "0x" str :from-end t)
+             (subseq str 0 x:it)
+             str)))
 
 (defun funcall-protect (fun &rest args)
   (multiple-value-bind (val err)
@@ -41,11 +43,15 @@
 
 (defun display-number (n)
   (flet ((str (x)
-           (format nil "~:D" x)))
+           (let ((str (format nil "~:D" x)))
+             (when (<= (length str) 14)
+               str))))
     (x:when-it (funcall-protect (lambda (x) (float x *precision*)) n)
       (q> |text| *qml-float* (princ-to-string x:it))
-      (q> |text| *qml-real-num* (str (numerator n)))
-      (q> |text| *qml-real-den* (str (denominator n)))
+      (let ((s-num (str (numerator n)))
+            (s-den (str (denominator n))))
+        (q> |text| *qml-real-num* (or (and s-den s-num) "-"))
+        (q> |text| *qml-real-den* (or (and s-num s-den) "-")))
       (q> |enabled| *qml-blah* (= 1 (denominator n))))))
 
 (defun clear-display ()
@@ -106,11 +112,16 @@
         *reset* t))
 
 (defun function-clicked (fun)
-  (when (eql 'sqrt fun)
-    (setf *value1* (abs *value1*)))
+  (case fun
+    (sqrt
+     (setf *value1* (abs *value1*))) ; cheat to avoid complex result
+    (pi
+     (setf *value1* pi
+           fun      'identity)))
   (x:when-it (funcall-protect fun *value1*)
     (setf *value1* (rationalize x:it)
-          *value2* nil)
+          *value2* nil
+          *reset*  t)
     (display-number *value1*)))
 
 (defun equal-clicked ()
