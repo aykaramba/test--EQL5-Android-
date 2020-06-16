@@ -42,6 +42,24 @@ Rectangle {
                     }
                 }
             }
+
+            // blah button
+
+            Ext.InputButton {
+                objectName: "blah"
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: (main.width - height) / 2 + 68
+                width: 65
+                height: 28
+                font.bold: false
+                text: "blah"
+                visible: (view.currentIndex == 0)
+
+                background: Rectangle {
+                    radius: width / 2
+                    color: parent.pressed ? "darkgray" : "lightgray"
+                }
+            }
         }
 
         // calculator main (page 2 -- default)
@@ -75,8 +93,8 @@ Rectangle {
 
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                y: (main.width - height) / 2 - 40
-                spacing: 16
+                y: (main.width - height) / 2 - 37
+                spacing: 17
 
                 Ext.CalcButton { text: "×" }
                 Ext.CalcButton { text: "÷" }
@@ -84,8 +102,8 @@ Rectangle {
 
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                y: (main.width - height) / 2 + 39
-                spacing: 16
+                y: (main.width - height) / 2 + 37
+                spacing: 17
 
                 Ext.CalcButton { text: "+" }
                 Ext.CalcButton { text: "-" }
@@ -94,7 +112,10 @@ Rectangle {
 
         // extensions (page 3): local and remote IPs
 
-        Item {
+        Rectangle {
+            id: ipPage
+            color: "#303030"
+
             Column {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.verticalCenter: parent.verticalCenter
@@ -105,19 +126,23 @@ Rectangle {
                     anchors.horizontalCenter: parent.horizontalCenter
                     font.weight: Font.DemiBold
                     font.pixelSize: 12
-                    color: "lightyellow"
+                    color: "lightgray"
                     text: "Swank / local IP"
                 }
                 RoundButton {
                     anchors.horizontalCenter: parent.horizontalCenter
                     objectName: "swank"
-                    font.weight: Font.DemiBold
+                    font.bold: true
                     text: "Start"
 
                     onClicked: {
                         text = "Waiting for IP..."
-                        Lisp.call("eql:qsleep", 0.1) // for above
+                        ipPage.color = "orange"
+                        ipPage.opacity = 0.5
+                        Lisp.call("eql:qsleep", 0.1) // for above to be processed instantly
                         Lisp.call("eql:start-swank")
+                        ipPage.color = "#303030"
+                        ipPage.opacity = 1
                     }
                 }
 
@@ -132,7 +157,7 @@ Rectangle {
                     anchors.horizontalCenter: parent.horizontalCenter
                     font.weight: Font.DemiBold
                     font.pixelSize: 12
-                    color: "lightyellow"
+                    color: "lightgray"
                     text: "PC / remote IP"
                 }
                 Row {
@@ -145,8 +170,8 @@ Rectangle {
                     Tumbler {
                         id: ip
                         objectName: "remote_ip"
-                        height: 70
-                        width: 35
+                        height: 68
+                        width: 30
                         model: 256
                         visibleItemCount: 5
 
@@ -154,7 +179,7 @@ Rectangle {
                             height: parent.height
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
-                            opacity: 1.0 - Math.abs(Tumbler.displacement) / (ip.visibleItemCount / 2)
+                            opacity: 1.0 - Math.abs(Tumbler.displacement) / (ip.visibleItemCount / 1.7)
                             font.weight: Font.DemiBold
                             color: "white"
                             text: modelData
@@ -172,7 +197,7 @@ Rectangle {
     Text {
         objectName: "echo"
         anchors.centerIn: parent
-        font.bold: true
+        font.weight: Font.DemiBold
         color: "white"
         z: 2
         visible: anim.running
@@ -180,10 +205,10 @@ Rectangle {
         NumberAnimation on font.pixelSize {
             id: anim
             objectName: "echo_anim"
-            from: 120
+            from: 90
             to: 0
             duration: 400
-            easing: Easing.InQuart
+            easing.type: Easing.InOutSine
         }
     }
 
@@ -227,30 +252,13 @@ Rectangle {
         visible: (view.currentIndex == 0)
     }
 
-    // blah button
-
-    Ext.InputButton {
-        objectName: "blah"
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: (main.width - height) / 2 + 68
-        width: 65
-        height: 28
-        font.bold: false
-        text: "blah"
-        visible: (view.currentIndex == 0)
-
-        background: Rectangle {
-            radius: width / 2
-            color: parent.pressed ? "darkgray" : "lightgray"
-        }
-    }
-
     // page indicator
 
     PageIndicator {
         id: indicator
         anchors.bottom: view.bottom
         anchors.horizontalCenter: parent.horizontalCenter
+        height: 20
         count: view.count
         currentIndex: view.currentIndex
 

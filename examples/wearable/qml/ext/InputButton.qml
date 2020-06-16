@@ -3,7 +3,7 @@ import QtQuick.Controls 2.10
 import EQL5 1.0
 
 Button {
-    width: 28
+    width: 33
     height: width
     font.pixelSize: 18
     font.bold: true

@@ -112,17 +112,17 @@
         *reset* t))
 
 (defun function-clicked (fun)
-  (case fun
-    (sqrt
-     (setf *value1* (abs *value1*))) ; cheat to avoid complex result
-    (pi
-     (setf *value1* pi
-           fun      'identity)))
+  (when (eql 'pi fun)
+    (setf *value1* pi
+          fun      'identity))
   (x:when-it (funcall-protect fun *value1*)
-    (setf *value1* (rationalize x:it)
-          *value2* nil
-          *reset*  t)
-    (display-number *value1*)))
+    (if (complexp x:it)
+        (qmsg (format nil "Can't display complex number:~%~A" x:it))
+        (progn
+          (setf *value1* (rationalize x:it)
+                *value2* nil
+                *reset*  t)
+          (display-number *value1*)))))
 
 (defun equal-clicked ()
   (when *value2*
