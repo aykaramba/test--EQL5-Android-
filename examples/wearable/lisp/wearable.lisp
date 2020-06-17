@@ -43,7 +43,7 @@
     ((1 12) "lightgray")
     (t      "white")))
 
-(defun button-pressed (text &optional color)
+(defun button-clicked (text &optional color)
   (let ((ch (char text 0)))
     ;; animation
     (unless (string= "blah" text)
@@ -56,17 +56,17 @@
     ;; action
     (if (= 1 (length text))
         (x:if-it (position ch "+-×÷")
-                 (clc:operation-pressed (intern (string (char "+-*/" x:it))))
+                 (clc:operation-clicked (intern (string (char "+-*/" x:it))))
                  (case ch
-                   (#\C (clc:clear-pressed))
-                   (#\= (clc:equal-pressed))
-                   (#\. (clc:point-pressed))
-                   (#\± (clc:sign-pressed))
-                   (#\< (clc:back-pressed))
-                   (t   (clc:digit-pressed (digit-char-p ch)))))
+                   (#\C (clc:clear-clicked))
+                   (#\= (clc:equal-clicked))
+                   (#\. (clc:point-clicked))
+                   (#\± (clc:sign-clicked))
+                   (#\< (clc:back-clicked))
+                   (t   (clc:digit-clicked (digit-char-p ch)))))
         (cond ((string= "1/x" text)
-               (clc:reci-pressed))
+               (clc:reci-clicked))
               ((string= "blah" text)
-               (clc:words-pressed))
+               (clc:words-clicked))
               (t
-               (clc:function-pressed (intern (string-upcase text))))))))
+               (clc:function-clicked (intern (string-upcase text))))))))

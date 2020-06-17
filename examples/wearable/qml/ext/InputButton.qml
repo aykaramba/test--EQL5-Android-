@@ -8,5 +8,5 @@ Button {
     font.pixelSize: 18
     font.bold: true
 
-    onPressed: Lisp.call("watch:button-pressed", text)
+    onClicked: Lisp.call("watch:button-clicked", text)
 }

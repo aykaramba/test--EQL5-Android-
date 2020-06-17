@@ -2,16 +2,16 @@
   (:nicknames :clc)
   (:use :common-lisp :eql :qml)
   (:export
-   #:back-pressed
-   #:clear-pressed
-   #:digit-pressed
-   #:equal-pressed
-   #:function-pressed
-   #:point-pressed
-   #:operation-pressed
-   #:reci-pressed
-   #:sign-pressed
-   #:words-pressed))
+   #:back-clicked
+   #:clear-clicked
+   #:digit-clicked
+   #:equal-clicked
+   #:function-clicked
+   #:point-clicked
+   #:operation-clicked
+   #:reci-clicked
+   #:sign-clicked
+   #:words-clicked))
 
 (in-package :clc)
 
@@ -59,10 +59,10 @@
         *decimals* nil)
   (display-number 0))
 
-(defun words-pressed ()
+(defun words-clicked ()
   (qmsg (format nil "~R" *value1*)))
 
-(defun digit-pressed (digit)
+(defun digit-clicked (digit)
   (when *reset*
     (clear-display)
     (setf *reset* nil))
@@ -73,7 +73,7 @@
                         (* 10 *value1*))))
   (display-number *value1*))
 
-(defun back-pressed ()
+(defun back-clicked ()
   (when (and *decimals* (zerop *decimals*))
     (setf *decimals* nil))
   (setf *value1* (if *decimals*
@@ -86,16 +86,16 @@
   (setf *value1* (funcall-protect operation *value1*))
   (display-number *value1*))
 
-(defun sign-pressed ()
+(defun sign-clicked ()
   (invert '-))
 
-(defun reci-pressed ()
+(defun reci-clicked ()
   (invert '/))
 
-(defun point-pressed ()
+(defun point-clicked ()
   (setf *decimals* 0))
 
-(defun clear-pressed ()
+(defun clear-clicked ()
   (setf *value2* nil)
   (clear-display))
 
@@ -104,14 +104,14 @@
     (setf *value2* x:it)
     (display-number *value2*)))
 
-(defun operation-pressed (fun)
+(defun operation-clicked (fun)
   (if *value2*
       (operate)
       (setf *value2* *value1*))
   (setf *operation* fun
         *reset* t))
 
-(defun function-pressed (fun)
+(defun function-clicked (fun)
   (when (eql 'pi fun)
     (setf *value1* pi
           fun      'identity))
@@ -124,7 +124,7 @@
                 *reset*  t)
           (display-number *value1*)))))
 
-(defun equal-pressed ()
+(defun equal-clicked ()
   (when *value2*
     (operate)
     (shiftf *value1* *value2* nil)
