@@ -67,9 +67,9 @@ To develop on the desktop, run the following, then connect from Slime:
 
 ### Known issues
 
-In some cases, like closing Emacs while Swank is still running, the app
-may get into some sort of a zombie state, and not re-open again. In those
-(rare) cases I needed to restart the watch in order to solve the issue.
+Closing the app (swiping to the right) doesn't currently work correctly, so you
+may need to **Force stop** the app (see settings...) in order to kill the
+process.
 
 In the case of running Swank, just close the app from Slime using `(eql:qquit)`
 (or simply `(qq)`). This will avoid the above situation.
