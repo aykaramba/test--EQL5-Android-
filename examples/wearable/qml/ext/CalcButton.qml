@@ -13,5 +13,5 @@ Button {
         color: parent.pressed ? "darkgray" : "lightskyblue"
     }
 
-    onClicked: Lisp.call("watch:button-clicked", text, "lightskyblue")
+    onPressed: Lisp.call("watch:button-pressed", text, "lightskyblue")
 }

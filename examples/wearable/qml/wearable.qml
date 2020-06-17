@@ -135,7 +135,7 @@ Rectangle {
                     font.bold: true
                     text: "Start"
 
-                    onClicked: {
+                    onPressed: {
                         text = "Waiting for IP..."
                         ipPage.color = "orange"
                         ipPage.opacity = 0.5
