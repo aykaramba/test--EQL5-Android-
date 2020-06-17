@@ -113,6 +113,12 @@
 (export 'start-swank)
 (export 'stop-swank)
 
+(defun ensure-android-permission (&optional (name "android.permission.WRITE_EXTERNAL_STORAGE"))
+  "Check/request Android permission (for API level >= 23); the name defaults to \"android.permission.WRITE_EXTERNAL_STORAGE\". Returns T on granted permission."
+  (! "checkPermission" (:qt *c-bridge*) name)) ; see ../build/load.h'
+
+(export 'ensure-android-permission)
+
 (defvar *c-bridge* (qfind-child (qapp) "c_bridge"))
 
 ;; permissions (android api >= 23)
