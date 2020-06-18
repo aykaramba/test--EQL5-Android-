@@ -3,6 +3,9 @@
 
 #include <QtAndroid> 
 #include <QAndroidJniEnvironment>
+#include <QApplication>
+#include <QtDebug>
+#include <qevent.h> // for undocumented 'QApplicationStateChangeEvent'
 
 QT_BEGIN_NAMESPACE
 
@@ -37,6 +40,33 @@ public:
                 return false; }}
 #endif
         return true; }
+};
+
+class EventApplication : public QApplication {
+    Q_OBJECT
+public:
+    EventApplication(int& argc, char** argv) : QApplication(argc, argv) {
+        installEventFilter(this); }
+
+    bool eventFilter(QObject* object, QEvent* event) override {
+        // hack to quit app when swiped to the right; if a timer event happens
+        // right after a state change to suspended, we can assume that it is in
+        // the process of quitting, so we force-quit it immediately
+        static bool suspended = false;
+        QEvent::Type type = event->type();
+        if(type == QEvent::ApplicationStateChange) {
+            int state = ((QApplicationStateChangeEvent*)event)->applicationState();
+            if(state == Qt::ApplicationSuspended) {
+                suspended = true; }
+            else if(state == Qt::ApplicationActive) {
+                suspended = false; }}
+        else if(type == QEvent::Timer) {
+            if(suspended) {
+                quitApp(); }}
+        return QApplication::eventFilter(object, event); }
+
+Q_SIGNALS:
+    void quitApp();
 };
 
 QT_END_NAMESPACE

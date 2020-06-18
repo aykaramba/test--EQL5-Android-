@@ -73,3 +73,11 @@ process.
 
 In the case of running Swank, just close the app from Slime using `(eql:qquit)`
 (or simply `(qq)`). This will avoid the above situation.
+
+
+
+### Tip
+
+In case you don't know already: after connecting via WiFi (see `connect.sh`),
+you can use `adb shell` as usual (e.g. `top` to see the memory and CPU
+consumption of your app).

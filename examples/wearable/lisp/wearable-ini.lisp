@@ -13,6 +13,7 @@
                 (#.|QQuickView.Error|
                  (qmsg (x:join (mapcar '|toString| (|errors| *quick-view*))
                                #.(make-string 2 :initial-element #\Newline)))))))
+  (qconnect (qapp) "quitApp()" 'qquit) ; see hack in '../build/main.h'
   (qlater 'keep-screen-on)
   (qsingle-shot 1000 'load-ip))
 

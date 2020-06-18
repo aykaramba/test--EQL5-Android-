@@ -3,7 +3,6 @@
 #include "main.h"
 #include <ecl/ecl.h>
 #include <eql5/eql.h>
-#include <QApplication>
 #include <QTextCodec>
 #include <QFileInfo>
 #include <QLabel>
@@ -15,7 +14,7 @@ extern "C" {
 int main(int argc, char** argv) {
 
     QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
-    QApplication qapp(argc, argv);
+    EventApplication qapp(argc, argv);
     //qApp->setOrganizationName("MyTeam");
     //qApp->setOrganizationDomain("my-team.org");
     qApp->setApplicationName(QFileInfo(qApp->applicationFilePath()).baseName());
