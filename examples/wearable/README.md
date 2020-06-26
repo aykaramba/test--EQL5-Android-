@@ -67,17 +67,35 @@ To develop on the desktop, run the following, then connect from Slime:
 
 ### Known issues
 
-Closing the app (swiping to the right) doesn't currently work correctly, so you
-may need to **Force stop** the app (see settings...) in order to kill the
-process.
-
-In the case of running Swank, just close the app from Slime using `(eql:qquit)`
-(or simply `(qq)`). This will avoid the above situation.
+After starting Swank, you may experience that the app doesn't close correctly,
+if swiped to the right; in this case you can safely close the app from Slime
+using `(eql:qquit)` (or simply `(qq)`).
 
 
 
-### Tip
+### Tips
 
 In case you don't know already: after connecting via WiFi (see `connect.sh`),
 you can use `adb shell` as usual (e.g. `top` to see the memory and CPU
 consumption of your app).
+
+--
+
+If you want to transfer data output from your app to your desktop computer (say
+a log file), do:
+
+* first ensure your app has 'storage' permission (can be granted manually in
+settings)
+
+```
+  adb shell                             # after running './connect.sh'
+
+  run-as org.qtproject.example.wearable # see 'android-sources/AndroidManifest.xml'
+  cd files
+  cp <file> /sdcard/
+  exit                                  # exit 'run-as'
+
+  exit                                  # exit 'adb shell'
+
+  adb pull /sdcard/<file>               # from desktop shell
+```
