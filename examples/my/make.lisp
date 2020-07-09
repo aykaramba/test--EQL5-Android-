@@ -55,7 +55,7 @@
 (pushnew :release *features*)
 
 ;; i18n
-(x:when-it (probe-file "tr")
+(x:when-it (probe-file "tr.lisp")
   (load x:it))
 
 ;;; *** STEP (2) **************************************************************
