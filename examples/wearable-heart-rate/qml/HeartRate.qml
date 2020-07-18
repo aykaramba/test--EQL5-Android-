@@ -2,8 +2,6 @@ import QtQuick 2.10
 
 Rectangle {
     objectName: "main"
-    width: 210
-    height: 210
     radius: width / 2
     color: "black"
     border.width: 5
@@ -36,12 +34,10 @@ Rectangle {
             source: "img/heart.png"
 
             SequentialAnimation {
-                id: animation
                 objectName: "animation"
                 running: true
 
                 ScaleAnimator {
-                    id: scaleIn
                     objectName: "zoom_in"
                     target: heart
                     from: 0.8; to: 1.2
@@ -50,7 +46,6 @@ Rectangle {
                 }
 
                 ScaleAnimator {
-                    id: scaleOut
                     objectName: "zoom_out"
                     target: heart
                     from: 1.2; to: 0.8

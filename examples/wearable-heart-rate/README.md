@@ -67,3 +67,27 @@ To develop on the desktop, run the following, then connect from Slime:
   eql5 ~/slime/eql-start-swank.lisp run.lisp
 ```
 
+
+
+### Important note
+
+The animation is nice to watch (but not to the watch!), because it's a perfect
+example of what to absolutely **AVOID** on a wearable device.
+
+Here the output of `adb shell` followed by `top` (after running `connect.sh`):
+
+```
+%CPU   %MEM  ARGS
+18.0   8.7   org.qtproject.example.heartrate
+18.3   1.6   surfaceflinger
+ 9.6   0.5   android.hardware.graphics.composer@2.1-service
+```
+
+As you can see, the animation sums up to almost **50%** of CPU consumption,
+which will (of course) drain the watch battery like crazy...; this is on a
+recent (as in 2020) Wear OS 2 watch.
+
+For comparison: the wearable calculator example from the parent directory
+has exactly **0%** CPU consumption when idle, and the other 2 processes listed
+above behave almost the same (with idle peak levels of neglectable 0.3%).
+
