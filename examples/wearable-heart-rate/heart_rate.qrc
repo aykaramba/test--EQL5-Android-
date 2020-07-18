@@ -1,0 +1,11 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource>
+
+    <file>qml/main.qml</file>
+    <file>qml/HeartRate.qml</file>
+    <file>qml/img/heart.png</file>
+
+    <file>../../img/logo-watch.png</file>
+
+</qresource>
+</RCC>

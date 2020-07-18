@@ -1,0 +1,60 @@
+diff --git a/QtActivity.java.orig b/QtActivity.java
+index 3348527..78807f9 100644
+--- a/QtActivity.java.orig
++++ b/QtActivity.java
+@@ -60,9 +60,54 @@ import android.view.View;
+ import android.view.WindowManager.LayoutParams;
+ import android.view.accessibility.AccessibilityEvent;
+ 
++// for hack
++import android.hardware.Sensor;
++import android.hardware.SensorEvent;
++import android.hardware.SensorEventListener;
++import android.hardware.SensorManager;
++import android.util.Log;
+ 
+-public class QtActivity extends Activity
++
++public class QtActivity extends Activity implements SensorEventListener
+ {
++    // hack
++    public int _heart_rate_          = 0;
++    public int _heart_rate_accuracy_ = 0;
++    private static final String TAG  = "[EQL5]";
++
++    // hack
++    public void iniSensors()
++    {
++        try {
++            //Log.d(TAG, "ini heart rate sensor...");
++            SensorManager mSensorManager = (SensorManager)getSystemService(SENSOR_SERVICE);
++            Sensor mHeartRateSensor = mSensorManager.getDefaultSensor(Sensor.TYPE_HEART_RATE);
++            mSensorManager.registerListener(this, mHeartRateSensor, SensorManager.SENSOR_DELAY_NORMAL);
++            //Log.d(TAG, "ini heart rate sensor OK");
++        }
++        catch (Exception e) {
++            //Log.e(TAG, Log.getStackTraceString(e));
++        }
++    }
++
++    // hack
++    @Override
++    public void onAccuracyChanged(Sensor sensor, int accuracy)
++    {
++        _heart_rate_accuracy_ = accuracy;
++        //Log.d(TAG, "BPM accuracy: " + _heart_rate_accuracy_);
++    }
++
++    // hack
++    @Override
++    public void onSensorChanged(SensorEvent event)
++    {
++        if (event.sensor.getType() == Sensor.TYPE_HEART_RATE) {
++            _heart_rate_ = Math.round(event.values[0]);
++            //Log.d(TAG, "BPM: " + _heart_rate_);
++        }
++    }
++
+     public String APPLICATION_PARAMETERS = null; // use this variable to pass any parameters to your application,
+                                                                // the parameters must not contain any white spaces
+                                                                // and must be separated with "\t"
