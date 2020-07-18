@@ -5,9 +5,6 @@
 (defvar *qml-echo*      "echo")
 (defvar *qml-echo-anim* "echo_anim")
 
-(defun ini ()
-  (qml:ini-quick-view "qml/wearable.qml"))
-
 (defun to-rad (a)
   (/ (* pi a) 180))
 
