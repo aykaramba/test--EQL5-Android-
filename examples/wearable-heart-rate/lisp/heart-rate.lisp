@@ -31,7 +31,7 @@
               (setf demo-mode nil)
               (q> |border.color| *qml-main* "#40c040"))
             (let ((ms (round* (/ 60000 bpm 2))))
-              (q> |duration| *qml-zoom-in* ms)
+              (q> |duration| *qml-zoom-in*  ms)
               (q> |duration| *qml-zoom-out* ms)
               (q> |text| *qml-heart-rate* (princ-to-string bpm))
               (q> |text| *qml-accuracy*   (princ-to-string (heart-rate-accuracy)))

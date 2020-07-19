@@ -20,7 +20,6 @@ int main(int argc, char** argv) {
     qApp->setApplicationName(QFileInfo(qApp->applicationFilePath()).baseName());
 
     CBridge c_bridge(&qapp, "c_bridge");
-    c_bridge.keepScreenOn();
 
     // splash pixmap (see "../../../img/logo-watch.png")
     QLabel* splash = new QLabel;

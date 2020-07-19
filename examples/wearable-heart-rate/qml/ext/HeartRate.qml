@@ -31,7 +31,7 @@ Rectangle {
             id: heart
             width: 100
             height: width
-            source: "img/heart.png"
+            source: "../img/heart.png"
 
             SequentialAnimation {
                 objectName: "animation"

@@ -9,6 +9,15 @@
 
 QT_BEGIN_NAMESPACE
 
+static int getIntField(const char* name) {
+    QAndroidJniObject activity = QtAndroid::androidActivity();
+    return (int)activity.getField<jint>(name); }
+
+static void clearEventualExceptions() {
+    QAndroidJniEnvironment env;
+    if(env->ExceptionCheck()) {
+        env->ExceptionClear(); }}
+
 class CBridge : public QObject {
     Q_OBJECT
 public:
@@ -23,9 +32,7 @@ public:
                 if(window.isValid()) {
                     const int FLAG_KEEP_SCREEN_ON = 128;
                     window.callMethod<void>("addFlags", "(I)V", FLAG_KEEP_SCREEN_ON); }}
-            QAndroidJniEnvironment env;
-            if(env->ExceptionCheck()) {
-                env->ExceptionClear(); }}); }
+            clearEventualExceptions(); }); }
 
     Q_INVOKABLE bool checkPermission(const QString& name) {
         // e.g. "android.permission.WRITE_EXTERNAL_STORAGE"
@@ -47,19 +54,13 @@ public:
         QtAndroid::runOnAndroidThread([]{
             QAndroidJniObject activity = QtAndroid::androidActivity();
             activity.callMethod<void>("iniSensors", "()V");
-            QAndroidJniEnvironment env;
-            if(env->ExceptionCheck()) {
-                env->ExceptionClear(); }}); }
+            clearEventualExceptions(); }); }
 
     Q_INVOKABLE int heartRate() {
-        QAndroidJniObject activity = QtAndroid::androidActivity();
-        int hr = (int)activity.getField<jint>("_heart_rate_"); 
-        return hr; }
+        return getIntField("_heart_rate_"); }
 
     Q_INVOKABLE int heartRateAccuracy() {
-        QAndroidJniObject activity = QtAndroid::androidActivity();
-        int ac = (int)activity.getField<jint>("_heart_rate_accuracy_"); 
-        return ac; }
+        return getIntField("_heart_rate_accuracy_"); }
 };
 
 class EventApplication : public QApplication {
