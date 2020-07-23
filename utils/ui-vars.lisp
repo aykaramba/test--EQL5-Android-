@@ -51,23 +51,26 @@
                'class-name*))
   (let ((max-name  0)
         (max-class 0)
-        collected not-unique)
+        collected not-unique grepped)
     (dolist (item *qml-items*)
       (let* ((name (|objectName| item))
              (class* (class-name* item))
-             (line (read-line (grep name))))
-        (push (list (substitute #\- #\_ name)
-                    name
-                    class*
-                    (subseq line 0 (position #\: line)))
-              collected)
-        (setf max-name  (max (length name)   max-name)
-              max-class (max (length class*) max-class))
-        (when (find name not-unique :test 'string=)
-          (let ((s (grep name)))
-            (x:while-it (read-line s nil nil)
-              (qmsg (format nil "<font color=red>QML: not unique:</font><br><pre>~A</pre>" x:it)))))
-        (pushnew name not-unique :test 'string=)))
+             (grep (ignore-errors (read-line (grep name)))))
+        (when (and grep
+                   (not (find grep grepped :test 'string=)))
+          (push (list (substitute #\- #\_ name)
+                      name
+                      class*
+                      (subseq grep 0 (position #\: grep)))
+                collected)
+          (setf max-name  (max (length name)   max-name)
+                max-class (max (length class*) max-class))
+          (when (and (find name not-unique :test 'string=)
+                     (not (find grep grepped :test 'string=)))
+            (qmsg (format nil "<font color=red>QML: not unique:</font><br><pre>~A</pre>"
+                          (read-line (grep name)))))
+          (pushnew grep grepped    :test 'string=)
+          (pushnew name not-unique :test 'string=))))
     (values (setf collected (nreverse collected))
             max-name
             max-class)))
