@@ -81,6 +81,7 @@
             ui-package)
     (format out "~%  (:export~{~%   #:*~A*~}))~%~%"
             (sort (mapcar 'first items) 'string<))
+    (format out "(in-package ~(:~A~))~%~%" ui-package)
     (dolist (item items)
       (let ((diff-name  (make-string (- max-name  (length (first item)))))
             (diff-class (make-string (- max-class (length (third item))))))
