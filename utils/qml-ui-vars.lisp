@@ -44,11 +44,11 @@
 (defun grep (name)
   (flet ((one-space (s)
            (x:join (remove-if 'x:empty-string (x:split s)))))
-    (let ((s (ext:run-program "grep" (list "-rn"
-                              "--include"
-                              "*.qml"
-                              (format nil "objectName:[[:space:]]*~S" name)
-                              "qml/"))))
+    (let ((s (ext:run-program "grep"  (list "-rn"
+                                            "--include"
+                                            "*.qml"
+                                            (format nil "objectName:[[:space:]]*~S" name)
+                                            "qml/"))))
       (loop :for line = (read-line s nil nil)
         :while line :collect (one-space line)))))
 
