@@ -40,21 +40,21 @@
   (x:do-with *comment-format*
     (|setForeground| (qnew "QBrush(QColor)" *comment-color*))
     (|setFontItalic| t))
-  (dolist (item/color (list (cons *qml-edit*         *text-color*)
-                            (cons *qml-rect-edit*    *background-color*)
-                            (cons *qml-command*      *text-color*)
-                            (cons *qml-rect-command* *background-color*)
-                            (cons *qml-rect-output*  *output-background-color*)))
+  (dolist (item/color (list (cons ui:*edit*         *text-color*)
+                            (cons ui:*rect-edit*    *background-color*)
+                            (cons ui:*command*      *text-color*)
+                            (cons ui:*rect-command* *background-color*)
+                            (cons ui:*rect-output*  *output-background-color*)))
     (q> |color| (car item/color)
         (cdr item/color)))
-  (dolist (item (list *qml-edit* *qml-command*))
+  (dolist (item (list ui:*edit* ui:*command*))
     (q> |selectedTextColor| item *selected-text-color*)
     (q> |selectionColor| item *selection-color*))
-  (unless (zerop (q< |length| *qml-edit*))
+  (unless (zerop (q< |length| ui:*edit*))
     ;; apply to editor
-    (q! |selectAll| *qml-edit*)
-    (q! |cut| *qml-edit*)
-    (q! |paste| *qml-edit*)))
+    (q! |selectAll| ui:*edit*)
+    (q! |cut| ui:*edit*)
+    (q! |paste| ui:*edit*)))
 
 ;;;
 
@@ -73,22 +73,8 @@
 (defvar *highlighter-command*    nil)
 (defvar *file*                   nil)
 
-;; QML items
-(defvar *qml-main*             "main")
-(defvar *qml-edit*             "edit")
-(defvar *qml-rect-edit*        "rect_edit")
-(defvar *qml-flick-edit*       "flick_edit")
-(defvar *qml-command*          "command")
-(defvar *qml-rect-command*     "rect_command")
-(defvar *qml-output*           "output_model")
-(defvar *qml-output-view*      "output")
-(defvar *qml-rect-output*      "rect_output")
-(defvar *qml-flick-output*     "flick_output")
-(defvar *qml-clear*            "clear")
-(defvar *qml-clipboard-menu*   "clipboard_menu")
 (defvar *qml-document-edit*    nil)
 (defvar *qml-document-command* nil)
-
 (defmacro enum (&rest names/values)
   `(progn
      ,@(mapcar (lambda (n/v) `(defconstant ,(car n/v) ,(cdr n/v)))
@@ -229,7 +215,7 @@
 
 (let (timer)
   (defun force-repaint ()
-    (when (string= *qml-edit* (active-edit))
+    (when (string= ui:*edit* (active-edit))
       ;; N.B. workaround for bug (missing repaint after multi line highlight changes)
       ;; (happening in e.g. Qt 5.10)
       (unless timer
@@ -239,27 +225,27 @@
         (qconnect timer "timeout()"
                   ;; called max once every 100 ms
                   (lambda ()
-                    (let ((pos (q< |cursorPosition| *qml-edit*))
-                          (len (q< |length| *qml-edit*)))
+                    (let ((pos (q< |cursorPosition| ui:*edit*))
+                          (len (q< |length| ui:*edit*)))
                       (when (plusp len)
-                        (q> |skipEnsureVisible| *qml-main* t)
-                        (q! |select| *qml-edit* (1- len) len)
-                        (q> |cursorPosition| *qml-edit* pos)
-                        (q> |skipEnsureVisible| *qml-main* nil))))))
+                        (q> |skipEnsureVisible| ui:*main* t)
+                        (q! |select| ui:*edit* (1- len) len)
+                        (q> |cursorPosition| ui:*edit* pos)
+                        (q> |skipEnsureVisible| ui:*main* nil))))))
       (|start| timer))))
 
 ;;; auto completion: start when 2 spaces have been inserted in less than 500 ms
 
 (let ((pos 0))
   (defun edit-contents-changed ()
-    (let ((pos* (q< |cursorPosition| *qml-edit*)))
+    (let ((pos* (q< |cursorPosition| ui:*edit*)))
       (when (= pos* (1+ pos))
         (qlater (lambda () (contents-changed *qml-document-edit* (1- pos)))))
       (setf pos pos*))))
 
 (let ((pos 0))
   (defun command-contents-changed ()
-    (let ((pos* (q< |cursorPosition| *qml-command*)))
+    (let ((pos* (q< |cursorPosition| ui:*command*)))
       (when (= pos* (1+ pos))
         (qlater (lambda () (contents-changed *qml-document-command* (1- pos)))))
       (setf pos pos*))))
@@ -333,7 +319,7 @@
 ;;; the following are workarounds because QML 'Keys' doesn't work on all devices
 
 (defun current-line ()
-  (let* ((rect (q< |cursorRectangle| *qml-edit*))
+  (let* ((rect (q< |cursorRectangle| ui:*edit*))
          (y (second rect))
          (h (fourth rect)))
     (when (plusp h)
@@ -352,8 +338,8 @@
 (let ((old 1))
   (defun command-line-count-changed (new)
     (if (> new old)
-        (let ((line (remove #\Newline (q< |text| *qml-command*))))
-          (q! |clear| *qml-command*)
+        (let ((line (remove #\Newline (q< |text| ui:*command*))))
+          (q! |clear| ui:*command*)
           (eval-expression line)
           (setf old 1))
     (setf old new))))
@@ -450,8 +436,8 @@
     (let ((spaces (indentation line)))
       (unless (zerop spaces)
         (qlater (lambda ()
-                  (q! |insert| *qml-edit*
-                      (q< |cursorPosition| *qml-edit*)
+                  (q! |insert| ui:*edit*
+                      (q< |cursorPosition| ui:*edit*)
                       (make-string spaces)))))))
   (setf *current-depth*          0
         *current-keyword-indent* 0))
@@ -494,7 +480,7 @@
       (return-from paren-match-index i))))
 
 (defun current-document ()
-  (if (q< |activeFocus| *qml-edit*)
+  (if (q< |activeFocus| ui:*edit*)
       *qml-document-edit*
       *qml-document-command*))
 
@@ -522,9 +508,9 @@
     (left-right-paren :right text-block curr-line return-pressed)))
 
 (defun active-edit ()
-  (if (q< |activeFocus| *qml-edit*)
-      *qml-edit*
-      *qml-command*))
+  (if (q< |activeFocus| ui:*edit*)
+      ui:*edit*
+      ui:*command*))
 
 (defun cursor-position-changed (text-cursor)
   (unless *pasting*
@@ -542,13 +528,13 @@
   (defun show-matching-paren (text-block line pos)
     (x:when-it (right-paren text-block line)
       (let* ((edit (active-edit))
-             (set-y (string= edit *qml-edit*))
+             (set-y (string= edit ui:*edit*))
              (from (- pos x:it 1))
              (color (q< |selectionColor| edit)))
         (when (/= from ex-from)
           (setf ex-from from)
           (qsingle-shot 500 (lambda () (setf ex-from -1)))
-          (let ((content-y (when set-y (q< |contentY| *qml-flick-edit*))))
+          (let ((content-y (when set-y (q< |contentY| ui:*flick-edit*))))
             (q> |selectionColor| edit "gray")
             (q! |select| edit from (1+ from))
             (setf *left-paren-indent*
@@ -561,7 +547,7 @@
                       (q> |cursorPosition| edit pos)
                       (q> |selectionColor| edit color)
                       (when set-y
-                        (q> |contentY| *qml-flick-edit* content-y))
+                        (q> |contentY| ui:*flick-edit* content-y))
                       (when *closing-all-parens*
                         (qlater 'do-close-all-parens))))))))))
 
@@ -590,17 +576,17 @@
       (setf qreg-exp (qnew "QRegExp(QString)" text)))
     (let* ((cursor (|find| *qml-document-edit*
                            (or qreg-exp text)
-                           (q< |cursorPosition| *qml-edit*)))
+                           (q< |cursorPosition| ui:*edit*)))
            (start (|selectionStart| cursor))
            (end (|selectionEnd| cursor)))
       (if (minusp start)
-          (unless (zerop (q< |cursorPosition| *qml-edit*))
-            (q! |deselect| *qml-edit*)
-            (q> |cursorPosition| *qml-edit* 0)
+          (unless (zerop (q< |cursorPosition| ui:*edit*))
+            (q! |deselect| ui:*edit*)
+            (q> |cursorPosition| ui:*edit* 0)
             (princ "from top")
             (find-text text))
           (progn
-            (q! |select| *qml-edit* start end)
+            (q! |select| ui:*edit* start end)
             (values (|selectedText| cursor)
                     start))))))
 
@@ -650,7 +636,7 @@
                                   ((cmd ":f")
                                    "(dialogs:get-file-name)")
                                   ((cmd ":c")
-                                   "(progn (qml:q! |clear| editor::*qml-output*) (values))")
+                                   "(progn (qml:q! |clear| ui:*output-model*) (values))")
                                   ((cmd ":r")
                                    "(editor:reload-qml)") ; see README in example 'my'
                                   ((cmd ":u")
@@ -664,7 +650,7 @@
 
 (defun append-output (x &key (color *output-value-color*) bold line rich-text)
   "Prints X (of any type) to the output window. Optionally pass the following &key arguments: name of :color, T for :bold / :line (separating line) / :rich-text (text is subset of html). The ouput is printed immediately (important for longer running tasks)."
-  (js *qml-output* "addBlock(~S, ~S, ~A, ~A, ~A)"
+  (js ui:*output-model* "addBlock(~S, ~S, ~A, ~A, ~A)"
       (if (stringp x) x (prin1-to-string x))
       color
       (js-arg bold)
@@ -675,8 +661,8 @@
 
 (defun ensure-output-visible () ; called from QML
   (qsingle-shot 250 (lambda ()
-                      (q> |contentX| *qml-output-view* 0)
-                      (q! |positionViewAtEnd| *qml-output-view*))))
+                      (q> |contentX| ui:*output* 0)
+                      (q! |positionViewAtEnd| ui:*output*))))
 
 (defun print-eval-output (type text)
   (let ((color (case type
@@ -696,7 +682,7 @@
 
 (defun eval-expression (&optional single (history t))
   (let ((text (string-trim '(#\Space #\Tab #\Newline #\Return)
-                           (or single (q< |text| *qml-edit*)))))
+                           (or single (q< |text| ui:*edit*)))))
     (eval* text)
     (when (and single history)
       (history-add text))))
@@ -757,25 +743,25 @@
                                 (max (1- *history-index*) 0)
                                 (min (1+ *history-index*) (1- (length *history*)))))
       (let ((text (aref *history* *history-index*)))
-        (q> |text| *qml-command* text)
+        (q> |text| ui:*command* text)
         (qlater (lambda ()
-                  (q> |cursorPosition| *qml-command*
+                  (q> |cursorPosition| ui:*command*
                       (- (length text) (if (x:ends-with ")" text) 1 0)))))
         text))))
 
 ;;; etc.
 
 (defun change-font (to &optional (steps 1))
-  (let ((size (+ (q< |font.pixelSize| *qml-edit*)
+  (let ((size (+ (q< |font.pixelSize| ui:*edit*)
                  (* steps
                     (if (q< |isPhone| nil) 1 2)
                     (if (eql :bigger to) 1 -1)))))
-    (q> |font.pixelSize| *qml-edit* size)
-    (q> |font.pixelSize| *qml-command* size)
-    (q> |fontSize| *qml-output-view* size)))
+    (q> |font.pixelSize| ui:*edit* size)
+    (q> |font.pixelSize| ui:*command* size)
+    (q> |fontSize| ui:*output* size)))
 
 (defun clear ()
-  (q! |clear| *qml-edit*)
+  (q! |clear| ui:*edit*)
   (setf *file* nil)
   (setf *current-keyword-indent* 0
         *cursor-indent*          0)
@@ -802,10 +788,10 @@
             (qsingle-shot 150 (lambda () (eval* (format nil "(load ~S)" dialogs:*file-name*)))) ; wait for dialog to be hidden
             (progn
               (setf *file* dialogs:*file-name*)
-              (q> |text| *qml-edit* (read-file *file*))
+              (q> |text| ui:*edit* (read-file *file*))
               (reset-line-count)))
         (qmsg (format nil "File does not exist:~%~%~S" dialogs:*file-name*))))
-  (qsingle-shot 250 (lambda () (q! |forceActiveFocus| *qml-edit*))))
+  (qsingle-shot 250 (lambda () (q! |forceActiveFocus| ui:*edit*))))
 
 ;;; save-file
 
@@ -814,7 +800,7 @@
   (unless (ignore-errors
            (with-open-file (s file :direction :output
                              :if-exists :supersede)
-             (write-sequence (q< |text| *qml-edit*) s)
+             (write-sequence (q< |text| ui:*edit*) s)
              (|clearUndoRedoStacks| *qml-document-edit*))
            t)
     (qmsg (format nil "File not saved. Please esnure you have write permissions in:~%~%~S" file))))
@@ -855,7 +841,7 @@
 
 (defun save-changes (&optional confirm)
   (when (and *file*
-             (q< |canUndo| *qml-edit*)
+             (q< |canUndo| ui:*edit*)
              (if confirm
                  (confirm-dialog "Save changes?"
                                  (format nil "Save changes to current file?<br><br>~S<br>" *file*)
@@ -877,7 +863,7 @@
 
 (defun copy-paste (pos) ; called from QML
   (select-expression pos)
-  (q! |open| *qml-clipboard-menu*))
+  (q! |open| ui:*clipboard-menu*))
 
 (defun select-expression (&optional cursor-position)
   "Selects whole s-expr, if one is found; otherwise just selects current line."
@@ -936,7 +922,7 @@
   (let ((*pasting* t)
         (edit (active-edit))
         (clip-text (clipboard-text)))
-    (when (and (string= *qml-command* edit)
+    (when (and (string= ui:*command* edit)
                (find #\Newline clip-text))
       (return-from paste))
     (unless (x:empty-string clip-text)
@@ -961,7 +947,7 @@
                      (lambda ()
                        (funcall function)
                        (when hide
-                         (q! |close| *qml-clipboard-menu*))))))
+                         (q! |close| ui:*clipboard-menu*))))))
     (clicked "select_all" 'select-all nil)
     (clicked "cut"        'cut)
     (clicked "copy"       'copy)
@@ -974,9 +960,9 @@
       (all 2))
   (defun set-text-document (name) ; called from QML
     ;; needed because QML-GET can't return QObject* pointers
-    (setf (symbol-value (cond ((string= *qml-edit* name)
+    (setf (symbol-value (cond ((string= ui:*edit* name)
                                '*qml-document-edit*)
-                              ((string= *qml-command* name)
+                              ((string= ui:*command* name)
                                '*qml-document-command*)))
           (|textDocument| qml:*caller*))
     (when (= all (incf curr))
@@ -995,16 +981,16 @@
   (let ((timeout 1000))
     (unless (= |Qt.PortraitOrientation|
                (|orientation| (|primaryScreen.QGuiApplication|)))
-      (qsingle-shot timeout (lambda () (q! |forceActiveFocus| *qml-edit*)))
+      (qsingle-shot timeout (lambda () (q! |forceActiveFocus| ui:*edit*)))
       (incf timeout 500))
-    (qsingle-shot timeout (lambda () (q! |forceActiveFocus| *qml-command*)))))
+    (qsingle-shot timeout (lambda () (q! |forceActiveFocus| ui:*command*)))))
 
 (defun orientation-changed (orientation) ; called from QML
   ;; avoid possible resize problems (virtual keyboard and landscape orientation)
   (when (/= |Qt.PortraitOrientation| orientation)
-    (q> |x| *qml-buttons-right* (- (q< |width| *qml-buttons-right*))) ; hide
+    (q> |x| ui:*buttons-right* (- (q< |width| ui:*buttons-right*))) ; hide
     (when (|isVisible| (|inputMethod.QGuiApplication|))
-      (qsingle-shot 250 (lambda () (q! |forceActiveFocus| *qml-edit*))))))
+      (qsingle-shot 250 (lambda () (q! |forceActiveFocus| ui:*edit*))))))
 
 (defun connect-buttons ()
   (flet ((clicked (name function &optional (timer t))
@@ -1012,8 +998,8 @@
              (qconnect item "clicked()" function)
              (when timer
                (qconnect item "clicked()" 'start-menu-timer)))))
-    (clicked "undo"            (lambda () (q! |undo| *qml-edit*)))
-    (clicked "redo"            (lambda () (q! |redo| *qml-edit*)))
+    (clicked "undo"            (lambda () (q! |undo| ui:*edit*)))
+    (clicked "redo"            (lambda () (q! |redo| ui:*edit*)))
     (clicked "font_bigger"     (lambda () (change-font :bigger)))
     (clicked "font_smaller"    (lambda () (change-font :smaller)))
     (clicked "clear"           'clear)
@@ -1027,24 +1013,24 @@
 
 (defvar *menu-timer* nil)
 
-(defvar *qml-hide-buttons-top*   "hide_buttons_top")
-(defvar *qml-hide-buttons-right* "hide_buttons_right")
-(defvar *qml-buttons-top*        "buttons_top")
-(defvar *qml-buttons-right*      "buttons_right")
+(defvar ui:*hide-buttons-top*   "hide_buttons_top")
+(defvar ui:*hide-buttons-right* "hide_buttons_right")
+(defvar ui:*buttons-top*        "buttons_top")
+(defvar ui:*buttons-right*      "buttons_right")
 
 (defun start-menu-timer ()
   (unless *menu-timer*
     (setf *menu-timer* (qnew "QTimer" "singleShot" t))
     (qconnect *menu-timer* "timeout()"
               (lambda ()
-                (when (zerop (q< |y| *qml-buttons-top*))
-                  (q! |start| *qml-hide-buttons-top*)
-                  (q! |start| *qml-hide-buttons-right*)))))
+                (when (zerop (q< |y| ui:*buttons-top*))
+                  (q! |start| ui:*hide-buttons-top*)
+                  (q! |start| ui:*hide-buttons-right*)))))
   (|start| *menu-timer* 3000))
 
 ;;; cursor movement (see arrow buttons in QML)
 
-(defvar *focus-editor* *qml-command*)
+(defvar *focus-editor* ui:*command*)
 
 (defun connect-arrows ()
   (labels ((connect (name qsignal function)
@@ -1143,7 +1129,7 @@
     (let* ((remote-file (x:cc *reload-url* file (if (pathname-type file) "" ".lisp")))
            (text (qfrom-utf8 (eql::curl remote-file))))
       (if source
-          (q> |text| *qml-edit* text)
+          (q> |text| ui:*edit* text)
           (load (make-string-input-stream text)))
       remote-file)))
 
@@ -1167,7 +1153,7 @@
 (defun qml-reloaded ()
   (when (q< |isPhone| nil)
     (change-font :smaller 3))
-  (setf *focus-editor* *qml-command*)
+  (setf *focus-editor* ui:*command*)
   (connect-buttons)
   (connect-menu-buttons)
   (connect-arrows)

@@ -14,55 +14,45 @@
 (defvar *file-name* nil)
 (defvar *callback*  nil)
 
-(defvar *qml-main*         "main")         ; StackView
-(defvar *qml-query-text*   "query_text")
-(defvar *qml-query-input*  "query_input")
-(defvar *qml-debug-model*  "debug_model")
-(defvar *qml-debug-input*  "debug_input")
-(defvar *qml-debug-text*   "debug_text")
-(defvar *qml-folder-model* "folder_model")
-(defvar *qml-file-browser* "file_browser")
-(defvar *qml-path*         "path")
-
-;; '(js *qml-main* ...)': see JS functions in '../qml/repl.qml'
+;; '(js ui:*main* ...)': see JS functions in '../qml/repl.qml'
 
 (defun push-dialog (name)
-  (js *qml-main* "push~ADialog()" (string-capitalize name)))
+  (js ui:*main* "push~ADialog()" (string-capitalize name)))
 
 (defun pop-dialog ()
   "Pops the currently shown dialog, returning T if there was a dialog to pop."
   (prog1
-      (> (q< |depth| *qml-main*) 1)
-    (js *qml-main* "popDialog()")
+      (> (q< |depth| ui:*main*) 1)
+    (js ui:*main* "popDialog()")
     (exited)))
 
 (defun wait-while-transition ()
   ;; needed for evtl. recursive calls
-  (x:while (q< |busy| *qml-main*)
+  (x:while (q< |busy| ui:*main*)
     (qsleep 0.1)))
 
 (defun query-dialog (query)
   (unless (x:empty-string query)
-    (q> |text| *qml-query-text* (string-trim '(#\Newline) query)))
-  (q! |clear| *qml-query-input*)
+    (q> |text| ui:*query-text* (string-trim '(#\Newline) query)))
+  (q! |clear| ui:*query-input*)
   (wait-while-transition)
   (push-dialog :query)
-  (q! |forceActiveFocus| *qml-query-input*)
+  (q! |forceActiveFocus| ui:*query-input*)
   (|show| (|inputMethod.QGuiApplication|)) ; needed on recursive calls
   (wait-for-closed)
   (pop-dialog)
   (qlater (lambda () (editor:ensure-focus :show)))
-  (q< |text| *qml-query-input*))
+  (q< |text| ui:*query-input*))
 
 (defun append-debug-output (text color bold)
-  (js *qml-debug-model* "addBlock(~S, ~S, ~A)"
+  (js ui:*debug-model* "addBlock(~S, ~S, ~A)"
       text
       color
       (js-arg bold)))
 
 (defun debug-dialog (messages)
-  (q! |clear| *qml-debug-model*)
-  (q> |text| *qml-debug-input* ":q")
+  (q! |clear| ui:*debug-model*)
+  (q> |text| ui:*debug-input* ":q")
   (dolist (text/color messages)
     (let* ((text (string-trim '(#\Newline) (car text/color)))
            (color (cdr text/color))
@@ -70,12 +60,12 @@
       (append-debug-output text color bold)))
   (wait-while-transition)
   (push-dialog :debug)
-  (q! |forceActiveFocus| *qml-debug-input*)
-  (qsingle-shot 500 (lambda () (q! |positionViewAtEnd| *qml-debug-text*)))
+  (q! |forceActiveFocus| ui:*debug-input*)
+  (qsingle-shot 500 (lambda () (q! |positionViewAtEnd| ui:*debug-text*)))
   (wait-for-closed)
   (pop-dialog)
   (qlater (lambda () (editor:ensure-focus :show)))
-  (q< |text| *qml-debug-input*))
+  (q< |text| ui:*debug-input*))
 
 (let ((exited t))
   (defun wait-for-closed ()
@@ -98,13 +88,13 @@
     (setf *callback* callback)
     ;; force update
     (qlet ((none "QUrl")
-           (curr (q< |folder| *qml-folder-model*)))
+           (curr (q< |folder| ui:*folder-model*)))
       (dolist (folder (list none curr))
-        (q> |folder| *qml-folder-model* folder)))
-    (q> |editMode| *qml-file-browser* nil)
+        (q> |folder| ui:*folder-model* folder)))
+    (q> |editMode| ui:*file-browser* nil)
     (push-dialog :file)
     (when focus
-      (qsingle-shot 500 (lambda () (q! |forceActiveFocus| *qml-path*))))))
+      (qsingle-shot 500 (lambda () (q! |forceActiveFocus| ui:*path*))))))
 
 (defun directory-p (path)
   (qlet ((info "QFileInfo(QString)" path))
@@ -153,4 +143,4 @@
     (qlet ((url "QUrl(QString)" (if (x:ends-with "/" path*)
                                     path*
                                     (x:cc path* "/"))))
-      (q> |folder| *qml-folder-model* url))))
+      (q> |folder| ui:*folder-model* url))))

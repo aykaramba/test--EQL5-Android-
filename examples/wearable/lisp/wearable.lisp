@@ -2,9 +2,6 @@
 
 (qrequire :quick)
 
-(defvar *qml-echo*      "echo")
-(defvar *qml-echo-anim* "echo_anim")
-
 (defun to-rad (a)
   (/ (* pi a) 180))
 
@@ -44,12 +41,12 @@
   (let ((ch (char text 0)))
     ;; animation
     (unless (string= "blah" text)
-      (q! |stop| *qml-echo-anim*)
-      (q> |text| *qml-echo* text)
-      (q> |color| *qml-echo* (or color
+      (q! |stop| ui:*echo-anim*)
+      (q> |text| ui:*echo* text)
+      (q> |color| ui:*echo* (or color
                                  (if (find ch "C=") "lightpink")
                                  "white"))
-      (q! |start| *qml-echo-anim*))
+      (q! |start| ui:*echo-anim*))
     ;; action
     (if (= 1 (length text))
         (x:if-it (position ch "+-×÷")

@@ -107,38 +107,6 @@
 
 (export 'ensure-android-permission)
 
-;; update app
-
-(defvar *qml-folder-model* "folder_model")
-
-(let (name-filters)
-  (defun install-update (&optional from)
-    "Copies new version of 'libqtapp.so' in 'update/' directory. After restart of the app, the new version will be used."
-    (if from
-        (do-install-update from)
-        (progn
-          (unless name-filters
-            (setf name-filters (qml:qml-get *qml-folder-model* "nameFilters")))
-          (qml:qml-set *qml-folder-model* "nameFilters" (list "*.so"))
-          (funcall (sym 'get-file-name :dialogs)
-                   (lambda () (do-install-update (symbol-value (sym '*file-name* :dialogs))))))))
-  (defun do-install-update (from)
-    (unless (x:empty-string from)
-      (let ((to "update/libqtapp.so"))
-        (ensure-directories-exist to)
-        (when (probe-file to)
-          (delete-file to))
-        (if (|copy.QFile| from to)
-            (when (= |QMessageBox.Apply|
-                     (|question.QMessageBox| nil "Update" "Update installed successfully.<br><br>Apply update, <b>restarting</b> the app now?"
-                                             (logior |QMessageBox.Apply| |QMessageBox.Cancel|)))
-              (! "restartApp" (:qt *c-bridge*)) ; see ../build/main.h'
-              (qquit))
-            (qmsg "<b>Error</b> copying the update."))))
-    (qml:qml-set *qml-folder-model* "nameFilters" name-filters))) ; reset (must stay here)
-
-(export 'install-update)
-
 ;; shell
 
 (defvar *output* nil)

@@ -22,11 +22,6 @@
 (defvar *decimals*  nil)
 (defvar *operation*)
 
-(defvar *qml-float*    "float")
-(defvar *qml-real-num* "real_num")
-(defvar *qml-real-den* "real_den")
-(defvar *qml-blah*     "blah")
-
 (defun error-to-string (err)
   (let ((str (string-trim "#<a >" (write-to-string err :case :downcase))))
     (x:if-it (search "0x" str :from-end t)
@@ -47,12 +42,12 @@
              (when (<= (length str) 14)
                str))))
     (x:when-it (funcall-protect (lambda (x) (float x *precision*)) n)
-      (q> |text| *qml-float* (princ-to-string x:it))
+      (q> |text| ui:*float* (princ-to-string x:it))
       (let ((s-num (str (numerator n)))
             (s-den (str (denominator n))))
-        (q> |text| *qml-real-num* (or (and s-den s-num) "-"))
-        (q> |text| *qml-real-den* (or (and s-num s-den) "-")))
-      (q> |enabled| *qml-blah* (= 1 (denominator n))))))
+        (q> |text| ui:*real-num* (or (and s-den s-num) "-"))
+        (q> |text| ui:*real-den* (or (and s-num s-den) "-")))
+      (q> |enabled| ui:*blah* (= 1 (denominator n))))))
 
 (defun clear-display ()
   (setf *value1* 0

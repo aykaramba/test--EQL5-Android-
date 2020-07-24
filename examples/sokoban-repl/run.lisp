@@ -1,6 +1,7 @@
 (load "lisp/3rd-party/sokoban")
 (load "lisp/3rd-party/my-levels")
 (load "lisp/qml-lisp")
+(load "lisp/ui-vars")
 (load "lisp/eval")
 (load "lisp/thread-safe")
 (load "lisp/sokoban")

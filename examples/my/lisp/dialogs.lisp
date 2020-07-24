@@ -11,25 +11,21 @@
 (defvar *file-name* nil)
 (defvar *callback*  nil)
 
-(defvar *qml-main*         "main")         ; StackView
-(defvar *qml-file-browser* "file_browser")
-(defvar *qml-folder-model* "folder_model")
-
-;; '(js *qml-main* ...)': see JS functions in '../qml/*.qml'
+;; '(js ui:*main* ...)': see JS functions in '../qml/*.qml'
 
 (defun push-dialog (name)
-  (js *qml-main* "push~ADialog()" (string-capitalize name)))
+  (js ui:*main* "push~ADialog()" (string-capitalize name)))
 
 (defun pop-dialog ()
   "Pops the currently shown dialog, returning T if there was a dialog to pop."
   (prog1
-      (> (q< |depth| *qml-main*) 1)
-    (js *qml-main* "popDialog()")
+      (> (q< |depth| ui:*main*) 1)
+    (js ui:*main* "popDialog()")
     (exited)))
 
 (defun wait-while-transition ()
   ;; needed for evtl. recursive calls
-  (x:while (q< |busy| *qml-main*)
+  (x:while (q< |busy| ui:*main*)
     (qsleep 0.1)))
 
 (let ((exited t))
@@ -53,9 +49,9 @@
     (setf *callback* callback)
     ;; force update
     (qlet ((none "QUrl")
-           (curr (q< |folder| *qml-folder-model*)))
+           (curr (q< |folder| ui:*folder-model*)))
       (dolist (folder (list none curr))
-        (q> |folder| *qml-folder-model* folder)))
+        (q> |folder| ui:*folder-model* folder)))
     (push-dialog :file)))
 
 (defun directory-p (path)
@@ -100,4 +96,4 @@
     (qlet ((url "QUrl(QString)" (if (x:ends-with "/" path*)
                                     path*
                                     (x:cc path* "/"))))
-      (q> |folder| *qml-folder-model* url))))
+      (q> |folder| ui:*folder-model* url))))

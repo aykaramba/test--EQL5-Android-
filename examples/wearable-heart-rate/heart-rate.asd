@@ -3,7 +3,7 @@
 (defsystem :heart-rate
   :serial t
   :components ((:file "lisp/qml-lisp")
-               (:file "lisp/eval")
+               (:file "lisp/ui-vars")
                (:file "lisp/thread-safe")
                (:file "package")
                (:file "lisp/ini")

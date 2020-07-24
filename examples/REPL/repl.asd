@@ -8,6 +8,7 @@
                :cl-ppcre
                :iterate)
   :components ((:file "lisp/qml-lisp")
+               (:file "lisp/ui-vars")
                (:file "package")
                (:file "lisp/ini")
                (:file "lisp/data/lisp-keywords")

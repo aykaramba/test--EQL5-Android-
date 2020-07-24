@@ -7,5 +7,5 @@
 
 (q> |font| "edit" *code-font*)
 (q> |font| "command" *code-font*)
-(q> |fontSize| *qml-output-view* (|pointSize| *code-font*))
+(q> |fontSize| "output" (|pointSize| *code-font*))
 

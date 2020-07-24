@@ -8,7 +8,7 @@
   
 (in-package :game-logic)
 
-(defvar *board* "board")
+(defvar *board* ui:*board*)
 
 ;;; utils
 
@@ -28,7 +28,7 @@
 ;;; game
 
 (defun tic-tac-clicked (index)
-  (when (and (q< |running| "game")
+  (when (and (q< |running| ui:*game*)
              (can-play-at-pos index))
     (unless (make-move index "X")
       (computer-turn))))
@@ -51,26 +51,26 @@
     (return-from winner t)))
 
 (defun restart-game ()
-  (q> |visible| "message_display" nil)
-  (q> |running| "game" t)
+  (q> |visible| ui:*message-display* nil)
+  (q> |running| ui:*game* t)
   (dotimes (i 9)
     (set-cell-state i "")))
 
 (defun make-move (pos player)
-  (let ((*board* "board"))
+  (let ((*board* ui:*board*))
     (set-cell-state pos player)
     (when (winner)
       (game-finished (x:cc player " wins"))
       t)))
 
 (defun can-play-at-pos (pos)
-  (let ((*board* "board"))
+  (let ((*board* ui:*board*))
     (empty-cell pos)))
 
 (defun computer-turn ()
   (qsleep 1/7)
   (let ((r (random 10)))
-    (if (< r (q< |difficulty| "game"))
+    (if (< r (q< |difficulty| ui:*game*))
         (smart-ai)
         (random-ai))))
 
@@ -133,6 +133,6 @@
           (make-move choice "O")))))
 
 (defun game-finished (message)
-  (q> |text| "message_display" message)
-  (q> |visible| "message_display" t)
-  (q> |running| "game" nil))
+  (q> |text| ui:*message-display* message)
+  (q> |visible| ui:*message-display* t)
+  (q> |running| ui:*game* nil))

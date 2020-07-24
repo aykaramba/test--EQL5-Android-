@@ -5,12 +5,6 @@
 (defvar *max-x* nil)
 (defvar *max-y* nil)
 
-(defvar *qml-main*    "main")
-(defvar *qml-accel*   "accel")
-(defvar *qml-compass* "compass")
-(defvar *qml-bubble*  "bubble")
-(defvar *qml-azimuth* "azimuth")
-
 (si::trap-fpe t nil) ; ignore floating point overflows
 
 ;; we use a single shot timer for the sensor read interval, so we are
@@ -19,11 +13,11 @@
 ;; some cases)
 
 (defun ini ()
-  (setf *max-x* (- (q< |width| *qml-main*)  (q< |width| *qml-bubble*))
-        *max-y* (- (q< |height| *qml-main*) (q< |height| *qml-bubble*)))
-  (when (q< |active| *qml-accel*)   ; don't start if sensor isn't present
+  (setf *max-x* (- (q< |width| ui:*main*)  (q< |width| ui:*bubble*))
+        *max-y* (- (q< |height| ui:*main*) (q< |height| ui:*bubble*)))
+  (when (q< |active| ui:*accel*)   ; don't start if sensor isn't present
     (move-bubble))
-  (when (q< |active| *qml-compass*) ; don't start if sensor isn't present
+  (when (q< |active| ui:*compass*) ; don't start if sensor isn't present
     (display-azimuth)))
 
 ;;; accelerometer
@@ -50,7 +44,7 @@
   ;; (Q>); for this reason you can't have e.g. animations attached to the
   ;; 'bubble' item; if you need animations etc. on the 'bubble' item, use the
   ;; (slower) QML-SET (Q>)
-  (when (find-quick-item *qml-accel*)     ; needed for QML reloading
+  (when (find-quick-item ui:*accel*)     ; needed for QML reloading
     (let ((x (qget *accel-reading* "x"))  ; fastest way to read sensor data
           (y (qget *accel-reading* "y"))
           (z (qget *accel-reading* "z")))
@@ -58,7 +52,7 @@
                (- (* +const+ (atan (/ y (sqrt (+ (* x x) (* z z))))))))
              (roll ()
                (- (* +const+ (atan (/ x (sqrt (+ (* y y) (* z z)))))))))
-        (let* ((bubble (find-quick-item *qml-bubble*))
+        (let* ((bubble (find-quick-item ui:*bubble*))
                (new-x (+ (|x| bubble) (/ (roll) 10)))
                (new-y (- (|y| bubble) (/ (pitch) 10))))
           ;; direct/fast function calls (will not trigger eventual animations)
@@ -79,8 +73,8 @@
                                 "singleShot" t))
     (qconnect *compass-timer* "timeout()" 'display-azimuth))
   ;; not speed optimized (long interval)
-  (q> |text| *qml-azimuth*
-      (princ-to-string (round* (q< |reading.azimuth| *qml-compass*))))
+  (q> |text| ui:*azimuth*
+      (princ-to-string (round* (q< |reading.azimuth| ui:*compass*))))
   (|start| *compass-timer*))
 
 ;;; interrupt timers

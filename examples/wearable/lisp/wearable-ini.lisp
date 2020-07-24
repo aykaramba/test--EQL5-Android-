@@ -3,7 +3,6 @@
 (qrequire :quick)
 
 (defun start ()
-  (eval:ini)
   (qml:ini-quick-view "qml/wearable.qml")
   (qconnect qml:*quick-view* "statusChanged(QQuickView::Status)" ; for reloading
             (lambda (status)
@@ -17,13 +16,11 @@
   (qlater 'keep-screen-on)
   (qsingle-shot 1000 'load-ip))
 
-(defvar *qml-remote-ip* "remote_ip")
-
 (defun set-reload-url (ip.4)
   (setf *reload-url* (format nil "http://192.168.1.~A:8080/" ip.4)))
 
 (defun save-ip ()
-  (x:when-it (q< |currentIndex| *qml-remote-ip*)
+  (x:when-it (q< |currentIndex| ui:*remote-ip*)
     (with-open-file (s "ip.4" :direction :output :if-exists :supersede)
       (write-line (princ-to-string x:it) s))
     (set-reload-url x:it)))
@@ -34,7 +31,7 @@
   (set-reload-url (if (probe-file "ip.4")
                       (with-open-file (s "ip.4")
                         (let ((str (read-line s)))
-                          (q> |currentIndex| *qml-remote-ip*
+                          (q> |currentIndex| ui:*remote-ip*
                               (or (ignore-errors (parse-integer str)) 0))
                           str))
                       "0")))

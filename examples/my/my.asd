@@ -5,6 +5,7 @@
   ;; just here as an example for integrating Quicklisp libraries
   :depends-on (:iterate)
   :components ((:file "lisp/qml-lisp")
+               (:file "lisp/ui-vars")
                (:file "lisp/eval")
                (:file "lisp/thread-safe")
                (:file "package")

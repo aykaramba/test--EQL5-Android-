@@ -31,13 +31,6 @@
 (defvar *undo-stack*    nil)
 (defvar *level-changed* nil)
 
-(defvar *qml-repl-container* "repl_container")
-(defvar *qml-level*          "level")
-(defvar *qml-zoom-board-in*  "zoom_board_in")
-(defvar *qml-zoom-board-out* "zoom_board_out")
-(defvar *qml-rotate-player*  "rotate_player")
-(defvar *qml-wiggle-box*     "wiggle_box")
-
 (setf qml:*quick-view* (qnew "QQuickView"))
 
 (defun qml-component (file)
@@ -54,10 +47,10 @@
   (qml:find-quick-item "board"))
 
 (defun level ()
-  (floor (q< |value| *qml-level*)))
+  (floor (q< |value| ui:*level*)))
 
 (defun set-level (index)
-  (q> |value| *qml-level* index))
+  (q> |value| ui:*level* index))
 
 (defun assoc* (item alist)
   (cdr (assoc item alist)))
@@ -163,9 +156,9 @@
                                (+ (if (eql :next direction/index) 1 -1)
                                   (level)))))))
     (when (/= level (level))
-      (queued (q> |running| *qml-zoom-board-out* t)
+      (queued (q> |running| ui:*zoom-board-out* t)
               (set-level level) ; will call SET-MAZE from QML
-              (q> |running| *qml-zoom-board-in* t))))
+              (q> |running| ui:*zoom-board-in* t))))
   (setf *level-changed* t)
   (level))
 
@@ -270,8 +263,8 @@
   t)
 
 (defun final-animation ()
-  (queued (q> |running| *qml-rotate-player* t)
-          (q>* |running| *qml-wiggle-box* t)))
+  (queued (q> |running| ui:*rotate-player* t)
+          (q>* |running| ui:*wiggle-box* t)))
 
 (defun connect ()
   (flet ((pressed (item function)
@@ -302,7 +295,7 @@
   ;; soko
   (setf sokoban:*move-hook* 'move-item
         sokoban:*undo-hook* 'add-undo-step)
-  (q> |to| *qml-level* (1- (length *my-mazes*)))
+  (q> |to| ui:*level* (1- (length *my-mazes*)))
   (set-maze)
   ;; show help
   (qlater (lambda () (eval:eval-in-thread "(help)" nil))))
@@ -311,13 +304,13 @@
 
 (defun show-repl (show) ; called from QML
   (when show
-    (q> |opacity| *qml-repl-container* 0)
-    (q> |visible| *qml-repl-container* t))
+    (q> |opacity| ui:*repl-container* 0)
+    (q> |visible| ui:*repl-container* t))
   (dotimes (n 10)
-    (q> |opacity| *qml-repl-container* (/ (if show (1+ n) (- 9 n)) 10))
+    (q> |opacity| ui:*repl-container* (/ (if show (1+ n) (- 9 n)) 10))
     (qsleep 0.015))
   (unless show
-    (q> |visible| *qml-repl-container* nil)))
+    (q> |visible| ui:*repl-container* nil)))
 
 (defun reload-qml (&optional (url "http://localhost:8080/"))
   ;; please see README-1.md in REPL example
@@ -333,4 +326,4 @@
   (connect)
   (let ((*no-delete* t))
     (set-maze))
-  (q> |to| *qml-level* (1- (length *my-mazes*))))
+  (q> |to| ui:*level* (1- (length *my-mazes*))))

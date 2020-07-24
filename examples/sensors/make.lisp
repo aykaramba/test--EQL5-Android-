@@ -6,6 +6,7 @@
 (in-package :eql-user)
 
 (defparameter *files* '("lisp/qml-lisp"
+                        "lisp/ui-vars"
                         "lisp/eval"
                         "lisp/thread-safe"
                         "package"

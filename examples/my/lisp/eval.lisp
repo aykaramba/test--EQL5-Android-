@@ -15,11 +15,6 @@
 (defvar **              nil)
 (defvar ***             nil)
 
-(defvar *qml-repl-input*   "repl_input")
-(defvar *qml-repl-output*  "repl_output")
-(defvar *qml-flick-output* "flick_output")
-(defvar *qml-progress*     "progress")
-
 (defun ini ()
   (ini-streams))
 
@@ -70,7 +65,7 @@
             (setf *** ** ** * * (first vals))
             (update-output)
             (append-output (format nil "~{~S~^~%~}" vals) *color-values*))
-          (q! |clear| *qml-repl-input*)
+          (q! |clear| ui:*repl-input*)
           (history-add str))
       (condition (c)
         (show-error c color))))
@@ -79,7 +74,7 @@
 (defun eval-exited ()
   (update-output)
   (show-progress-bar nil)
-  (q> |contentX| *qml-flick-output* 0))
+  (q> |contentX| ui:*flick-output* 0))
 
 (defun show-error (error color)
   (let ((e1 (prin1-to-string error))
@@ -89,8 +84,8 @@
       (append-output e2 color))))
 
 (defun show-progress-bar (&optional (show t))
-  (q> |enabled| *qml-progress* show)
-  (q> |visible| *qml-progress* show))
+  (q> |enabled| ui:*progress* show)
+  (q> |visible| ui:*progress* show))
 
 ;;; output
 
@@ -99,8 +94,8 @@
     (unless (x:empty-string chunk)
       (let ((text (x:string-substitute "<br>" (string #\Newline) (qescape chunk))))
         ;; "insert" is cleaner with formatting than "append"
-        (q! |insert| *qml-repl-output*
-            (q< |length| *qml-repl-output*)
+        (q! |insert| ui:*repl-output*
+            (q< |length| ui:*repl-output*)
             (format nil "<pre><font face='~A'>~A</font></pre>"
                     #+android "Droid Sans Mono"
                     #-android "Monospace"
@@ -112,11 +107,11 @@
                                                     error-text
                                                     text))
                              text))))
-      (q> |cursorPosition| *qml-repl-output*
-          (q< |length| *qml-repl-output*)))))
+      (q> |cursorPosition| ui:*repl-output*
+          (q< |length| ui:*repl-output*)))))
 
 (defun append-output (text &optional (color "white"))
-  (q! |append| *qml-repl-output*
+  (q! |append| ui:*repl-output*
       (format nil "<pre><font face='~A' color='~A'>~A</font></pre>"
               #+android "Droid Sans Mono"
               #-android "Monospace"
@@ -174,6 +169,6 @@
                                 (max (1- *history-index*) 0)
                                 (min (1+ *history-index*) (1- (length *history*)))))
       (let ((text (aref *history* *history-index*)))
-        (q> |text| *qml-repl-input* text)
-        (q> |cursorPosition| *qml-repl-input*
+        (q> |text| ui:*repl-input* text)
+        (q> |cursorPosition| ui:*repl-input*
             (- (length text) (if (x:ends-with ")" text) 1 0)))))))

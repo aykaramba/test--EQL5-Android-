@@ -143,9 +143,9 @@
 
 ;; shell
 
-(defvar *output* nil)
+(defvar *shell-output* nil)
 
-(export '*output*)
+(export '*shell-output*)
 
 (defun shell (command)
   "Run shell commands; example:
@@ -159,7 +159,7 @@
         (read-sequence str s)
         (fresh-line)
         (princ str)
-        (setf *output* (x:split (string-trim '(#\Newline) str) #\Newline))))
+        (setf *shell-output* (x:split (string-trim '(#\Newline) str) #\Newline))))
     (delete-file tmp))
   (values))
 
@@ -182,7 +182,7 @@
                                   ~% :c                           ; clear output window~
                                   ~% :k                           ; kill eval thread~
                                   ~% *                            ; copy to clipboard~
-                                  ~% (shell \"df -h\")              ; see *output*~
+                                  ~% (shell \"df -h\")              ; see *shell-output*~
                                   ~%~
                                   ~% * tap and hold to select/copy/paste/eval s-exp (e.g. on 'defun')~
                                   ~% * tap and hold cursor buttons to move to beginning/end of line/file~

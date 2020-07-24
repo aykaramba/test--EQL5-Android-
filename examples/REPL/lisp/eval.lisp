@@ -24,9 +24,6 @@
 
 (defvar eql::*reloading-qml*     nil)
 
-(defvar *qml-eval*     "eval")
-(defvar *qml-progress* "progress")
-
 (defun ini (&key output query-dialog debug-dialog)
   (setf *gui-output*       output
         *gui-query-dialog* query-dialog
@@ -119,12 +116,12 @@
     (set-eval-state nil)))
 
 (defun show-progress-bar (&optional (show t))
-  (q> |enabled| *qml-progress* show)
-  (q> |visible| *qml-progress* show))
+  (q> |enabled| ui:*progress* show)
+  (q> |visible| ui:*progress* show))
 
 (defun set-eval-state (evaluating)
   (unless eql::*reloading-qml*
-    (q> |enabled| *qml-eval*
+    (q> |enabled| ui:*eval*
         (if (find-package :swank) t (not evaluating)))
     (show-progress-bar evaluating)))
 

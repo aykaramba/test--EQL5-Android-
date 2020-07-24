@@ -17,17 +17,15 @@
 
 ;;; REPL
 
-(defvar *qml-repl* "repl_container")
-
 (defun show-repl (show) ; called from QML
   (when show
-    (q> |opacity| *qml-repl* 0)
-    (q> |visible| *qml-repl* t))
+    (q> |opacity| ui:*repl-container* 0)
+    (q> |visible| ui:*repl-container* t))
   (dotimes (n 10)
-    (q> |opacity| *qml-repl* (/ (if show (1+ n) (- 9 n)) 10))
+    (q> |opacity| ui:*repl-container* (/ (if show (1+ n) (- 9 n)) 10))
     (qsleep 0.015))
   (unless show
-    (q> |visible| *qml-repl* nil)))
+    (q> |visible| ui:*repl-container* nil)))
 
 (defvar *reload-url* "http://localhost:8080/")
 

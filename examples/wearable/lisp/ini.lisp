@@ -89,7 +89,7 @@
       (mp:process-run-function
        "SLIME-listener"
        (lambda () (swank/create-server interface port dont-close style))))
-  (qml:q> |text| "swank" interface)
+  (qml:q> |text| ui:*swank* interface)
   (qlater (lambda () (in-package :watch))))
 
 (defun ip-string ()
