@@ -209,7 +209,8 @@
 ;;; ini
 
 (defun ini-quick-view (file)
-  (setf *quick-view* (qnew "QQuickView"))
+  (unless *quick-view*
+    (setf *quick-view* (qnew "QQuickView")))
   ;; special settings for mobile, taken from Qt example
   (let ((env (ext:getenv "QT_QUICK_CORE_PROFILE")))
     (when (and (stringp env)

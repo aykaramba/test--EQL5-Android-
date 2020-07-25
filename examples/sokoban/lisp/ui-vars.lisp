@@ -42,3 +42,4 @@
 (defparameter *zoom-board-out* "zoom_board_out") ; ScaleAnimator       "qml/sokoban.qml"
 (defparameter *wiggle-box*     "wiggle_box")     ; SequentialAnimation "qml/items/box2.qml"
 (defparameter *level*          "level")          ; Slider              "qml/sokoban.qml"
+

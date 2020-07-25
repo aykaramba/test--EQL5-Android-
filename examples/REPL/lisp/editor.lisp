@@ -75,6 +75,7 @@
 
 (defvar *qml-document-edit*    nil)
 (defvar *qml-document-command* nil)
+
 (defmacro enum (&rest names/values)
   `(progn
      ,@(mapcar (lambda (n/v) `(defconstant ,(car n/v) ,(cdr n/v)))
