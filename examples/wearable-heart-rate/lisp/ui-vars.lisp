@@ -24,3 +24,4 @@
 (defparameter *accuracy*   "accuracy")   ; Text                "qml/ext/HeartRate.qml"
 (defparameter *heart-rate* "heart_rate") ; Text                "qml/ext/HeartRate.qml"
 (defparameter *remote-ip*  "remote_ip")  ; Tumbler             "qml/ext/Swank.qml"
+

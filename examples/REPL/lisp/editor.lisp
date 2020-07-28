@@ -1014,11 +1014,6 @@
 
 (defvar *menu-timer* nil)
 
-(defvar ui:*hide-buttons-top*   "hide_buttons_top")
-(defvar ui:*hide-buttons-right* "hide_buttons_right")
-(defvar ui:*buttons-top*        "buttons_top")
-(defvar ui:*buttons-right*      "buttons_right")
-
 (defun start-menu-timer ()
   (unless *menu-timer*
     (setf *menu-timer* (qnew "QTimer" "singleShot" t))
@@ -1040,10 +1035,10 @@
              (connect name "pressed()" function))
            (press-and-hold (name function)
              (connect name "pressAndHold()" function)))
-    (pressed "up"       (lambda () (arrow-pressed :up)))
-    (pressed "down"     (lambda () (arrow-pressed :down)))
-    (pressed "left"     (lambda () (arrow-pressed :left)))
-    (pressed "right"    (lambda () (arrow-pressed :right)))
+    (pressed "up"    (lambda () (arrow-pressed :up)))
+    (pressed "down"  (lambda () (arrow-pressed :down)))
+    (pressed "left"  (lambda () (arrow-pressed :left)))
+    (pressed "right" (lambda () (arrow-pressed :right)))
     (press-and-hold "up"    (lambda () (arrow-helt :up)))
     (press-and-hold "down"  (lambda () (arrow-helt :down)))
     (press-and-hold "left"  (lambda () (arrow-helt :left)))
