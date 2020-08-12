@@ -37,7 +37,7 @@ StackView {
 
     Rectangle {
         id: mainRect
-        color: "lightcyan"
+        color: "lavender"
 
         Ext.Repl {}
 

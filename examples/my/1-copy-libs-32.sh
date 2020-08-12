@@ -26,6 +26,10 @@ cp $ECL_ANDROID_32/lib/ecl-20.4.24/*.fas       android-sources/assets/lib/
 cp $ECL_ANDROID_32/lib/ecl-20.4.24/*.doc       android-sources/assets/lib/
 cp $ECL_ANDROID_32/lib/ecl-20.4.24/encodings/* android-sources/assets/lib/encodings/
 
+# for developing
+mkdir -p android-sources/assets/lib/lisp
+cp lisp/run.lisp android-sources/assets/lib/lisp/
+
 # strip
 
 $ANDROID_NDK_TOOLCHAIN/bin/arm-linux-androideabi-strip android-sources/assets/lib/*.fas

@@ -35,13 +35,19 @@
     :done))
 
 (defun ini ()
-  (ext:install-bytecodes-compiler)
-  (let ((.eclrc ".eclrc"))
-    (if (probe-file .eclrc)
-        (load .eclrc)
-        (touch-file .eclrc)))
-  (unless (probe-file ".eql5-ini")
-    (qlater 'post-install)))
+  (flet ((load-run () ; for developing
+           (load "lisp/run")))
+    (ext:install-bytecodes-compiler)
+    (let ((.eclrc ".eclrc"))
+      (if (probe-file .eclrc)
+          (load .eclrc)
+          (touch-file .eclrc)))
+    (if (probe-file ".eql5-ini")
+        (qlater (lambda () (load-run))) ; LAMBDA needed to capture local function
+        (qlater (lambda ()
+                  (post-install)
+                  (shell (x:cc "chmod 664 lisp/run.lisp"))
+                  (load-run))))))
 
 ;; Quicklisp setup (stolen from 'ecl-android')
 

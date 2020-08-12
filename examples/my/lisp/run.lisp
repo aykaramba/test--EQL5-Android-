@@ -1,0 +1,15 @@
+;;; for developing apps using the 'CL myApp' APK, without installing dev tools;
+;;; this file will be loaded on startup
+
+(in-package :eql)
+
+(defun ui ()
+  (let ((qml "qml/my.qml"))
+    (when (probe-file qml)
+      (|clearComponentCache| (|engine| qml:*quick-view*))
+      (|setSource| qml:*quick-view* (|fromLocalFile.QUrl| qml)))))
+
+(export 'ui)
+
+(ui)
+
