@@ -35,8 +35,8 @@
     :done))
 
 (defun ini ()
-  (flet ((load-run () ; for developing
-           (load "lisp/run")))
+  (flet ((load-run () ; for developing, see 'sync.sh'
+           #+android (load "lisp/run")))
     (ext:install-bytecodes-compiler)
     (let ((.eclrc ".eclrc"))
       (if (probe-file .eclrc)
