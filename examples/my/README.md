@@ -5,6 +5,8 @@ Explaining this example in one sentence could be:
 
 #### Sketching an android app without installing the (gigantic) dev tools
 
+(see also [mock-up android apps without installing dev tools](https://www.lights-of-holiness.eu/cl-repl/blog.htm))
+
 So, this is just a basic skeleton for interactively developing android apps:
 it's perfect for playing around, without installing some GB of development
 tools first...
