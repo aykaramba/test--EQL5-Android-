@@ -11,5 +11,8 @@
 
 (export 'ui)
 
-(ui)
+(progn
+  (ui)
+  (x:when-it (probe-file "lisp/ui-vars")
+    (load x:it)))
 
