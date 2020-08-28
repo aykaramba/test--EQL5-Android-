@@ -16,3 +16,5 @@
   (x:when-it (probe-file "lisp/ui-vars")
     (load x:it)))
 
+;; this will start Swank in the background every time you restart the app
+;;(defvar %once-only% (mp:process-run-function :swank 'start-swank))
