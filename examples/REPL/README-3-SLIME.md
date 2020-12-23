@@ -55,7 +55,7 @@ It will tell you the IP address of your device.
 * on the android REPL, run:
 
 ```
-  (start-swank :loopback "127.0.0.1")
+  (start-swank :interface "127.0.0.1")
 ```
 
 * on the PC, create the ssh tunnel, using the IP (after `root@`) as shown in
