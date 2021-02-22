@@ -34,7 +34,8 @@ Rectangle {
             objectName: "folder_model"
             showDirsFirst: true
             showHidden: true
-            nameFilters: ["*.lisp", "*.lsp", "*.asd", "*.exp", "*.sexp", "*.fas", "*.fasb", "*.fasc", ".eclrc", ".eql5-lisp-repl-history"]
+            nameFilters: ["*.lisp", "*.lsp", "*.qml", "*.asd", "*.exp", "*.sexp",
+                          "*.fas", "*.fasb", "*.fasc", ".eclrc", ".eql5-lisp-repl-history"]
         }
 
         header: Rectangle {

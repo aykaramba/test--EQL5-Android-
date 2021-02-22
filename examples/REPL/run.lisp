@@ -2,6 +2,7 @@
 
 (load "dependencies")
 (load "lisp/qml-lisp")
+(load "lisp/qml-component")
 (load "lisp/ui-vars")
 (load "package")
 (load "lisp/ini")

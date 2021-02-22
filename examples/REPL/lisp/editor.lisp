@@ -785,12 +785,16 @@
 (defun do-open-file ()
   (unless (x:empty-string dialogs:*file-name*)
     (if (probe-file dialogs:*file-name*)
-        (if (x:starts-with "fas" (pathname-type dialogs:*file-name*))
-            (qsingle-shot 150 (lambda () (eval* (format nil "(load ~S)" dialogs:*file-name*)))) ; wait for dialog to be hidden
-            (progn
-              (setf *file* dialogs:*file-name*)
-              (q> |text| ui:*edit* (read-file *file*))
-              (reset-line-count)))
+        (let ((file-type (pathname-type dialogs:*file-name*)))
+          (cond ((x:starts-with "fas" file-type)
+                 (qsingle-shot 150 (lambda ()
+                                     (eval* (format nil "(load ~S)" dialogs:*file-name*))))) ; wait for dialog to be hidden
+                ((string= "qml" file-type)
+                 (qml-item-from-file dialogs:*file-name*))
+                (t
+                 (setf *file* dialogs:*file-name*)
+                 (q> |text| ui:*edit* (read-file *file*))
+                 (reset-line-count))))
         (qmsg (format nil "File does not exist:~%~%~S" dialogs:*file-name*))))
   (qsingle-shot 250 (lambda () (q! |forceActiveFocus| ui:*edit*))))
 
