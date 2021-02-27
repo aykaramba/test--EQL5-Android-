@@ -20,6 +20,6 @@
 
 (progn
   (apply-colors)
-  (q! |clear| *qml-output*)
+  (q! |clear| ui:*output-model*)
   (values))
 
