@@ -808,7 +808,7 @@
              (write-sequence (q< |text| ui:*edit*) s)
              (|clearUndoRedoStacks| *qml-document-edit*))
            t)
-    (qmsg (format nil "File not saved. Please esnure you have write permissions in:~%~%~S" file))))
+    (qmsg (format nil "File not saved. Please ensure you have write permissions in:~%~%~S" file))))
 
 (defun confirm-dialog (title text &optional (ok-button |QMessageBox.Yes|))
   (= ok-button

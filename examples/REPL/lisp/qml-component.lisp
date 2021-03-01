@@ -5,11 +5,16 @@
 
 (defvar *qml-component* nil)
 (defvar *qml-instance*  nil)
+(defvar *qml-file*      nil)
 
 (defun component-instance (component)
   (qt-object-? (|create| component)))
 
-(defun qml-item-from-file (file &optional (name "my"))
+(defun reload-qml-file ()
+  (qlater 'qml-item-from-file))
+
+(defun qml-item-from-file (&optional (file *qml-file*) (name "my"))
+  (setf *qml-file* file)
   (let ((engine (|engine| qml:*quick-view*)))
     (unless *qml-component*
       (setf *qml-component* (qnew "QQmlComponent(QQmlEngine*)" engine)))

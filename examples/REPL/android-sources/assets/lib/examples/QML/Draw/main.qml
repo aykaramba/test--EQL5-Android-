@@ -5,53 +5,89 @@ import EQL5 1.0
 Rectangle {
   id: main
   anchors.horizontalCenter: parent.horizontalCenter
+  y: 4
   width: canvas.width
   height: column.height
-  z: 100
   color: "lightyellow"
   border.width: 1
   border.color: "black"
-  radius: 15
+  radius: 10
   opacity: 0.7
 
   Column {
     id: column
     width: parent.width
-    spacing: 10
-    padding: 10
+    spacing: 5
+    padding: 5
 
-    Button {
-      id: close
+    Row {
       anchors.horizontalCenter: parent.horizontalCenter
-      text: "Close"
-      onClicked: main.visible = false
+      spacing: 5
+
+      Button { // reload
+        width: height
+        text: "\uf021"
+        font.family: fontAwesome.name
+        font.pixelSize: 20
+        onClicked: Lisp.call("eql:reload-qml-file")
+      }
+      Button { // minimize/maximize
+        width: height
+        text: canvas.visible ? "\uf2d1" : "\uf2d0"
+        font.family: fontAwesome.name
+        font.pixelSize: 20
+        onClicked: canvas.visible = !canvas.visible
+      }
+      Button { // close
+        width: height
+        text: "\uf00d"
+        font.family: fontAwesome.name
+        font.pixelSize: 20
+        onClicked: main.visible = false
+      }
     }
 
     Canvas {
       id: canvas
       objectName: "canvas"
       anchors.horizontalCenter: parent.horizontalCenter
-      width: 200
+      width: 195
       height: width
 
-      property var painter
+      property var ctx
 
-      function drawLine(x1, y1, x2, y2) {
-        painter.moveTo(x1, y1)
-        painter.lineTo(x2, y2)
+      // functions to be called from Lisp
+
+      function begin(color, width) {
+        ctx.beginPath()
+        ctx.strokeStyle = color
+        ctx.lineWidth = width
+      }
+
+      function end() {
+        ctx.stroke()
+      }
+
+      function line(x1, y1, x2, y2) {
+        ctx.moveTo(x1, y1)
+        ctx.lineTo(x2, y2)
+      }
+
+      function move_to(x, y) {
+        ctx.moveTo(x, y)
+      }
+
+      function line_to(x, y) {
+        ctx.lineTo(x, y)
       }
 
       onPaint: {
-        var ctx = getContext("2d")
-        painter = ctx
-        ctx.reset()
-        ctx.strokeStyle = "navy"
-        ctx.lineWidth = 2
-        ctx.translate(0, height / 2)
+        var c = getContext("2d")
+        ctx = c
+        c.reset()
+        c.translate(0, height / 2)
 
         Lisp.call("eql-user:paint")
-
-        ctx.stroke()
       }
     }
   }

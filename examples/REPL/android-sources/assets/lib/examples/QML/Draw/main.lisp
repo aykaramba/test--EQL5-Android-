@@ -14,35 +14,43 @@
 
 (defvar *canvas* "canvas")
 
-(defun draw-line (x1 y1 x2 y2)
-  (js *canvas* "drawLine(~D, ~D, ~D, ~D)"
-      (js-arg x1) (js-arg y1)
-      (js-arg x2) (js-arg y2)))
+(defun %js (fun args)
+  (js *canvas* fun
+      (x:join (mapcar 'js-arg args) #\,)))
 
-(let (x* y*)
-  (defun draw-line-to (x y)
-    (when x*
-      (draw-line x* y* x y))
-    (shiftf x* x y* y))
-  (defun reset-draw ()
-    (setf x* nil y* nil)))
+(defmacro defun-js (name)
+  `(defun ,name (&rest args)
+     (%js ,(x:cc (substitute #\_ #\- (string-downcase (symbol-name name)))
+                 "(~A)")
+          args)))
 
-(defun y (x)
-  (funcall *fun* x))
+(defun-js line)
+(defun-js move-to)
+(defun-js line-to)
+
+(defmacro with-path ((color line-width) &body body)
+  `(progn
+     (js *canvas* "begin(~S, ~D)" ,color ,line-width)
+     ,@body
+     (js *canvas* "end()")))
 
 (defun paint () ; called from QML
-  (reset-draw)
+  "Draw function graph, adapting the maximum y value to the available canvas height."
   (let* ((y-max 0)
          (w-can (q< |width| *canvas*))
          (y-can (/ (q< |height| *canvas*) 2))
          (x0 (first *range*))
          (dx (/ (- (second *range*) x0) w-can)))
-    (flet ((fun (x)
-             (- (y (+ x0 (* x dx))))))
+    (labels ((fun (x)
+               (- (funcall *fun* (+ x0 (* x dx)))))
+             (draw (x)
+               (* (/ y-can y-max) (fun x))))
       (dotimes (x w-can)
         (setf y-max (max (abs (fun x)) y-max)))
       (when *zero*
-        (draw-line 0 0 w-can 0))
-      (dotimes (x w-can)
-        (draw-line-to x (* (/ y-can y-max) (fun x)))))))
-
+        (with-path ("gray" 1)
+          (line 0 0 w-can 0)))
+      (with-path ("blue" 2)
+        (move-to 0 (draw 0))
+        (dotimes (x w-can)
+          (line-to x (draw x)))))))
