@@ -2,7 +2,7 @@
 
 (use-package :qml)
 
-;; set here both function and range    
+;; set here both function and range
 
 (defparameter *fun*
   (lambda (x)
@@ -45,12 +45,13 @@
                (- (funcall *fun* (+ x0 (* x dx)))))
              (draw (x)
                (* (/ y-can y-max) (fun x))))
-      (dotimes (x w-can)
+      (dotimes (x (1+ w-can))
         (setf y-max (max (abs (fun x)) y-max)))
       (when *zero*
         (with-path ("gray" 1)
           (line 0 0 w-can 0)))
       (with-path ("blue" 2)
         (move-to 0 (draw 0))
-        (dotimes (x w-can)
-          (line-to x (draw x)))))))
+        (dotimes (i w-can)
+          (let ((x (1+ i)))
+            (line-to x (draw x))))))))
