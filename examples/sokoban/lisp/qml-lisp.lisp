@@ -62,8 +62,11 @@
            (when (rest list)
              (write-char #\,))))
         (float
-         ;; cut off Lisp specific notations
-         (princ (string-right-trim "dl0" (princ-to-string object))))
+         ;; JS can't read 'd0' 'l0'
+         (let ((str (princ-to-string object)))
+           (x:when-it (position-if (lambda (ch) (find ch "dl")) str)
+             (setf (char str x:it) #\e))
+           (princ str)))
         (t
          (cond ((eql 't object)
                 (princ "true"))
