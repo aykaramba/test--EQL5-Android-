@@ -4,6 +4,12 @@ import QtQuick.Window 2.10
 import 'ext/' as Ext
 import EQL5 1.0
 
+// included for QML Creator only (not used here)
+import QtQuick.Layouts 1.10
+import QtQml.Models 2.10
+import QtQuick.Dialogs 1.3
+import QtSensors 5.10
+
 StackView {
     id: main
     objectName: "main"
