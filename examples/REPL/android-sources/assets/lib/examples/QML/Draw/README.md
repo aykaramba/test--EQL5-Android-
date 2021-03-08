@@ -8,14 +8,17 @@ Out of curiosity, I tried to make it faster, writing a small C++ extension in
 order to make more direct calls, avoiding both the JS interpreter and the float
 to string conversions.
 
-To my surprise, the more direct, C++ aided calls were only 3 times faster than
-the less optimized JS interpreter calls. At least consing went down to a 1/10
-of the JS involved one.
+The more direct, C++ aided calls were (in my tests) about 5 times faster than
+the less optimized JS interpreter calls, and consing went down to a 1/10 of the
+JS involved one.
 
-So, there would be room for optimization, but it's probably less than you might
-expect.
 
-Here the code that I used (see also `Qt_EQL` from eql5 desktop version):
+### Conclusion
+
+I will integrate a dynamic, fast version of direct JS calls into EQL5, because
+it's certainly worth it.
+
+Here the code that I used for testing (a simple, static version):
 
 
 ### cpp/lib.pro
