@@ -73,11 +73,11 @@ Rectangle {
         ctx.lineTo(x2, y2)
       }
 
-      function move_to(x, y) {
+      function moveTo(x, y) {
         ctx.moveTo(x, y)
       }
 
-      function line_to(x, y) {
+      function lineTo(x, y) {
         ctx.lineTo(x, y)
       }
 

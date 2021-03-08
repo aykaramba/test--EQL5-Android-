@@ -651,12 +651,9 @@
 
 (defun append-output (x &key (color *output-value-color*) bold line rich-text)
   "Prints X (of any type) to the output window. Optionally pass the following &key arguments: name of :color, T for :bold / :line (separating line) / :rich-text (text is subset of html). The ouput is printed immediately (important for longer running tasks)."
-  (js ui:*output-model* "addBlock(~S, ~S, ~A, ~A, ~A)"
-      (if (stringp x) x (prin1-to-string x))
-      color
-      (js-arg bold)
-      (js-arg line)
-      (js-arg rich-text)))
+  (qjs |addBlock| ui:*output-model*
+       (if (stringp x) x (prin1-to-string x))
+       color bold line rich-text))
 
 (eql::alias pr append-output)
 

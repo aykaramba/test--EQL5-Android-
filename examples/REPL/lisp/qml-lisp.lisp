@@ -25,6 +25,7 @@
    #:q<
    #:q>
    #:q>*
+   #:qjs
    #:paint
    #:scale
    #:reload
@@ -196,7 +197,7 @@
 ;;; JS
 
 (defun js (item/name js-format-string &rest arguments)
-  "Evaluates a JS string, with 'this' bound to either ITEM, or first object matching NAME. Arguments are passed through FORMAT."
+  "Evaluates a JS string, with 'this' bound to either ITEM, or first object matching NAME. Arguments are passed through FORMAT. Use this function instead of the (faster) QJS if you need to evaluate generic JS code."
   (qrun* (qlet ((qml-exp "QQmlExpression(QQmlContext*,QObject*,QString)"
                          (root-context)
                          (quick-item item/name)
@@ -208,6 +209,17 @@
   "To be used for arguments in function JS."
   (with-output-to-string (*standard-output*)
     (print-js-readably object)))
+
+(defun %qjs (item/name function-name &rest arguments)
+  ;; QJS-CALL is defined in EQL5, function 'ecl_fun.cpp'
+  (eql::qjs-call (quick-item item/name) function-name arguments))
+
+(defmacro qjs (function-name item/name &rest arguments)
+  "Fast and direct JS calls; max 10 arguments of type: T, NIL, INTEGER, FLOAT, STRING, (nested) LIST of mentioned types.
+  Examples:
+    (qjs |drawLine| *canvas* 0 0 100.0 100.0)
+    (qjs |drawPath| *canvas* (list (list 0 0) (list 0 10.0) (list 10.0 10.0)))"
+  `(%qjs ,item/name ,(symbol-name function-name) ,@arguments))
 
 ;;; ini
 
@@ -233,3 +245,4 @@
     (if (find platform '("qnx" "eglfs") :test 'string=)
         (|showFullScreen| *quick-view*)
         (|show| *quick-view*))))
+

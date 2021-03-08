@@ -45,10 +45,8 @@
   (q< |text| ui:*query-input*))
 
 (defun append-debug-output (text color bold)
-  (js ui:*debug-model* "addBlock(~S, ~S, ~A)"
-      text
-      color
-      (js-arg bold)))
+  (qjs |addBlock| ui:*debug-model*
+       text color bold))
 
 (defun debug-dialog (messages)
   (q! |clear| ui:*debug-model*)

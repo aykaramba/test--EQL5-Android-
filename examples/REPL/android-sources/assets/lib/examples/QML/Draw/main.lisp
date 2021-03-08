@@ -14,25 +14,20 @@
 
 (defvar *canvas* "canvas")
 
-(defun %js (fun args)
-  (js *canvas* fun
-      (x:join (mapcar 'js-arg args) #\,)))
+(defun line (x1 y1 x2 y2)
+  (qjs |line| *canvas* x1 y1 x2 y2))
 
-(defmacro defun-js (name)
-  `(defun ,name (&rest args)
-     (%js ,(x:cc (substitute #\_ #\- (string-downcase (symbol-name name)))
-                 "(~A)")
-          args)))
+(defun move-to (x y)
+  (qjs |moveTo| *canvas* x y))
 
-(defun-js line)
-(defun-js move-to)
-(defun-js line-to)
+(defun line-to (x y)
+  (qjs |lineTo| *canvas* x y))
 
 (defmacro with-path ((color line-width) &body body)
   `(progn
-     (js *canvas* "begin(~S, ~D)" ,color ,line-width)
+     (qjs |begin| *canvas* ,color ,line-width)
      ,@body
-     (js *canvas* "end()")))
+     (qjs |end| *canvas*)))
 
 (defun paint () ; called from QML
   "Draw function graph, adapting the maximum y value to the available canvas height."
