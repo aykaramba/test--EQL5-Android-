@@ -212,7 +212,7 @@
 
 (defun %qjs (item/name function-name &rest arguments)
   ;; QJS-CALL is defined in EQL5, function 'ecl_fun.cpp'
-  (eql::qjs-call (quick-item item/name) function-name arguments))
+  (qrun* (eql::qjs-call (quick-item item/name) function-name arguments)))
 
 (defmacro qjs (function-name item/name &rest arguments)
   "Fast and direct JS calls; max 10 arguments of type: T, NIL, INTEGER, FLOAT, STRING, (nested) LIST of mentioned types.
@@ -233,7 +233,7 @@
         (|setProfile| f |QSurfaceFormat.CoreProfile|)
         (|setVersion| f 4 4)
         (|setFormat| *quick-view* f))))
-  (qconnect (|engine| *quick-view*) "quit()" (qapp) "quit()")
+  (qconnect (|engine| *quick-view*) "quit()" 'qquit)
   (qnew "QQmlFileSelector(QQmlEngine*,QObject*)" (|engine| *quick-view*) *quick-view*)
   (|setSource| *quick-view* (file-to-url file))
   (when (= |QQuickView.Error| (|status| *quick-view*))
