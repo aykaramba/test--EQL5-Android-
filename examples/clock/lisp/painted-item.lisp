@@ -19,8 +19,8 @@
          (clock:paint item painter))))
 
 (defun start ()
-  (qml:ini-quick-view "qml/painted-item.qml")
+  (qml:ini-quick-view "qml/painted-item.qml" 'widget)
   ;; update painting every second
   (let ((timer (qnew "QTimer")))
     (qconnect timer "timeout()" (lambda () (|update| (clock))))
-    (|start| timer 1000)))
+    (|start| timer 500)))

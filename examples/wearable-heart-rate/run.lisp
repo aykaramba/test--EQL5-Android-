@@ -1,6 +1,5 @@
 (load "dependencies")
 
-(load "lisp/qml-lisp")
 (load "lisp/ui-vars")
 (load "lisp/thread-safe")
 (load "package")

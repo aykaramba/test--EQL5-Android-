@@ -1,4 +1,4 @@
-QT            += widgets printsupport uitools
+QT            += widgets printsupport uitools qml
 TEMPLATE      = lib
 CONFIG        += plugin no_keywords release
 DEFINES       += EQL_LIBRARY COMPILE_ANDROID

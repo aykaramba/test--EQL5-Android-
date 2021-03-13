@@ -1,7 +1,6 @@
 (setf eql:*break-on-errors* nil)
 
 (load "dependencies")
-(load "lisp/qml-lisp")
 (load "lisp/qml-component")
 (load "lisp/ui-vars")
 (load "package")

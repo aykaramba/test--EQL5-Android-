@@ -2,8 +2,7 @@
 
 (defsystem :wearable
   :serial t
-  :components ((:file "lisp/qml-lisp")
-               (:file "lisp/ui-vars")
+  :components ((:file "lisp/ui-vars")
                (:file "lisp/thread-safe")
                (:file "package")
                (:file "lisp/ini")

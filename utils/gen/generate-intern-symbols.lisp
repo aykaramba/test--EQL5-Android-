@@ -1,6 +1,8 @@
 ;;; write all external EQL symbols in a file.
 ;;; (includes both Qt enums and Qt wrapper functions)
 
+(qrequire :quick)
+
 (with-open-file (out "intern-symbols.lisp" :direction :output :if-exists :supersede)
   (flet ((run (&optional enums)
            (let (symbols)

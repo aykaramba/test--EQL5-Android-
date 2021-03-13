@@ -309,6 +309,34 @@
    #:the-qt-object
    #:tr))
 
+(defpackage :qml-lisp
+  (:use :common-lisp :eql)
+  (:nicknames :qml)
+  (:export
+   #:*quick-view*
+   #:*root*
+   #:*caller*
+   #:children
+   #:file-to-url
+   #:find-quick-item
+   #:ini-quick-view
+   #:js
+   #:js-arg
+   #:qml-call
+   #:qml-get
+   #:qml-set
+   #:qml-set-all
+   #:q!
+   #:q<
+   #:q>
+   #:q>*
+   #:qjs
+   #:paint
+   #:scale
+   #:reload
+   #:root-context
+   #:root-item))
+
 (in-package :eql)
 
 (defvar *break-on-errors*      nil "Unless NIL, causes a simple (BREAK) on any EQL error.")
@@ -1050,6 +1078,214 @@
                (unless quiet
                  (error "THE-QT-OBJECT returned ~S for class ~A, which is not of required type QT-OBJECT." object* object)))))))
 
+;;; qml.lisp
+
+(in-package :qml)
+
+(defvar *quick-view* nil)
+(defvar *caller*     nil)
+(defvar *root*       nil)
+
+(defun string-to-symbol (name)
+  (let ((upper (string-upcase name))
+        (p (position #\: name)))
+    (if p
+        (find-symbol (subseq upper (1+ (position #\: name :from-end t)))
+                     (subseq upper 0 p))
+        (find-symbol upper))))
+
+;;; function calls from QML
+
+(defun print-js-readably (object)
+  "Prints (nested) lists, vectors, T, NIL, floats in JS notation, which will be passed to JS 'eval()'."
+  (if (and (not (stringp object))
+           (vectorp object))
+      (print-js-readably (coerce object 'list))
+      (typecase object
+        (cons
+         (write-char #\[)
+         (do ((list object (rest list)))
+             ((null list) (write-char #\]))
+           (print-js-readably (first list))
+           (when (rest list)
+             (write-char #\,))))
+        (float
+         ;; JS can't read 'd0' 'l0'
+         (let ((str (princ-to-string object)))
+           (x:when-it (position-if (lambda (ch) (find ch "dl")) str)
+             (setf (char str x:it) #\e))
+           (princ str)))
+        (t
+         (cond ((eql 't object)
+                (princ "true"))
+               ((eql 'nil object)
+                (princ "false"))
+               (t
+                (prin1 object)))))))
+
+(defun print-to-js-string (object)
+  (with-output-to-string (*standard-output*)
+    (princ "#<>") ; mark for passing to JS "eval()"
+    (print-js-readably object)))
+
+(defun qml-apply (caller function arguments)
+  "Every 'Lisp.call()' or 'Lisp.apply()' function call in QML will call this function. The variable *CALLER* will be bound to the calling QQuickItem, if passed with 'this' as first argument to 'Lisp.call()' / 'Lisp.apply()'."
+  (let* ((*caller* (if (qnull caller) *caller* (qt-object-? caller)))
+         (object (apply (string-to-symbol function)
+                        arguments)))
+    (if (stringp object)
+        object
+        (print-to-js-string object))))
+
+;;; utils
+
+(defun root-item ()
+  (when *quick-view*
+    (qrun* (if (= (qt-object-id *quick-view*) (qid "QQmlApplicationEngine"))
+               (let ((object (first (! "rootObjects" *quick-view*))))
+                 (setf (qt-object-id object) (qid "QObject")) ; unknown to EQL, so resort to QObject
+                 object)
+               (qt-object-? (! "rootObject" *quick-view*))))))
+
+(defun root-context ()
+  (when *quick-view*
+    (! "rootContext" *quick-view*)))
+
+(defun find-quick-item (object-name)
+  "Finds the first QQuickItem matching OBJECT-NAME."
+  (let ((root (root-item)))
+    (unless (qnull root)
+      (if (string= (! "objectName" root) object-name)
+          (root-item)
+          (qt-object-? (qfind-child root object-name))))))
+
+(defun quick-item (item/name)
+  (cond ((stringp item/name)
+         (find-quick-item item/name))
+        ((qt-object-p item/name)
+         item/name)
+        ((not item/name)
+         (root-item))))
+
+(defun children (item/name)
+  "Like QML function 'children'."
+  (qrun* (mapcar 'qt-object-? (! "childItems" (quick-item item/name)))))
+
+(defun scale ()
+  "Returns the scale factor used on high dpi scaled devices (e.g. phones)."
+  (! "effectiveDevicePixelRatio" *quick-view*))
+
+(defun reload ()
+  "Force reloading of QML file after changes made to it."
+  (! "clearComponentCache" (! "engine" *quick-view*))
+  (! "setSource" *quick-view* (! "source" *quick-view*)))
+
+(defun file-to-url (file)
+  "Convert FILE to a QUrl, distinguishing between development and release version."
+  (if (probe-file file)
+      (! "fromLocalFile.QUrl" file)
+      (qnew "QUrl(QString)"
+            (x:cc (or *root* "qrc:/") file)))) ; see "Qt Resource System"
+
+;;; call QML methods
+
+(defun qml-call (item/name method-name &rest arguments)
+  ;; QFUN+ comes in handy here
+  (qrun* (apply 'qfun+ (quick-item item/name) method-name arguments)))
+
+;;; get/set QQmlProperty
+
+(defun qml-get (item/name property-name)
+  "Gets QQmlProperty of either ITEM or first object matching NAME."
+  (qrun* (eql::%qml-get (quick-item item/name) property-name)))
+
+(defun qml-set (item/name property-name value &optional update)
+  "Sets QQmlProperty of either ITEM, or first object matching NAME. Returns T on success. If UPDATE is not NIL and ITEM is a QQuickPaintedItem, |update| will be called on it."
+  (qrun* (prog1
+             (eql::%qml-set (quick-item item/name) property-name value)
+           (when (and update (= (qt-object-id item) (qid "QQuickPaintedItem")))
+             (! "update" item)))))
+
+(defun qml-set-all (name property-name value &optional update)
+  "Sets QQmlProperty of all objects matching NAME."
+  (assert (stringp name))
+  (qrun* (dolist (item (qfind-children (root-item) name))
+           (qml-set item property-name value update))))
+
+(defmacro q! (method-name item/name &rest arguments)
+  "Convenience macro for QML-CALL. Use symbol instead of string name."
+  `(qml-call ,item/name ,(symbol-name method-name) ,@arguments))
+
+(defmacro q> (property-name item/name value &optional update)
+  "Convenience macro for QML-SET. Use symbol instead of string name."
+  `(qml-set ,item/name ,(symbol-name property-name) ,value ,update))
+
+(defmacro q< (property-name item/name)
+  "Convenience macro for QML-GET. Use symbol instead of string name."
+  `(qml-get ,item/name ,(symbol-name property-name)))
+
+(defmacro q>* (property-name item/name value &optional update)
+  "Convenience macro for QML-SET-ALL. Use symbol instead of string name."
+  `(qml-set-all ,item/name ,(symbol-name property-name) ,value ,update))
+
+;;; JS
+
+(defun js (item/name js-format-string &rest arguments)
+  "Evaluates a JS string, with 'this' bound to either ITEM, or first object matching NAME. Arguments are passed through FORMAT. Use this function instead of the (faster) QJS if you need to evaluate generic JS code."
+  (qrun* (qlet ((qml-exp "QQmlExpression(QQmlContext*,QObject*,QString)"
+                         (root-context)
+                         (quick-item item/name)
+                         (apply 'format nil js-format-string (mapcar 'js-arg arguments)))
+                (variant (! "evaluate" qml-exp)))
+           (qvariant-value variant))))
+
+(defun js-arg (object)
+  "Used for arguments in function JS."
+  (if (stringp object)
+      object
+      (with-output-to-string (*standard-output*)
+        (print-js-readably object))))
+
+(defun %qjs (item/name function-name &rest arguments)
+  ;; QJS-CALL is defined in EQL5, function 'ecl_fun.cpp'
+  (qrun* (eql::qjs-call (quick-item item/name) function-name arguments)))
+
+(defmacro qjs (function-name item/name &rest arguments)
+  "Fast and direct JS calls; max 10 arguments of type: T, NIL, INTEGER, FLOAT, STRING, (nested) LIST of mentioned types.
+  Examples:
+    (qjs |drawLine| *canvas* 0 0 100.0 100.0)
+    (qjs |addItems| *model* (list (list \"Frank\" 42) (list \"Susan\" 40)))"
+  `(%qjs ,item/name ,(symbol-name function-name) ,@arguments))
+
+;;; ini
+
+(defun ini-quick-view (file &optional widget)
+  (setf *quick-view* (qnew (if widget
+                               "QQuickWidget"  ; needed for 'PaintedItem'
+                               "QQuickView")))
+  ;; special settings for mobile, taken from Qt example
+  (let ((env (ext:getenv "QT_QUICK_CORE_PROFILE")))
+    (when (and (stringp env)
+               (not (zerop (parse-integer env :junk-allowed t))))
+      (let ((f (! "format" *quick-view*)))
+        (! "setProfile" f 1 #|QSurfaceFormat.CoreProfile|#)
+        (! "setVersion" f 4 4)
+        (! "setFormat" *quick-view* f))))
+  (qconnect (! "engine" *quick-view*) "quit()" 'qquit)
+  (qnew "QQmlFileSelector(QQmlEngine*,QObject*)" (! "engine" *quick-view*) *quick-view*)
+  (! "setSource" *quick-view* (file-to-url file))
+  (when (= 3 #|QQuickView.Error|# (! "status" *quick-view*))
+    ;; display eventual QML errors
+    (qmsg (x:join (mapcar (lambda (e) (! "toString" e)) (! "errors" *quick-view*))
+                  #.(make-string 2 :initial-element #\Newline))))
+  (! "setResizeMode" *quick-view* 1 #|QQuickView.SizeRootObjectToView|#)
+  (let ((platform (! "platformName" "QGuiApplication")))
+    (if (find platform '("qnx" "eglfs") :test 'string=)
+        (! "showFullScreen" *quick-view*)
+        (! "show" *quick-view*))))
+
+(in-package :eql)
+
 ;;; exportes symbols
 
 (export (intern "*BREAK-ON-ERRORS*"))
@@ -1060,6 +1296,7 @@
 (export (intern "DEFVAR-UI"))
 (export (intern "ENSURE-QT-OBJECT"))
 (export (intern "IN-HOME"))
+(export (intern "IN-SRC"))
 (export (intern "MAKE-QIMAGE"))
 (export (intern "NEW-QT-OBJECT"))
 (export (intern "QADD-EVENT-FILTER"))
@@ -1104,6 +1341,7 @@
 (export (intern "QLOCAL8BIT"))
 (export (intern "QLOG"))
 (export (intern "QMESSAGE-BOX"))
+(export (intern "QML"))
 (export (intern "QMSG"))
 (export (intern "QNEW"))
 (export (intern "QNEW*"))

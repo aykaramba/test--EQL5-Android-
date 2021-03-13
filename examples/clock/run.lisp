@@ -1,4 +1,3 @@
-(load "lisp/qml-lisp")
 (load "package.lisp")
 (load "lisp/clock.lisp")
 (load "lisp/painted-item.lisp")

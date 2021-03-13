@@ -5,8 +5,7 @@
 
 (in-package :eql-user)
 
-(defparameter *files* '("lisp/qml-lisp"
-                        "lisp/ui-vars"
+(defparameter *files* '("lisp/ui-vars"
                         "lisp/game-logic"
                         "lisp/tic-tac-toe"))
 

@@ -18,6 +18,10 @@
 (dolist (file *lisp-files*)
   (compile-file (format nil "lisp/~A.lisp" file) :system-p t))
 
+(progn
+  (compile-file "lisp/qml" :system-p t)
+  (setf *lisp-files* (append *lisp-files* (list "qml"))))
+
 (c:build-static-library "android_ini_eql5"
                         :lisp-files (mapcar (lambda (file)
                                               (format nil "lisp/~A.o" file))

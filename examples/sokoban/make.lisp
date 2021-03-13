@@ -7,7 +7,6 @@
 
 (defparameter *files* '("lisp/3rd-party/sokoban"
                         "lisp/3rd-party/my-levels"
-                        "lisp/qml-lisp"
                         "lisp/ui-vars"
                         "lisp/sokoban"))
 
