@@ -581,8 +581,8 @@ StackView {
 
   // custom font loader
 
-  function loadFont(name) {
-    var font = Qt.createQmlObject("import QtQuick 2.10; FontLoader { source: '" + name + "' }", main)
+  function loadFont(file) {
+    var font = Qt.createQmlObject("import QtQuick 2.10; FontLoader { source: '" + file + "' }", main)
     return font.name
   }
 
