@@ -754,9 +754,25 @@
                  (* steps
                     (if (q< |isPhone| nil) 1 2)
                     (if (eql :bigger to) 1 -1)))))
-    (q> |font.pixelSize| ui:*edit* size)
+    (q> |font.pixelSize| ui:*edit*    size)
     (q> |font.pixelSize| ui:*command* size)
-    (q> |fontSize| ui:*output* size)))
+    (q> |fontSize|       ui:*output*  size)))
+
+(defun set-font (&rest files)
+  "Set custom font from local file. You should pass at least 2 files, the regular and the bold one (of same font family).
+  Example (to put in '~/.eclrc'):
+    (set-font \"/sdcard/fonts/font-regular.ttf\"
+              \"/sdcard/fonts/font-bold.ttf\")"
+  (let (font-family)
+    (dolist (file files)
+      (assert (probe-file file))
+      (let ((name (qjs |loadFont| ui:*main*
+                       (|toString| (|fromLocalFile.QUrl| file)))))
+        (unless font-family
+          (setf font-family name))))
+    (q> |font.family| ui:*edit*    font-family)
+    (q> |font.family| ui:*command* font-family)
+    (q> |fontFamily|  ui:*output*  font-family)))
 
 (defun clear ()
   (q! |clear| ui:*edit*)
@@ -950,11 +966,11 @@
                        (funcall function)
                        (when hide
                          (q! |close| ui:*clipboard-menu*))))))
-    (clicked "select_all" 'select-all nil)
-    (clicked "cut"        'cut)
-    (clicked "copy"       'copy)
-    (clicked "paste"      'paste)
-    (clicked "eval_exp"   'eval-single-expression)))
+    (clicked ui:*select-all* 'select-all nil)
+    (clicked ui:*cut*        'cut)
+    (clicked ui:*copy*       'copy)
+    (clicked ui:*paste*      'paste)
+    (clicked ui:*eval-exp*   'eval-single-expression)))
 
 ;;; ini
 
@@ -1000,16 +1016,16 @@
              (qconnect item "clicked()" function)
              (when timer
                (qconnect item "clicked()" 'start-menu-timer)))))
-    (clicked "undo"            (lambda () (q! |undo| ui:*edit*)))
-    (clicked "redo"            (lambda () (q! |redo| ui:*edit*)))
-    (clicked "font_bigger"     (lambda () (change-font :bigger)))
-    (clicked "font_smaller"    (lambda () (change-font :smaller)))
-    (clicked "clear"           'clear)
-    (clicked "open_file"       'open-file)
-    (clicked "save_file"       'save-file)
-    (clicked "eval"            'eval-expression)
-    (clicked "history_back"    (lambda () (history-move "back")) nil)
-    (clicked "history_forward" (lambda () (history-move "forward")) nil)))
+    (clicked ui:*undo*            (lambda () (q! |undo| ui:*edit*)))
+    (clicked ui:*redo*            (lambda () (q! |redo| ui:*edit*)))
+    (clicked ui:*font-bigger*     (lambda () (change-font :bigger)))
+    (clicked ui:*font-smaller*    (lambda () (change-font :smaller)))
+    (clicked ui:*clear*           'clear)
+    (clicked ui:*open-file*       'open-file)
+    (clicked ui:*save-file*       'save-file)
+    (clicked ui:*eval*            'eval-expression)
+    (clicked ui:*history-back*    (lambda () (history-move *back*)) nil)
+    (clicked ui:*history-forward* (lambda () (history-move "forward")) nil)))
 
 ;;; auto hide menues
 
@@ -1036,14 +1052,14 @@
              (connect name "pressed()" function))
            (press-and-hold (name function)
              (connect name "pressAndHold()" function)))
-    (pressed "up"    (lambda () (arrow-pressed :up)))
-    (pressed "down"  (lambda () (arrow-pressed :down)))
-    (pressed "left"  (lambda () (arrow-pressed :left)))
-    (pressed "right" (lambda () (arrow-pressed :right)))
-    (press-and-hold "up"    (lambda () (arrow-helt :up)))
-    (press-and-hold "down"  (lambda () (arrow-helt :down)))
-    (press-and-hold "left"  (lambda () (arrow-helt :left)))
-    (press-and-hold "right" (lambda () (arrow-helt :right)))))
+    (pressed ui:*up*    (lambda () (arrow-pressed :up)))
+    (pressed ui:*down*  (lambda () (arrow-pressed :down)))
+    (pressed ui:*left*  (lambda () (arrow-pressed :left)))
+    (pressed ui:*right* (lambda () (arrow-pressed :right)))
+    (press-and-hold ui:*up*    (lambda () (arrow-helt :up)))
+    (press-and-hold ui:*down*  (lambda () (arrow-helt :down)))
+    (press-and-hold ui:*left*  (lambda () (arrow-helt :left)))
+    (press-and-hold ui:*right* (lambda () (arrow-helt :right)))))
 
 (defun set-focus-editor (qml-name) ; called from QML
   (setf *focus-editor* qml-name))

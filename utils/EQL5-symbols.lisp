@@ -320,6 +320,7 @@
    #:file-to-url
    #:find-quick-item
    #:ini-quick-view
+   #:ini-sailfish
    #:js
    #:js-arg
    #:qml-call
@@ -1283,6 +1284,34 @@
     (if (find platform '("qnx" "eglfs") :test 'string=)
         (! "showFullScreen" *quick-view*)
         (! "show" *quick-view*))))
+
+;;; for SailfishOS
+
+(defun ini-sailfish (file/url &optional root quick-view)
+  (when (and root
+             (qt-object-p root)
+             (= (qid "QUrl") (qt-object-id root)))
+    (setf *root* (x:cc (! "toString" root) "/")))
+  (setf *quick-view* (or quick-view (qnew "QQuickView")))
+  (qconnect (! "engine" *quick-view*) "quit()" 'qquit)
+  (qnew "QQmlFileSelector(QQmlEngine*,QObject*)" (! "engine" *quick-view*) *quick-view*)
+  (! "setSource" *quick-view* (if (stringp file/url)
+                                  (file-to-url file/url)
+                                  file/url))
+  (when (= 3 #|QQuickView.Error|# (! "status" *quick-view*))
+    ;; display eventual QML errors (don't use QMSG, doesn't work on Sailfish)
+    (print (x:join (mapcar (lambda (e) (! "toString" e)) (! "errors" *quick-view*))
+                   #.(make-string 2 :initial-element #\Newline))))
+  (! "setResizeMode" *quick-view* 1 #|QQuickView.SizeRootObjectToView|#)
+  (! "show" *quick-view*)
+  (when quick-view
+    ;; for compiled app;
+    ;; we add a fallback restart for eventual connections from Slime;
+    ;; this is needed if an exception occurs during event driven
+    ;; function calls (which would otherwise block the Slime REPL)
+    (loop
+      (with-simple-restart (restart-qt-events "Restart Qt event processing.")
+        (qexec)))))
 
 (in-package :eql)
 

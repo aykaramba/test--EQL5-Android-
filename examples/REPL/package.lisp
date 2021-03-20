@@ -15,5 +15,6 @@
    #:pr ; nick for 'append-output'
    #:reload-qml
    #:save-changes
+   #:set-font
    #:start))
 

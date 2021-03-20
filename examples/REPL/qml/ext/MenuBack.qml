@@ -3,40 +3,40 @@ import QtQuick.Controls 2.10
 import "." as Ext
 
 Rectangle {
-    id: menuBack
-    width: main.width
-    height: backButton.height
-    color: "#f0f0f0"
+  id: menuBack
+  width: main.width
+  height: backButton.height
+  color: "#f0f0f0"
 
-    property string label
+  property string label
 
-    signal pressed()
+  signal pressed()
 
-    Button {
-        id: backButton
-        height: main.isPhone ? 40 : 46
-        width: 80
+  Button {
+    id: backButton
+    height: main.isPhone ? 40 : 46
+    width: 80
 
-        background: Rectangle {
-            Text {
-                id: iconBack
-                x: 10
-                height: backButton.height
-                verticalAlignment: Text.AlignVCenter
-                font.family: fontAwesome.name
-                font.pixelSize: 32
-                color: "#007aff"
-                text: "\uf104"
-            }
-            color: menuBack.color
-        }
-
-        onPressed: parent.pressed()
+    background: Rectangle {
+      Text {
+        id: iconBack
+        x: 10
+        height: backButton.height
+        verticalAlignment: Text.AlignVCenter
+        font.family: fontAwesome.name
+        font.pixelSize: 32
+        color: "#007aff"
+        text: "\uf104"
+      }
+      color: menuBack.color
     }
 
-    Text {
-        anchors.centerIn: parent
-        text: menuBack.label
-        font.weight: Font.DemiBold
-    }
+    onPressed: parent.pressed()
+  }
+
+  Text {
+    anchors.centerIn: parent
+    text: menuBack.label
+    font.weight: Font.DemiBold
+  }
 }
