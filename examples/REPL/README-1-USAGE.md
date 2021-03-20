@@ -103,6 +103,22 @@ certain characters), you can put this in your `.eclrc`:
 
 
 
+### Custom font
+
+If you want to use your own (downloaded) font instead of `Hack`, put it under
+e.g. `/sdcard/fonts/`.
+
+Then put this in your `~/.eclrc`:
+```
+  (ed:set-font "/sdcard/fonts/font-name-regular.ttf"
+               "/sdcard/fonts/font-name-bolt.ttf")
+```
+You should provide both a regular and a bold font file. Test the above (select
+and eval) before saving it, because eventual errors in `~/.eclrc` will be
+silently ignored (in order to not block the app on startup).
+
+
+
 ### External keyboard
 
 * keys **Up** and **Down** move in command line history

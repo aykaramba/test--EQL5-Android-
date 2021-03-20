@@ -394,7 +394,8 @@
     (let* ((pos-keyword    (paren-match-index code -1))
            (pos-local      (paren-match-index code -3))
            (keyword-indent (x:when-it (pos-newline pos-keyword) (- x:it pos-keyword 1)))
-           (auto-indent    (auto-indent-spaces (read* (reverse (subseq code 0 pos-keyword)))))
+           (keyword        (read* (reverse (subseq code 0 pos-keyword))))
+           (auto-indent    (auto-indent-spaces keyword))
            (in-local       (find (read* (reverse (subseq code 0 pos-local)))
                                  '(flet labels macrolet)))
            (local-indent   (x:when-it (and in-local (pos-newline pos-local)) (- x:it pos-local 1))))
@@ -402,27 +403,28 @@
                                          (if auto-indent (or keyword-indent pos) pos))
             *current-keyword-indent* (if local-indent
                                          (+ 5 (length (symbol-name in-local)))
-                                         (or auto-indent 0))))
-    (if return-pressed
-        (unless *indentation-already-calculated*
-          (let* ((line  (reverse (subseq code 0 (pos-newline))))
-                 (par1  (position #\( line :from-end t))
-                 (par2  (position #\) line :from-end t))
-                 (par   (and par1 (or (not par2) (> par1 par2)) par1))
-                 (spc   (position #\Space line :start (or par 0)))
-                 (depth (position-if-not (lambda (ch) (char= #\Space ch)) line
-                                         :start (or spc 0))))
-            (when (and depth par (< depth par))
-              (setf depth par))
-            (when (and par
-                       (not spc)
-                       (zerop *current-keyword-indent*))
-              (setf depth (1+ par)))
-            (when depth
-              (setf *current-depth* (if (char= #\; (char line 0)) 0 depth))
-              (when spc
-                (setf *current-keyword-indent* 0)))))
-        (setf *indentation-already-calculated* t))))
+                                         (or auto-indent 0)))
+      (if (and return-pressed
+               (not (eql 'loop keyword)))
+          (unless *indentation-already-calculated*
+            (let* ((line  (reverse (subseq code 0 (pos-newline))))
+                   (par1  (position #\( line :from-end t))
+                   (par2  (position #\) line :from-end t))
+                   (par   (and par1 (or (not par2) (> par1 par2)) par1))
+                   (spc   (position #\Space line :start (or par 0)))
+                   (depth (position-if-not (lambda (ch) (char= #\Space ch)) line
+                                           :start (or spc 0))))
+              (when (and depth par (< depth par))
+                (setf depth par))
+              (when (and par
+                         (not spc)
+                         (zerop *current-keyword-indent*))
+                (setf depth (1+ par)))
+              (when depth
+                (setf *current-depth* (if (char= #\; (char line 0)) 0 depth))
+                (when spc
+                  (setf *current-keyword-indent* 0)))))
+          (setf *indentation-already-calculated* t)))))
 
 (defun indentation (line)
   (if (x:empty-string (string-trim " " line))
