@@ -1026,7 +1026,7 @@
     (clicked ui:*open-file*       'open-file)
     (clicked ui:*save-file*       'save-file)
     (clicked ui:*eval*            'eval-expression)
-    (clicked ui:*history-back*    (lambda () (history-move *back*)) nil)
+    (clicked ui:*history-back*    (lambda () (history-move "back")) nil)
     (clicked ui:*history-forward* (lambda () (history-move "forward")) nil)))
 
 ;;; auto hide menues
