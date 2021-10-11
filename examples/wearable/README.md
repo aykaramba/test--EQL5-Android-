@@ -1,3 +1,12 @@
+### Requirements
+
+Either WearOS 2 (lots of watches) or WearOS 3 (currently Samsung Galaxy Watch 4
+only). The latter is certainly the best android watch experience currently
+available (WearOS 3 will come to other vendors only mid 2022, as an upgrade for
+2021 watches).
+
+
+
 ### Prepare
 
 Enable the developer options on your watch, and enable debugging over WiFi, and
