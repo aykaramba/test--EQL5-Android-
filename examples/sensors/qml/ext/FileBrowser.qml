@@ -10,19 +10,78 @@ Rectangle {
     anchors.fill: parent
     visible: false
 
-    // header, footer need this
-    property Rectangle header
-    property TextField path
-
     function urlToString(url) { return url.toString().substring("file://".length) }
+
+    Rectangle {
+        id: header
+        width: fileBrowser.width
+        height: headerColumn.height
+        z: 2
+        color: "#f0f0f0"
+
+        Column {
+            id: headerColumn
+
+            Row {
+                id: buttonRow
+                spacing: 4
+
+                // one directory up
+                Ext.DialogButton {
+                    text: "\uf062"
+                    onClicked: Lisp.call("dialogs:set-file-browser-path", urlToString(folderModel.parentFolder))
+                }
+
+                // storage
+                Ext.DialogButton {
+                    text: "\uf0c7"
+                    onClicked: Lisp.call("dialogs:set-file-browser-path", ":storage")
+                }
+
+                // documents
+                Ext.DialogButton {
+                    text: "\uf0f6"
+                    onClicked: Lisp.call("dialogs:set-file-browser-path", ":data")
+                }
+
+                // home
+                Ext.DialogButton {
+                    text: "\uf015"
+                    onClicked: Lisp.call("dialogs:set-file-browser-path", ":home")
+                }
+            }
+
+            TextField {
+                id: path
+                objectName: "path"
+                width: fileBrowser.width
+                inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+                text: urlToString(folderModel.folder)
+
+                onAccepted: Lisp.call("dialogs:set-file-name", text)
+            }
+        }
+
+        // back
+        Ext.DialogButton {
+            x: header.width - width
+            text: "\uf105"
+
+            onClicked: {
+                fileBrowser.visible = false
+                Lisp.call("dialogs:set-file-name", "")
+            }
+        }
+    }
 
     ListView {
         id: folderView
         objectName: "folder_view"
-        anchors.fill: parent
+        y: header.height
+        width: parent.width
+        height: parent.height - y
         delegate: Ext.FileDelegate {}
         currentIndex: -1 // no initial highlight
-        headerPositioning: ListView.OverlayHeader
         footerPositioning: ListView.OverlayHeader
 
         property var colors: ["white", "#f0f0f0"]
@@ -35,74 +94,8 @@ Rectangle {
             nameFilters: ["*.lisp", "*.lsp", "*.asd", "*.fas", "*.fasb", "*.fasc", ".eclrc"]
         }
 
-        header: Rectangle {
-            id: header
-            width: fileBrowser.width
-            height: headerColumn.height
-            z: 2
-            color: "#f0f0f0"
-
-            Component.onCompleted: fileBrowser.header = header // header, footer need this
-
-            Column {
-                id: headerColumn
-
-                Row {
-                    id: buttonRow
-                    spacing: 4
-
-                    // one directory up
-                    Ext.DialogButton {
-                        text: "\uf062"
-                        onClicked: Lisp.call("dialogs:set-file-browser-path", urlToString(folderModel.parentFolder))
-                    }
-
-                    // storage
-                    Ext.DialogButton {
-                        text: "\uf0c7"
-                        onClicked: Lisp.call("dialogs:set-file-browser-path", ":storage")
-                    }
-
-                    // documents
-                    Ext.DialogButton {
-                        text: "\uf0f6"
-                        onClicked: Lisp.call("dialogs:set-file-browser-path", ":data")
-                    }
-
-                    // home
-                    Ext.DialogButton {
-                        text: "\uf015"
-                        onClicked: Lisp.call("dialogs:set-file-browser-path", ":home")
-                    }
-                }
-
-                TextField {
-                    id: path
-                    objectName: "path"
-                    width: fileBrowser.width
-                    inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
-                    text: urlToString(folderModel.folder)
-
-                    Component.onCompleted: fileBrowser.path = path // header, footer need this
-
-                    onAccepted: Lisp.call("dialogs:set-file-name", text)
-                }
-            }
-
-            // back
-            Ext.DialogButton {
-                x: header.width - width
-                text: "\uf105"
-
-                onClicked: {
-                    fileBrowser.visible = false
-                    Lisp.call("dialogs:set-file-name", "")
-                }
-            }
-        }
-
         Row {
-            y: header.height + 5
+            y: 5
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: 15
             visible: path.focus
@@ -139,7 +132,7 @@ Rectangle {
 
                 Text {
                     id: itemCount
-                    text: Lisp.call("format", null, " ~D item~P", folderModel.count, folderModel.count)
+                    text: Lisp.call("cl:format", null, " ~D item~P", folderModel.count, folderModel.count)
                     anchors.verticalCenter: parent.verticalCenter
                 }
             }
