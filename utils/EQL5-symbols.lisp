@@ -315,6 +315,7 @@
   (:export
    #:*quick-view*
    #:*root*
+   #:*root-item*
    #:*caller*
    #:children
    #:file-to-url
@@ -1153,12 +1154,29 @@
     (! "rootContext" *quick-view*)))
 
 (defun find-quick-item (object-name)
-  "Finds the first QQuickItem matching OBJECT-NAME."
-  (let ((root (root-item)))
-    (unless (qnull root)
-      (if (string= (! "objectName" root) object-name)
-          (root-item)
-          (qt-object-? (qfind-child root object-name))))))
+  "Finds the first QQuickItem matching OBJECT-NAME. Locally define *ROOT-ITEM* if you want to find items inside a specific item, like in a QML Repeater. See also note in sources."
+  ;;
+  ;; when to use *ROOT-ITEM*
+  ;;
+  ;; say you have a Repeater QML item with multiple instances of the same
+  ;; QQuickItem. The children of those QQuickItems all have the same object
+  ;; names, respectively. In order to access those child items, we need to
+  ;; search in the specific item of the Repeater.
+  ;;
+  ;; So, we locally bind *ROOT-ITEM* in order to find a specific child item
+  ;; inside the Repeater (note QRUN* which is needed because of the special
+  ;; variable and threads):
+  ;;
+  ;; (qrun* (let ((qml:*root-item* (q! |itemAt| ui:*repeater* 0)))
+  ;;          ;; everything we do here will only affect children of the first
+  ;;          ;; item in ui:*repeater* (see index 0 above)
+  ;;          (q< |text| ui:*edit*)))
+  ;;
+  (let ((parent (or *root-item* (root-item))))
+    (unless (qnull parent)
+      (if (string= (! "objectName" parent) object-name)
+          parent
+          (qt-object-? (qfind-child parent object-name))))))
 
 (defun quick-item (item/name)
   (cond ((stringp item/name)
