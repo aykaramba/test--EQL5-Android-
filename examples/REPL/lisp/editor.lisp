@@ -623,8 +623,8 @@
                        (when (mp:process-active-p eval:*eval-thread*)
                          (mp:process-kill eval:*eval-thread*))
                        (setf eval:*eval-thread* nil)
-                       (eval::set-eval-state nil)
-                       (eval::clear-buffers)
+                       (eval:set-eval-state nil)
+                       (eval:clear-buffers)
                        (print-eval-output :error ":KILLED"))
                      (print-eval-output :values "kill: eval thread not running")))
                 (t
@@ -667,7 +667,9 @@
 (defun print-eval-output (type text)
   (let ((color (case type
                  (:output *output-string-color*)
-                 (:values *output-value-color*)
+                 (:values (if (string= ":UNCAUGHT-EXCEPTION" text)
+                              *output-error-color*
+                              *output-value-color*))
                  (:trace  *output-trace-color*)
                  (:error  *output-error-color*)
                  (t       *output-text-color*)))

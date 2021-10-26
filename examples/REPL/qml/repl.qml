@@ -513,7 +513,7 @@ StackView {
         }
         Ext.ParenButton {
           source: "img/paren-close.png"
-          onClicked:    Lisp.call("editor:insert", ")")
+          onClicked:      Lisp.call("editor:insert", ")")
           onPressAndHold: Lisp.call("editor:close-all-parens")
         }
       }

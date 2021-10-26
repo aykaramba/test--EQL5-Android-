@@ -5,7 +5,9 @@
    #:*query-dialog*
    #:*debug-dialog*
    #:ini
-   #:feed-top-level))
+   #:clear-buffers
+   #:feed-top-level
+   #:set-eval-state))
 
 (in-package :eval)
 
@@ -96,6 +98,7 @@
       (setf *debug-invoked* nil
             *query-invoked* nil)
       (write-output :expression *standard-output-buffer*)
+      (setf si::*latest-values* '(:uncaught-exception)) ; for case of silent stack overflow (android only)
       (setf *eval-thread* (mp:process-run-function "REPL eval" 'start-top-level)))))
 
 (defun start-top-level ()
