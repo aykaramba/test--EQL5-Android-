@@ -40,14 +40,14 @@ Rectangle {
       folderView.currentIndex = -1
 
       if(fileBrowser.editMode) {
-        fileBrowser.path.text = filePath
+        path.text = filePath
         fileBrowser.editFrom = filePath
-        fileBrowser.path.forceActiveFocus()
+        path.forceActiveFocus()
         var start = filePath.lastIndexOf("/") + 1
         var end = filePath.lastIndexOf(".")
         if(end > start) {
-          fileBrowser.path.cursorPosition = start
-          fileBrowser.path.moveCursorSelection(end, TextInput.SelectCharacters)
+          path.cursorPosition = start
+          path.moveCursorSelection(end, TextInput.SelectCharacters)
         }
       } else {
         if(fileIsDir) {

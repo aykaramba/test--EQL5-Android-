@@ -134,7 +134,7 @@ Rectangle {
         opacity: 0.15
         text: "\uf137"
 
-        onPressed:    path.cursorPosition--
+        onPressed:      path.cursorPosition--
         onPressAndHold: path.cursorPosition = 0
       }
 
