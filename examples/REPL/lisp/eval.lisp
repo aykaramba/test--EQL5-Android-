@@ -98,7 +98,7 @@
       (setf *debug-invoked* nil
             *query-invoked* nil)
       (write-output :expression *standard-output-buffer*)
-      (setf si::*latest-values* '(:uncaught-exception)) ; for case of silent stack overflow (android only)
+      (setf si::*uncaught-exception* t) ; for case of silent stack overflow (android only)
       (setf *eval-thread* (mp:process-run-function "REPL eval" 'start-top-level)))))
 
 (defun start-top-level ()
@@ -114,7 +114,9 @@
              (or (not *debug-invoked*)
                  (and *debug-invoked*
                       *query-invoked*)))
-    (funcall *gui-output* :values (format nil "~{~S~^#||#~}" si::*latest-values*))) ; "#||#": separator
+    (funcall *gui-output* :values
+             (if si::*uncaught-exception* ":UNCAUGHT-EXCEPTION"
+                 (format nil "~{~S~^#||#~}" si::*latest-values*)))) ; "#||#": separator
   (unless eql::*reloading-qml*
     (set-eval-state nil)))
 

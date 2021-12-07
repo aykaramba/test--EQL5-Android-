@@ -6,9 +6,10 @@
 
 (defvar *tpl-print-current-hook* nil)
 
-(defparameter *read-string*   nil)
-(defparameter *latest-form*   nil)
-(defparameter *latest-values* nil)
+(defparameter *read-string*        nil)
+(defparameter *latest-form*        nil)
+(defparameter *latest-values*      nil)
+(defparameter *uncaught-exception* nil)
 
 (defun tpl-print-current ()
   (let ((name (ihs-fname *ihs-current*)))
@@ -92,8 +93,9 @@
                            (%tpl-read))
                        values (multiple-value-list
                                   (eval-with-env - *break-env*)))
-                 (setf *latest-form*   -
-                       *latest-values* values)))))
+                 (setf *latest-form*        -
+                       *latest-values*      values
+                       *uncaught-exception* nil)))))
       (loop
         (when (eql :eof *read-string*)
           (finish-output)
