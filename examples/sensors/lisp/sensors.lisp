@@ -44,7 +44,7 @@
   ;; (Q>); for this reason you can't have e.g. animations attached to the
   ;; 'bubble' item; if you need animations etc. on the 'bubble' item, use the
   ;; (slower) QML-SET (Q>)
-  (when (find-quick-item ui:*accel*)     ; needed for QML reloading
+  (when (find-quick-item ui:*accel*)      ; needed for QML reloading
     (let ((x (qget *accel-reading* "x"))  ; fastest way to read sensor data
           (y (qget *accel-reading* "y"))
           (z (qget *accel-reading* "z")))

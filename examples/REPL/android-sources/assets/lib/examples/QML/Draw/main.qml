@@ -82,10 +82,9 @@ Rectangle {
       }
 
       onPaint: {
-        var c = getContext("2d")
-        ctx = c
-        c.reset()
-        c.translate(0, height / 2)
+        ctx = getContext("2d")
+        ctx.reset()
+        ctx.translate(0, height / 2)
 
         Lisp.call("eql-user:paint")
       }
