@@ -849,7 +849,7 @@
       (let ((type (pathname-type dialogs:*file-name*)))
         (when (and (string/= ".eclrc" (pathname-name dialogs:*file-name*))
                    (or (not type)
-                       (not (find type '("lisp" "lsp" "asd" "exp" "sexp")
+                       (not (find type '("lisp" "lsp" "asd" "exp" "sexp" "qml")
                                   :test 'string-equal))))
           (setf dialogs:*file-name* (x:cc dialogs:*file-name* ".lisp"))))
       (when (probe-file dialogs:*file-name*)
