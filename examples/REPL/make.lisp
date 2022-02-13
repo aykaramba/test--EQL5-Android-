@@ -60,6 +60,8 @@
 
 ;;; *** STEP (2) **************************************************************
 
+(si:install-c-compiler)
+
 (require :cmp)
 
 (setf *break-on-signals* 'error)
