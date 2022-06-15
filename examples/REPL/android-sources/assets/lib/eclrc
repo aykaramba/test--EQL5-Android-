@@ -3,6 +3,9 @@
 (x:when-it (probe-file "settings/colors.lisp")
   (load x:it))
 
+;; relative height of editor (default: 0.5)
+(qml:q> |editorHeight| nil 0.5) ; e.g. 0.7
+
 ;; height of navigation bar (normally not needed)
 ;;(qml:q> |navBarHeight| nil 0) ; e.g. 48
 

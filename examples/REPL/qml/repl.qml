@@ -19,14 +19,15 @@ StackView {
   property bool isPhone: (Math.max(width, height) < 1000) // trivial but seems reliable
   property bool skipEnsureVisible: false
   property int navBarHeight: 0                            // can be set in '~/.eclrc'
+  property double editorHeight: 0.5
 
   function availableHeight() {
     var h = Math.round(Qt.inputMethod.keyboardRectangle.y / Lisp.call("editor:scale"))
     return (h === 0) ? main.height : h
   }
 
-  function halfHeight() {
-    return (availableHeight() - rectCommand.height - navBarHeight) / 2
+  function divideHeight(factor) {
+    return (availableHeight() - rectCommand.height - navBarHeight) * factor
   }
 
   // show/hide dialogs (using StackView)
@@ -109,7 +110,7 @@ StackView {
       id: rectEdit
       objectName: "rect_edit"
       width: main.width
-      height: main.halfHeight()
+      height: divideHeight(editorHeight)
 
       Ext.Flickable {
         id: flickEdit
@@ -290,7 +291,7 @@ StackView {
       objectName: "rect_output"
       y: flickEdit.height + rectCommand.height
       width: main.width
-      height: main.halfHeight()
+      height: divideHeight(1 - editorHeight)
 
       ListView {
         id: output

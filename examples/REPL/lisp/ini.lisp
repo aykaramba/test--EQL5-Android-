@@ -23,9 +23,9 @@
             (let* ((from (|filePath| info))
                    (to (trim from)))
               (cond ((probe-file to)
-                       (delete-file to))
+                     (delete-file to))
                     ((string= "eclrc" to)
-                       (setf to (x:cc "." to))))
+                     (setf to (x:cc "." to))))
               (unless (or (probe-file to) ; e.g. ".eclrc"
                           (|copy.QFile| from to))
                 (qmsg (format nil "Error copying asset file: ~S" from))
@@ -40,7 +40,7 @@
 
 ;; will be updated on every ECL/EQL5 upgrade
 ;; N.B. always increment by 2, so 32bit will be odd and 64bit even
-(defconstant +app-version+ (+ 23 #+aarch64 1))
+(defconstant +app-version+ (+ 25 #+aarch64 1))
 
 (let ((file ".app-version"))
   (defun app-version ()
