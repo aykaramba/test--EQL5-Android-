@@ -1,14 +1,14 @@
-import QtQuick 2.10
-import QtQuick.Controls 2.10
-import QtQuick.Window 2.10
+import QtQuick 2.13
+import QtQuick.Controls 2.13
+import QtQuick.Window 2.13
 import 'ext/' as Ext
 import EQL5 1.0
 
 // included for QML Creator only (not used here)
-import QtQuick.Layouts 1.10
-import QtQml.Models 2.10
+import QtQuick.Layouts 1.13
+import QtQml.Models 2.13
 import QtQuick.Dialogs 1.3
-import QtSensors 5.10
+import QtSensors 5.13
 
 StackView {
   id: main
@@ -19,7 +19,7 @@ StackView {
   property bool isPhone: (Math.max(width, height) < 1000) // trivial but seems reliable
   property bool skipEnsureVisible: false
   property int navBarHeight: 0                            // can be set in '~/.eclrc'
-  property double editorHeight: 0.5
+  property double editorHeight: 0.5                       // preferred initial height (50%)
 
   function availableHeight() {
     var h = Math.round(Qt.inputMethod.keyboardRectangle.y / Lisp.call("editor:scale"))
@@ -106,79 +106,360 @@ StackView {
   Rectangle {
     id: mainRect
 
-    Rectangle {
-      id: rectEdit
-      objectName: "rect_edit"
-      width: main.width
-      height: divideHeight(editorHeight)
+    SplitView {
+      id: splitView
+      anchors.fill: parent
+      orientation: Qt.Vertical
 
-      Ext.Flickable {
-        id: flickEdit
-        objectName: "flick_edit"
-        anchors.fill: parent
-        contentWidth: edit.paintedWidth
-        contentHeight: edit.paintedHeight
+      property double handleHeight: 10
 
-        TextEdit {
-          id: edit
-          objectName: "edit"
-          width: flickEdit.width
-          height: flickEdit.height
-          leftPadding: 2
-          font.family: "Hack"
-          font.pixelSize: 18
-          selectionColor: "firebrick"
-          inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhNoTextHandles | Qt.ImhNoEditMenu
-          cursorDelegate: cursor
+      handle: Rectangle {
+        implicitHeight: splitView.handleHeight
+        color: SplitHandle.pressed ? Qt.darker(rectOutput.color) : rectOutput.color
+      }
 
-          Keys.onTabPressed: command.forceActiveFocus()
+      Rectangle {
+        id: rectEdit
+        objectName: "rect_edit"
+        width: main.width
+        SplitView.preferredHeight: divideHeight(editorHeight)
 
-          onCursorRectangleChanged: flickEdit.ensureVisible(cursorRectangle)
+        Ext.Flickable {
+          id: flickEdit
+          objectName: "flick_edit"
+          anchors.fill: parent
+          contentWidth: edit.paintedWidth
+          contentHeight: edit.paintedHeight
 
-          Component.onCompleted: Lisp.call(textDocument, "editor:set-text-document", objectName)
+          TextEdit {
+            id: edit
+            objectName: "edit"
+            width: flickEdit.width
+            height: flickEdit.height
+            leftPadding: 2
+            font.family: "Hack"
+            font.pixelSize: 18
+            selectionColor: "firebrick"
+            inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhNoTextHandles | Qt.ImhNoEditMenu
+            cursorDelegate: cursor
 
-          // for external keyboard
-          Shortcut {
-            sequence: "Ctrl+E" // E for Expression
-            onActivated: Lisp.call("editor:select-expression")
-          }
-          Shortcut {
-            sequence: "Ctrl+L" // L for Lambda
-            onActivated: Lisp.call("editor:eval-single-expression")
-          }
+            Keys.onTabPressed: command.forceActiveFocus()
 
-          MouseArea {
-            width: Math.max(rectEdit.width, edit.paintedWidth)
-            height: Math.max(rectEdit.height, edit.paintedHeight)
+            onCursorRectangleChanged: flickEdit.ensureVisible(cursorRectangle)
 
-            onPressed: {
-              // seems necessary to consistently move cursor by tapping
-              edit.forceActiveFocus()
-              edit.cursorPosition = edit.positionAt(mouse.x, mouse.y)
-              Qt.inputMethod.show() // needed for edge case (since we have 2 input fields)
-              Lisp.call("editor:set-focus-editor", edit.objectName)
+            Component.onCompleted: Lisp.call(textDocument, "editor:set-text-document", objectName)
+
+            // for external keyboard
+            Shortcut {
+              sequence: "Ctrl+E" // E for Expression
+              onActivated: Lisp.call("editor:select-expression")
+            }
+            Shortcut {
+              sequence: "Ctrl+L" // L for Lambda
+              onActivated: Lisp.call("editor:eval-single-expression")
             }
 
-            onPressAndHold: Lisp.call("editor:copy-paste", edit.cursorPosition)
+            MouseArea {
+              width: Math.max(rectEdit.width, edit.paintedWidth)
+              height: Math.max(rectEdit.height, edit.paintedHeight)
+
+              onPressed: {
+                // seems necessary to consistently move cursor by tapping
+                edit.forceActiveFocus()
+                edit.cursorPosition = edit.positionAt(mouse.x, mouse.y)
+                Qt.inputMethod.show() // needed for edge case (since we have 2 input fields)
+                Lisp.call("editor:set-focus-editor", edit.objectName)
+              }
+
+              onPressAndHold: Lisp.call("editor:copy-paste", edit.cursorPosition)
+            }
+          }
+        }
+      }
+
+      Item {
+        width: parent.width
+
+        Rectangle {
+          id: rectCommand
+          objectName: "rect_command"
+          width: parent.width
+          height: command.font.pixelSize + 11
+          border.width: 2
+          border.color: command.focus ? "#0066ff" : "lightgray"
+
+          Ext.Flickable {
+            id: flickCommand
+            objectName: "flick_command"
+            anchors.fill: parent
+            contentWidth: command.paintedWidth
+            contentHeight: command.paintedHeight
+
+            TextEdit {
+              id: command
+              objectName: "command"
+              width: flickCommand.width
+              height: flickCommand.height
+              padding: 4
+              font.family: "Hack"
+              font.pixelSize: 18
+              selectionColor: "firebrick"
+              inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhNoTextHandles | Qt.ImhNoEditMenu
+              cursorDelegate: cursor
+              focus: true
+
+              Keys.onUpPressed:   Lisp.call("editor:history-move", "back")
+              Keys.onDownPressed: Lisp.call("editor:history-move", "forward")
+              Keys.onTabPressed:  edit.forceActiveFocus()
+
+              onCursorRectangleChanged: flickCommand.ensureVisible(cursorRectangle)
+
+              Component.onCompleted: Lisp.call(textDocument, "editor:set-text-document", objectName)
+
+              MouseArea {
+                width: Math.max(rectCommand.width, command.paintedWidth)
+                height: Math.max(rectCommand.height, command.paintedHeight)
+
+                onPressed: {
+                  // seems necessary to consistently move cursor by tapping
+                  command.forceActiveFocus()
+                  command.cursorPosition = command.positionAt(mouse.x, mouse.y)
+                  Qt.inputMethod.show() // needed for edge case (since we have 2 input fields)
+                  Lisp.call("editor:set-focus-editor", command.objectName)
+                  Lisp.call("editor:ensure-output-visible")
+                }
+
+                onPressAndHold: Lisp.call("editor:copy-paste", command.cursorPosition)
+              }
+            }
           }
         }
 
-        Component {
-          id: cursor
+        Rectangle {
+          id: rectOutput
+          objectName: "rect_output"
+          y: rectCommand.height
+          width: main.width
+          // calculate manually (for virtual keyboard)
+          height: main.availableHeight() - rectEdit.height - rectCommand.height - splitView.handleHeight
 
-          Rectangle {
-            width: 2
-            color: "blue"
-            visible: parent.activeFocus
+          ListView {
+            id: output
+            objectName: "output"
+            anchors.fill: parent
+            contentWidth: parent.width * 5
+            clip: true
+            model: outputModel
+            flickableDirection: Flickable.HorizontalAndVerticalFlick
 
-            SequentialAnimation on opacity {
-              running: true
-              loops: Animation.Infinite
+            property string fontFamily: "Hack"
+            property int fontSize: 18
 
-              NumberAnimation { to: 0; duration: 500; easing.type: "OutQuad" }
-              NumberAnimation { to: 1; duration: 500; easing.type: "InQuad" }
+            delegate: Column {
+              Rectangle {
+                width: output.contentWidth
+                height: blockLine ? 2 : 0
+                color: "#c0c0ff"
+              }
+
+              Text {
+                x: 2
+                padding: 2
+                textFormat: Text.PlainText
+                font.family: output.fontFamily
+                font.pixelSize: output.fontSize
+                text: blockRichText ? "" : blockText
+                color: blockColor
+                font.bold: blockBold
+                visible: !blockRichText
+              }
+
+              Text {
+                x: 2
+                padding: 2
+                textFormat: Text.RichText
+                font.family: output.fontFamily
+                font.pixelSize: output.fontSize
+                text: blockRichText ? blockText : ""
+                color: blockColor
+                font.bold: blockBold
+                visible: blockRichText
+
+                MouseArea {
+                  width: parent.paintedWidth
+                  height: parent.paintedHeight
+
+                  onPressed: {
+                    // custom link handling, since 'onLinkActivated' does not work within a Flickable
+                    var link = parent.linkAt(mouse.x, mouse.y)
+                    if(link.length) {
+                      Qt.openUrlExternally(link)
+                    }
+                  }
+                }
+              }
+            }
+
+            onFlickStarted: forceActiveFocus()
+
+            Component.onCompleted: Lisp.call("editor:delayed-ini")
+          }
+
+          ListModel {
+            id: outputModel
+            objectName: "output_model"
+
+            function addBlock(text, color, bold, line, richText) {
+              append(dict(text, color, bold, line, richText))
+              output.contentX = 0
+              output.positionViewAtEnd()
+            }
+
+            function dict(text, color, bold, line, richText) {
+              return {
+                blockText: text,
+                blockColor: color,
+                blockBold: bold,
+                blockLine: line,
+                blockRichText: richText
+              }
             }
           }
+
+          ProgressBar {
+            objectName: "progress"
+            width: main.width
+            z: 1
+            indeterminate: true
+            enabled: false
+            visible: false
+          }
+
+          // move history buttons
+
+          Rectangle {
+            id: buttonsBottom
+            width: rowButtonsBottom.width
+            height: rowButtonsBottom.height
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: rectOutput.top
+            opacity: 0.7
+            visible: command.activeFocus
+
+            Row {
+              id: rowButtonsBottom
+              padding: 4
+              spacing: 6
+
+              Ext.MenuButton {
+                objectName: "history_back"
+                text: "\uf100"
+              }
+              Ext.MenuButton {
+                objectName: "history_forward"
+                text: "\uf101"
+              }
+            }
+          }
+
+          // paren buttons (above keyboard)
+
+          Rectangle {
+            objectName: "rect_paren_buttons"
+            width: rowParens.width
+            height: rowParens.height
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            color: "transparent"
+            visible: Qt.inputMethod.visible
+
+            Row {
+              id: rowParens
+              padding: 5
+              spacing: 5
+
+              Ext.ParenButton {
+                source: "img/paren-open.png"
+                onClicked: Lisp.call("editor:insert", "(")
+              }
+              Ext.ParenButton {
+                source: "img/paren-close.png"
+                onClicked:      Lisp.call("editor:insert", ")")
+                onPressAndHold: Lisp.call("editor:close-all-parens")
+              }
+            }
+          }
+
+          // arrow buttons (cursor movement)
+
+          Rectangle {
+            id: rectArrows
+            objectName: "rect_arrows"
+            width: arrows.width + 20
+            height: width
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            color: "transparent"
+            visible: Qt.inputMethod.visible
+
+            MouseArea {
+              anchors.fill: parent
+              onPressed: Lisp.call("editor:ensure-focus")
+            }
+
+            Item {
+              id: arrows
+              width: up.width * 3
+              height: width
+              anchors.horizontalCenter: parent.horizontalCenter
+              anchors.verticalCenter: parent.verticalCenter
+
+              Ext.ArrowButton {
+                id: up
+                objectName: "up"
+                text: "\uf139"
+                anchors.horizontalCenter: parent.horizontalCenter
+              }
+
+              Ext.ArrowButton {
+                objectName: "left"
+                text: "\uf137"
+                anchors.verticalCenter: parent.verticalCenter
+              }
+
+              Ext.ArrowButton {
+                objectName: "right"
+                text: "\uf138"
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.right: parent.right
+              }
+
+              Ext.ArrowButton {
+                objectName: "down"
+                text: "\uf13a"
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: parent.bottom
+              }
+            }
+          }
+        }
+      }
+    }
+
+    Component {
+      id: cursor
+
+      Rectangle {
+        width: 2
+        color: "blue"
+        visible: parent.activeFocus
+
+        SequentialAnimation on opacity {
+          running: true
+          loops: Animation.Infinite
+
+          NumberAnimation { to: 0; duration: 500; easing.type: "OutQuad" }
+          NumberAnimation { to: 1; duration: 500; easing.type: "InQuad" }
         }
       }
     }
@@ -216,163 +497,6 @@ StackView {
           objectName: "font_bigger"
           text: "\uf00e"
           font.pixelSize: main.isPhone ? 16 : 25
-        }
-      }
-    }
-
-    Rectangle {
-      id: rectCommand
-      objectName: "rect_command"
-      y: flickEdit.height
-      width: parent.width
-      height: command.font.pixelSize + 11
-      border.width: 2
-      border.color: command.focus ? "#0066ff" : "lightgray"
-
-      Ext.Flickable {
-        id: flickCommand
-        objectName: "flick_command"
-        anchors.fill: parent
-        contentWidth: command.paintedWidth
-        contentHeight: command.paintedHeight
-
-        TextEdit {
-          id: command
-          objectName: "command"
-          width: flickCommand.width
-          height: flickCommand.height
-          padding: 4
-          font.family: "Hack"
-          font.pixelSize: 18
-          selectionColor: "firebrick"
-          inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhNoTextHandles | Qt.ImhNoEditMenu
-          cursorDelegate: cursor
-          focus: true
-
-          Keys.onUpPressed:   Lisp.call("editor:history-move", "back")
-          Keys.onDownPressed: Lisp.call("editor:history-move", "forward")
-          Keys.onTabPressed:  edit.forceActiveFocus()
-
-          onCursorRectangleChanged: flickCommand.ensureVisible(cursorRectangle)
-
-          Component.onCompleted: Lisp.call(textDocument, "editor:set-text-document", objectName)
-
-          MouseArea {
-            width: Math.max(rectCommand.width, command.paintedWidth)
-            height: Math.max(rectCommand.height, command.paintedHeight)
-
-            onPressed: {
-              // seems necessary to consistently move cursor by tapping
-              command.forceActiveFocus()
-              command.cursorPosition = command.positionAt(mouse.x, mouse.y)
-              Qt.inputMethod.show() // needed for edge case (since we have 2 input fields)
-              Lisp.call("editor:set-focus-editor", command.objectName)
-              Lisp.call("editor:ensure-output-visible")
-            }
-
-            onPressAndHold: Lisp.call("editor:copy-paste", command.cursorPosition)
-          }
-        }
-      }
-    }
- 
-    ProgressBar {
-      objectName: "progress"
-      anchors.top: rectCommand.bottom
-      width: main.width
-      z: 1
-      indeterminate: true
-      enabled: false
-      visible: false
-    }
-
-    Rectangle {
-      id: rectOutput
-      objectName: "rect_output"
-      y: flickEdit.height + rectCommand.height
-      width: main.width
-      height: divideHeight(1 - editorHeight)
-
-      ListView {
-        id: output
-        objectName: "output"
-        anchors.fill: parent
-        contentWidth: parent.width * 5
-        clip: true
-        model: outputModel
-        flickableDirection: Flickable.HorizontalAndVerticalFlick
-
-        property string fontFamily: "Hack"
-        property int fontSize: 18
-
-        delegate: Column {
-          Rectangle {
-            width: output.contentWidth
-            height: blockLine ? 2 : 0
-            color: "#c0c0ff"
-          }
-
-          Text {
-            x: 2
-            padding: 2
-            textFormat: Text.PlainText
-            font.family: output.fontFamily
-            font.pixelSize: output.fontSize
-            text: blockRichText ? "" : blockText
-            color: blockColor
-            font.bold: blockBold
-            visible: !blockRichText
-          }
-
-          Text {
-            x: 2
-            padding: 2
-            textFormat: Text.RichText
-            font.family: output.fontFamily
-            font.pixelSize: output.fontSize
-            text: blockRichText ? blockText : ""
-            color: blockColor
-            font.bold: blockBold
-            visible: blockRichText
-
-            MouseArea {
-              width: parent.paintedWidth
-              height: parent.paintedHeight
-
-              onPressed: {
-                // custom link handling, since 'onLinkActivated' does not work within a Flickable
-                var link = parent.linkAt(mouse.x, mouse.y)
-                if(link.length) {
-                  Qt.openUrlExternally(link)
-                }
-              }
-            }
-          }
-        }
-
-        onFlickStarted: forceActiveFocus()
-
-        Component.onCompleted: Lisp.call("editor:delayed-ini")
-      }
-
-      ListModel {
-        id: outputModel
-        objectName: "output_model"
-
-        function addBlock(text, color, bold, line, richText) {
-          append(dict(text, color, bold, line, richText))
-          output.contentX = 0
-          output.positionViewAtEnd()
-        }
-
-        function dict(text, color, bold, line, richText) {
-          return {
-            blockText: text,
-            blockColor: color,
-            blockBold: bold,
-            blockLine: line,
-            blockRichText: richText
-          }
         }
       }
     }
@@ -423,31 +547,6 @@ StackView {
       }
     }
 
-    Rectangle {
-      id: buttonsBottom
-      width: rowButtonsBottom.width
-      height: rowButtonsBottom.height
-      anchors.horizontalCenter: parent.horizontalCenter
-      anchors.top: rectOutput.top
-      opacity: 0.7
-      visible: command.activeFocus
-
-      Row {
-        id: rowButtonsBottom
-        padding: 4
-        spacing: 6
-
-        Ext.MenuButton {
-          objectName: "history_back"
-          text: "\uf100"
-        }
-        Ext.MenuButton {
-          objectName: "history_forward"
-          text: "\uf101"
-        }
-      }
-    }
-
     // animations for showing/hiding editor menu buttons
 
     NumberAnimation {
@@ -491,87 +590,6 @@ StackView {
       duration: 500
       easing.type: Easing.InExpo
     }
-
-    // paren buttons (above keyboard)
-
-    Rectangle {
-      objectName: "rect_paren_buttons"
-      width: rowParens.width
-      height: rowParens.height
-      anchors.horizontalCenter: rectOutput.horizontalCenter
-      anchors.bottom: rectOutput.bottom
-      color: "transparent"
-      visible: Qt.inputMethod.visible
-
-      Row {
-        id: rowParens
-        padding: 5
-        spacing: 5
-
-        Ext.ParenButton {
-          source: "img/paren-open.png"
-          onClicked: Lisp.call("editor:insert", "(")
-        }
-        Ext.ParenButton {
-          source: "img/paren-close.png"
-          onClicked:      Lisp.call("editor:insert", ")")
-          onPressAndHold: Lisp.call("editor:close-all-parens")
-        }
-      }
-    }
-
-    // arrow buttons (cursor movement)
-
-    Rectangle {
-      id: rectArrows
-      objectName: "rect_arrows"
-      width: arrows.width + 20
-      height: width
-      anchors.right: rectOutput.right
-      anchors.bottom: rectOutput.bottom
-      color: "transparent"
-      visible: Qt.inputMethod.visible
-
-      MouseArea {
-        anchors.fill: parent
-        onPressed: Lisp.call("editor:ensure-focus")
-      }
-
-      Item {
-        id: arrows
-        width: up.width * 3
-        height: width
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.verticalCenter: parent.verticalCenter
-
-        Ext.ArrowButton {
-          id: up
-          objectName: "up"
-          text: "\uf139"
-          anchors.horizontalCenter: parent.horizontalCenter
-        }
-
-        Ext.ArrowButton {
-          objectName: "left"
-          text: "\uf137"
-          anchors.verticalCenter: parent.verticalCenter
-        }
-
-        Ext.ArrowButton {
-          objectName: "right"
-          text: "\uf138"
-          anchors.verticalCenter: parent.verticalCenter
-          anchors.right: parent.right
-        }
-
-        Ext.ArrowButton {
-          objectName: "down"
-          text: "\uf13a"
-          anchors.horizontalCenter: parent.horizontalCenter
-          anchors.bottom: parent.bottom
-        }
-      }
-    }
   }
 
   // fonts
@@ -583,7 +601,7 @@ StackView {
   // custom font loader
 
   function loadFont(file) {
-    var font = Qt.createQmlObject("import QtQuick 2.10; FontLoader { source: '" + file + "' }", main)
+    var font = Qt.createQmlObject("import QtQuick 2.13; FontLoader { source: '" + file + "' }", main)
     return font.name
   }
 

@@ -1,5 +1,5 @@
-import QtQuick 2.10
-import QtQuick.Controls 2.10
+import QtQuick 2.13
+import QtQuick.Controls 2.13
 
 Button {
   width: main.isPhone ? 33 : 45
