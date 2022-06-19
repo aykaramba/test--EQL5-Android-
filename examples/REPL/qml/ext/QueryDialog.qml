@@ -57,7 +57,7 @@ Rectangle {
       opacity: 0.15
       text: "\uf137"
 
-      onPressed:    queryInput.cursorPosition--
+      onPressed:      queryInput.cursorPosition--
       onPressAndHold: queryInput.cursorPosition = 0
     }
 
@@ -66,7 +66,7 @@ Rectangle {
       opacity: 0.15
       text: "\uf138"
 
-      onPressed:    queryInput.cursorPosition++
+      onPressed:      queryInput.cursorPosition++
       onPressAndHold: queryInput.cursorPosition = queryInput.length
     }
   }
