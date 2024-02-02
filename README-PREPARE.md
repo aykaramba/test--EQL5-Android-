@@ -1,4 +1,3 @@
-
 Try it first!
 -------------
 
@@ -87,7 +86,8 @@ and your host ECL (for cross-compiling) under `~/ecl/android/ecl-android-host/`.
 --
 
 Optionally build cross compiled ECL for **armv7**, appending `-32` where
-ambiguous (see below example paths).
+ambiguous (see below example paths). 
+If you are having 64 bit system, make sure you have 32 bit libraries installed.
 
 
 
